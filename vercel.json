@@ -41,7 +41,6 @@
     }
   ],
   "cleanUrls": true,
-  "trailingSlash": false,
-  "error": true
+  "trailingSlash": false
 }
 
