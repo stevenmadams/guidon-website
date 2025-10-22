@@ -1,0 +1,17 @@
+# Guidon Ministries - robots.txt
+
+User-agent: *
+Allow: /
+
+# Disallow admin/utility pages
+Disallow: /data-management.html
+Disallow: /components/
+Disallow: /js/
+Disallow: /css/
+
+# Sitemap
+Sitemap: https://guidon.faith/sitemap.xml
+
+# Crawl-delay (optional, helps with server load)
+Crawl-delay: 1
+
