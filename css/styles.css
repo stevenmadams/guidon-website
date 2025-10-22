@@ -2759,6 +2759,34 @@ givebutter-widget {
     text-align: center;
 }
 
+.contact-link {
+    color: var(--dark-burgundy);
+    text-decoration: none;
+    transition: all 0.3s ease;
+    display: inline-block;
+    position: relative;
+}
+
+.contact-link:hover {
+    color: var(--antique-gold);
+    transform: translateX(3px);
+}
+
+.contact-link::after {
+    content: '';
+    position: absolute;
+    bottom: -2px;
+    left: 0;
+    width: 0;
+    height: 2px;
+    background: var(--antique-gold);
+    transition: width 0.3s ease;
+}
+
+.contact-link:hover::after {
+    width: 100%;
+}
+
 .contact-item strong {
     color: var(--eerie-black);
     font-weight: 600;
