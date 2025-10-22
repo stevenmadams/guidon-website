@@ -102,17 +102,14 @@
                         <div id="social-links-section" class="social-links-section" style="display: none;">
                             <h3>Connect With Us</h3>
                             <div class="social-links">
-                                <a id="social-facebook" href="#" target="_blank" rel="noopener noreferrer" class="social-link" style="display: none;">
+                                <a id="social-facebook" href="#" target="_blank" rel="noopener noreferrer" class="social-link" aria-label="Facebook" style="display: none;">
                                     <i class="fab fa-facebook-f"></i>
-                                    <span>Facebook</span>
                                 </a>
-                                <a id="social-instagram" href="#" target="_blank" rel="noopener noreferrer" class="social-link" style="display: none;">
+                                <a id="social-instagram" href="#" target="_blank" rel="noopener noreferrer" class="social-link" aria-label="Instagram" style="display: none;">
                                     <i class="fab fa-instagram"></i>
-                                    <span>Instagram</span>
                                 </a>
-                                <a id="social-twitter" href="#" target="_blank" rel="noopener noreferrer" class="social-link" style="display: none;">
+                                <a id="social-twitter" href="#" target="_blank" rel="noopener noreferrer" class="social-link" aria-label="Twitter" style="display: none;">
                                     <i class="fab fa-x-twitter"></i>
-                                    <span>X (Twitter)</span>
                                 </a>
                             </div>
                         </div>
@@ -216,19 +213,19 @@
                     
                     if (location.social.facebook) {
                         document.getElementById('social-facebook').href = location.social.facebook;
-                        document.getElementById('social-facebook').style.display = 'flex';
+                        document.getElementById('social-facebook').style.display = 'inline-flex';
                         hasAnySocial = true;
                     }
                     
                     if (location.social.instagram) {
                         document.getElementById('social-instagram').href = location.social.instagram;
-                        document.getElementById('social-instagram').style.display = 'flex';
+                        document.getElementById('social-instagram').style.display = 'inline-flex';
                         hasAnySocial = true;
                     }
                     
                     if (location.social.twitter) {
                         document.getElementById('social-twitter').href = location.social.twitter;
-                        document.getElementById('social-twitter').style.display = 'flex';
+                        document.getElementById('social-twitter').style.display = 'inline-flex';
                         hasAnySocial = true;
                     }
                     
