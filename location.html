@@ -70,7 +70,7 @@
                                     <i class="fas fa-map-marker-alt"></i>
                                     <div>
                                         <strong>Location:</strong>
-                                        <p id="location-details">Loading...</p>
+                                        <a id="location-details" href="#" target="_blank" rel="noopener noreferrer" class="contact-link">Loading...</a>
                                     </div>
                                 </div>
                                 <div class="contact-item">
@@ -169,7 +169,12 @@
 
                 // Update page content
                 document.getElementById('location-description').textContent = location.description;
-                document.getElementById('location-details').textContent = `${location.address}, ${location.city}, ${location.state}`;
+                
+                // Update address (clickable - opens in maps)
+                const addressElement = document.getElementById('location-details');
+                const fullAddress = `${location.address}, ${location.city}, ${location.state}`;
+                addressElement.textContent = fullAddress;
+                addressElement.href = `https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(fullAddress)}`;
                 
                 // Update phone (clickable)
                 const phoneElement = document.getElementById('contact-phone');
