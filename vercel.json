@@ -1,12 +1,14 @@
 {
-  "rewrites": [
+  "redirects": [
     {
       "source": "/adams",
-      "destination": "/missionary.html?slug=adams"
+      "destination": "/missionary.html?slug=adams",
+      "permanent": false
     },
     {
       "source": "/hill",
-      "destination": "/location.html?slug=hill"
+      "destination": "/location.html?slug=hill",
+      "permanent": false
     }
   ],
   "headers": [
