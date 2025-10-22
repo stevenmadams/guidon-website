@@ -5040,41 +5040,29 @@ givebutter-widget {
 }
 
 .member-photo {
-    margin-bottom: 1.5rem;
-    text-align: center;
     width: 120px;
     height: 120px;
-    margin-left: auto;
-    margin-right: auto;
+    border-radius: 50%;
     overflow: hidden;
-    border-radius: 50%;
-    position: relative;
-}
-
-.member-photo img {
-    width: 100% !important;
-    height: 100% !important;
-    object-fit: cover !important;
-    display: block !important;
-    position: absolute;
-    top: 0;
-    left: 0;
-}
-
-.member-photo .photo-placeholder {
-    width: 100%;
-    height: 100%;
-    background: rgba(196, 167, 71, 0.1);
-    border-radius: 50%;
+    flex-shrink: 0;
+    border: 3px solid var(--antique-gold);
     display: flex;
     align-items: center;
     justify-content: center;
-    font-size: 3rem;
+    background: var(--light-parchment);
+    margin: 0 auto 1.5rem auto;
+}
+
+.member-photo img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    border-radius: 50%;
+}
+
+.member-photo .photo-placeholder {
     color: var(--antique-gold);
-    border: 3px solid rgba(196, 167, 71, 0.2);
-    position: absolute;
-    top: 0;
-    left: 0;
+    font-size: 3rem;
 }
 
 .member-info h4 {
