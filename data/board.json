@@ -5,7 +5,7 @@
     "title": "Founder & Executive Director",
     "bio": "Steven founded Guidon Ministries with a vision to reach servicemembers with the gospel. A veteran himself, he understands the unique challenges and opportunities of military life.",
     "photo": {
-      "url": "assets/images/board/steven-adams.png",
+      "url": "assets/images/board/Steven.png",
       "placeholder": "fas fa-user"
     },
     "order": 1
@@ -14,7 +14,7 @@
     "id": "2",
     "name": "Coming Soon",
     "title": "Board Member",
-    "bio": "We are in the process of expanding our board of directors. If you're interested in serving in a leadership capacity, please contact us.",
+    "bio": "We are in the process of expanding our board of directors. ",
     "photo": {
       "url": "",
       "placeholder": "fas fa-user"
@@ -25,7 +25,7 @@
     "id": "3",
     "name": "Coming Soon",
     "title": "Board Member",
-    "bio": "We are in the process of expanding our board of directors. If you're interested in serving in a leadership capacity, please contact us.",
+    "bio": "We are in the process of expanding our board of directors. ",
     "photo": {
       "url": "",
       "placeholder": "fas fa-user"
