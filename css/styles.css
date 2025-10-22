@@ -1911,6 +1911,66 @@ a[href*="logos.com"]:hover {
     box-shadow: 0 10px 30px rgba(0, 0, 0, 0.1);
 }
 
+.form-message {
+    padding: 2rem;
+    border-radius: 12px;
+    text-align: center;
+    margin-bottom: 2rem;
+    animation: slideDown 0.4s ease-out;
+}
+
+@keyframes slideDown {
+    from {
+        opacity: 0;
+        transform: translateY(-20px);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+.form-message i {
+    font-size: 3rem;
+    margin-bottom: 1rem;
+}
+
+.form-message h3 {
+    margin-bottom: 0.5rem;
+    font-size: 1.5rem;
+}
+
+.form-message p {
+    margin: 0;
+    font-size: 1rem;
+}
+
+.success-message {
+    background: #d4edda;
+    border: 2px solid #28a745;
+    color: #155724;
+}
+
+.success-message i {
+    color: #28a745;
+}
+
+.error-message {
+    background: #f8d7da;
+    border: 2px solid #dc3545;
+    color: #721c24;
+}
+
+.error-message i {
+    color: #dc3545;
+}
+
+.error-message a {
+    color: #721c24;
+    font-weight: 600;
+    text-decoration: underline;
+}
+
 .form-header {
     text-align: center;
     margin-bottom: 3rem;
