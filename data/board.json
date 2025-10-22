@@ -1,0 +1,14 @@
+[
+  {
+    "id": "1",
+    "name": "Steven Adams",
+    "title": "Founder & Executive Director",
+    "bio": "Steven founded Guidon Ministries with a vision to reach servicemembers with the gospel. A veteran himself, he understands the unique challenges and opportunities of military life.",
+    "photo": {
+      "url": "assets/images/board/steven-adams.png",
+      "placeholder": "fas fa-user"
+    },
+    "order": 1
+  }
+]
+

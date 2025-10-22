@@ -28,45 +28,8 @@
             <h2 class="section-title centered">Leadership Team</h2>
             <p class="section-description centered">Our leadership team provides guidance, oversight, and strategic direction for Guidon Ministries.</p>
             
-            <div class="board-grid">
-                <div class="board-member">
-                    <div class="member-photo">
-                        <div class="photo-placeholder">
-                            <i class="fas fa-user"></i>
-                        </div>
-                    </div>
-                    <div class="member-info">
-                        <h4>Steven Adams</h4>
-                        <p class="member-title">Founder & Executive Director</p>
-                        <p class="member-bio">Steven founded Guidon Ministries with a vision to reach servicemembers with the gospel. A veteran himself, he understands the unique challenges and opportunities of military life.</p>
-                    </div>
-                </div>
-                
-                <div class="board-member">
-                    <div class="member-photo">
-                        <div class="photo-placeholder">
-                            <i class="fas fa-user"></i>
-                        </div>
-                    </div>
-                    <div class="member-info">
-                        <h4>Board Member</h4>
-                        <p class="member-title">Title</p>
-                        <p class="member-bio">Biography coming soon...</p>
-                    </div>
-                </div>
-                
-                <div class="board-member">
-                    <div class="member-photo">
-                        <div class="photo-placeholder">
-                            <i class="fas fa-user"></i>
-                        </div>
-                    </div>
-                    <div class="member-info">
-                        <h4>Board Member</h4>
-                        <p class="member-title">Title</p>
-                        <p class="member-bio">Biography coming soon...</p>
-                    </div>
-                </div>
+            <div id="board-grid" class="board-grid">
+                <!-- Board members will be loaded dynamically from JSON -->
             </div>
             
             <div class="board-info">
@@ -112,9 +75,53 @@
     <script src="js/learn-more-component.js"></script>
     
     <script>
-        document.addEventListener('DOMContentLoaded', function() {
+        document.addEventListener('DOMContentLoaded', async function() {
+            // Load board members from JSON
+            await loadBoardMembers();
+            
+            // Load Learn More component
             LearnMoreComponent.render('learn-more-container', 'board');
         });
+
+        async function loadBoardMembers() {
+            try {
+                const response = await fetch('data/board.json');
+                if (!response.ok) {
+                    throw new Error(`HTTP error! status: ${response.status}`);
+                }
+                const boardMembers = await response.json();
+                
+                // Sort by order field
+                boardMembers.sort((a, b) => (a.order || 0) - (b.order || 0));
+                
+                const boardGrid = document.getElementById('board-grid');
+                
+                boardMembers.forEach(member => {
+                    const memberCard = document.createElement('div');
+                    memberCard.className = 'board-member';
+                    
+                    memberCard.innerHTML = `
+                        <div class="member-photo">
+                            <img src="${member.photo.url}" alt="${member.name}" onerror="this.style.display='none'; this.nextElementSibling.style.display='flex';">
+                            <div class="photo-placeholder" style="display: none;">
+                                <i class="${member.photo.placeholder}"></i>
+                            </div>
+                        </div>
+                        <div class="member-info">
+                            <h4>${member.name}</h4>
+                            <p class="member-title">${member.title}</p>
+                            <p class="member-bio">${member.bio}</p>
+                        </div>
+                    `;
+                    
+                    boardGrid.appendChild(memberCard);
+                });
+                
+            } catch (error) {
+                console.error('Error loading board members:', error);
+                document.getElementById('board-grid').innerHTML = '<p>Unable to load board members at this time.</p>';
+            }
+        }
     </script>
 </body>
 </html>
