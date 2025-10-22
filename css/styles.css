@@ -5041,6 +5041,17 @@ givebutter-widget {
 
 .member-photo {
     margin-bottom: 1.5rem;
+    text-align: center;
+}
+
+.member-photo img {
+    width: 120px;
+    height: 120px;
+    object-fit: cover;
+    border-radius: 50%;
+    border: 3px solid rgba(196, 167, 71, 0.2);
+    display: block;
+    margin: 0 auto;
 }
 
 .member-photo .photo-placeholder {
