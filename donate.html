@@ -1,0 +1,187 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Donate - Guidon Ministries</title>
+    <meta name="description" content="Support Guidon Ministries in our mission to serve with purpose and lead with faith. Your donation helps us make a meaningful difference in our community.">
+    
+    <!-- Google Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@400;500;600;700&family=Merriweather:wght@300;400;700&display=swap" rel="stylesheet">
+    
+    <!-- Favicon -->
+    <link rel="icon" type="image/png" sizes="32x32" href="assets/images/logos/Round Gold.png">
+    <link rel="icon" type="image/png" sizes="16x16" href="assets/images/logos/Round Gold.png">
+    <link rel="apple-touch-icon" sizes="180x180" href="assets/images/logos/Round Gold.png">
+    
+    <!-- Font Awesome for icons -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+    
+    <!-- Givebutter -->
+    <script
+      async
+      src="https://widgets.givebutter.com/latest.umd.cjs?acct=LWtzPkAFTBZx1y7c&p=other"
+    ></script>
+    
+    <!-- Main stylesheet -->
+    <link rel="stylesheet" href="css/styles.css">
+</head>
+<body>
+    <!-- Navigation will be loaded here -->
+    <div id="nav"></div>
+
+    <!-- Main Content -->
+    <main>
+    <!-- Hero Section -->
+    <div id="page-hero" data-title="Support Our Mission" data-subtitle="Your generous donation helps us serve with purpose and lead with faith in our community"></div>
+
+        <!-- Donation Section (White background with creme cards) -->
+        <section class="donation-section bg-white">
+            <div class="container">
+                <div class="donation-content">
+                    <div class="donation-intro">
+                        <h2>Make a Difference Today</h2>
+                        <p>Your financial support enables us to serve those who serve through three core pillars:</p>
+                        
+                        <div class="ministry-pillars" id="pillars-container">
+                            <!-- Pillar cards will be loaded dynamically and styled as creme cards -->
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Donation Options Section (Creme background) -->
+        <section class="donation-options-section bg-creme">
+            <div class="container">
+                <div class="donation-content">
+                    <!-- Two Column Layout -->
+                    <div class="donation-two-column">
+                        <!-- Givebutter Donation Form Embed -->
+                        <div class="donation-widget-container">
+                            <h3>Donate Securely Online</h3>
+                            <div class="widget-center-wrapper">
+                                <givebutter-widget id="gKewAj" align="center"></givebutter-widget>
+                            </div>
+                        </div>
+
+                        <!-- Alternative Donation Methods -->
+                        <div class="alternative-donation">
+                            <h3>Other Ways to Give</h3>
+                            <div class="donation-methods" id="donation-methods-container">
+                                <!-- Donation method cards will be loaded dynamically -->
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Impact Statement Section (White background with creme card) -->
+        <section class="donation-section bg-white">
+            <div class="container">
+                <div class="donation-content">
+                    <!-- Impact Statement -->
+                    <div class="impact-statement card-creme">
+                        <h3>Your Impact</h3>
+                        <p>Every donation, no matter the size, makes a real difference in the lives of those we serve. Your generosity helps us continue our mission of building a community where everyone can experience the joy of purpose-driven living through faith and service.</p>
+                        <div class="impact-highlights">
+                            <div class="impact-item">
+                                <span class="impact-number">100%</span>
+                                <span class="impact-label">of donations go directly to ministry work</span>
+                            </div>
+                            <div class="impact-item">
+                                <span class="impact-number">Tax</span>
+                                <span class="impact-label">Deductible donations</span>
+                            </div>
+                            <div class="impact-item">
+                                <span class="impact-number">Secure</span>
+                                <span class="impact-label">SSL encrypted transactions</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Learn More Section -->
+        <section class="learn-more">
+            <div class="container">
+                <h2 class="section-title centered">Learn More</h2>
+                <p class="section-description centered">Explore additional resources to learn more about our ministry, leadership, and beliefs.</p>
+                
+                <div class="learn-more-grid">
+                    <div class="learn-more-card">
+                        <div class="card-icon">
+                            <i class="fas fa-flag"></i>
+                        </div>
+                        <h3>Why Guidon?</h3>
+                        <p>Discover the meaning behind our name and how we guide servicemembers to Christ.</p>
+                        <a href="about.html" class="cta-button secondary">Learn About Us</a>
+                    </div>
+                    
+                    <div class="learn-more-card">
+                        <div class="card-icon">
+                            <i class="fas fa-map-marker-alt"></i>
+                        </div>
+                        <h3>Find Us</h3>
+                        <p>Discover our locations and connect with missionaries serving near military bases.</p>
+                        <a href="locations.html" class="cta-button secondary">View Locations</a>
+                    </div>
+                    
+                    <div class="learn-more-card">
+                        <div class="card-icon">
+                            <i class="fas fa-user-plus"></i>
+                        </div>
+                        <h3>Join Our Mission</h3>
+                        <p>Learn about opportunities to serve as a missionary or chapter leader.</p>
+                        <a href="join.html" class="cta-button secondary">Join Us</a>
+                    </div>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <!-- Footer will be loaded here -->
+    <div id="footer"></div>
+
+    <!-- JavaScript -->
+    <script src="js/components.js"></script>
+    <script src="js/template-system.js"></script>
+    <script src="js/static-data.js"></script>
+    <script src="js/script.js"></script>
+    <script>
+        // Load modular data
+        document.addEventListener('DOMContentLoaded', function() {
+            try {
+                TemplateSystem.renderComponents('pillars-container', StaticData.ministryPillars, TemplateSystem.createPillarCard);
+                TemplateSystem.renderComponents('donation-methods-container', StaticData.donationMethods, TemplateSystem.createDonationMethodCard);
+                
+                // Apply consistent card styling to dynamically loaded cards
+                setTimeout(() => {
+                    // Add creme card styling to pillar cards
+                    const pillarCards = document.querySelectorAll('#pillars-container .pillar-card');
+                    pillarCards.forEach(card => {
+                        card.classList.add('card-creme');
+                    });
+                }, 100);
+            } catch (error) {
+                console.error('Error loading donation page data:', error);
+            }
+            
+            // Force center the Givebutter widget
+            setTimeout(function() {
+                const widget = document.querySelector('givebutter-widget');
+                if (widget) {
+                    widget.style.margin = '0 auto';
+                    widget.style.display = 'block';
+                    widget.style.width = '100%';
+                    widget.style.maxWidth = '600px';
+                }
+            }, 3000); // Wait 3 seconds for widget to fully load
+        });
+    </script>
+</body>
+</html>

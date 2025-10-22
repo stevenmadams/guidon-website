@@ -1,0 +1,31 @@
+[
+  {
+    "id": "1",
+    "slug": "hill",
+    "name": "Hill Air Force Base",
+    "city": "Ogden",
+    "state": "Utah",
+    "address": "7849 1st St",
+    "description": "Serving the airmen and families at Hill Air Force Base with gospel-centered ministry and discipleship opportunities.",
+    "contact": {
+      "phone": "(801) 825-5000",
+      "email": "hillafb@guidon.faith"
+    },
+    "services": [
+      "Weekly Bible Studies",
+      "Fellowship Events",
+      "Mentorship Programs",
+      "Family Activities"
+    ],
+    "social": {
+      "facebook": "https://www.facebook.com/guidon.faith",
+      "instagram": "https://www.instagram.com/guidon.faith",
+      "twitter": "https://x.com/guidon_faith"
+    },
+    "icon": "fas fa-plane",
+    "images": {
+      "main": "assets/images/locations/hill.png"
+    },
+    "missionaryId": "1"
+  }
+]

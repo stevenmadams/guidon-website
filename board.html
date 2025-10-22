@@ -1,0 +1,120 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Board of Directors - Guidon Ministries</title>
+    <link rel="stylesheet" href="css/styles.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@400;500;600;700&family=Merriweather:wght@300;400;700&display=swap" rel="stylesheet">
+    
+    <!-- Favicon -->
+    <link rel="icon" type="image/png" sizes="32x32" href="assets/images/logos/Round Gold.png">
+    <link rel="icon" type="image/png" sizes="16x16" href="assets/images/logos/Round Gold.png">
+    <link rel="apple-touch-icon" sizes="180x180" href="assets/images/logos/Round Gold.png">
+</head>
+<body>
+    <!-- Navigation -->
+    <div id="nav"></div>
+
+    <!-- Hero Section -->
+    <div id="page-hero" data-title="Board of Directors" data-subtitle="Meet the leaders who guide our ministry and provide strategic direction."></div>
+
+    <!-- Board Section -->
+    <section class="board-section">
+        <div class="container">
+            <h2 class="section-title centered">Leadership Team</h2>
+            <p class="section-description centered">Our leadership team provides guidance, oversight, and strategic direction for Guidon Ministries.</p>
+            
+            <div class="board-grid">
+                <div class="board-member">
+                    <div class="member-photo">
+                        <div class="photo-placeholder">
+                            <i class="fas fa-user"></i>
+                        </div>
+                    </div>
+                    <div class="member-info">
+                        <h4>Steven Adams</h4>
+                        <p class="member-title">Founder & Executive Director</p>
+                        <p class="member-bio">Steven founded Guidon Ministries with a vision to reach servicemembers with the gospel. A veteran himself, he understands the unique challenges and opportunities of military life.</p>
+                    </div>
+                </div>
+                
+                <div class="board-member">
+                    <div class="member-photo">
+                        <div class="photo-placeholder">
+                            <i class="fas fa-user"></i>
+                        </div>
+                    </div>
+                    <div class="member-info">
+                        <h4>Board Member</h4>
+                        <p class="member-title">Title</p>
+                        <p class="member-bio">Biography coming soon...</p>
+                    </div>
+                </div>
+                
+                <div class="board-member">
+                    <div class="member-photo">
+                        <div class="photo-placeholder">
+                            <i class="fas fa-user"></i>
+                        </div>
+                    </div>
+                    <div class="member-info">
+                        <h4>Board Member</h4>
+                        <p class="member-title">Title</p>
+                        <p class="member-bio">Biography coming soon...</p>
+                    </div>
+                </div>
+            </div>
+            
+            <div class="board-info">
+                <h3>Governance & Leadership</h3>
+                <p>Our board meets regularly to ensure Guidon Ministries remains faithful to our mission and operates with the highest standards of integrity and accountability. We are committed to transparency and excellence in all our operations.</p>
+                
+                <div class="board-details">
+                    <div class="detail-item">
+                        <i class="fas fa-calendar-alt"></i>
+                        <div>
+                            <h4>Board Meetings</h4>
+                            <p>Quarterly meetings with annual strategic planning sessions</p>
+                        </div>
+                    </div>
+                    <div class="detail-item">
+                        <i class="fas fa-shield-alt"></i>
+                        <div>
+                            <h4>Accountability</h4>
+                            <p>Regular financial audits and program evaluations</p>
+                        </div>
+                    </div>
+                    <div class="detail-item">
+                        <i class="fas fa-heart"></i>
+                        <div>
+                            <h4>Mission Focus</h4>
+                            <p>Dedicated to serving military communities with excellence</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Learn More Section -->
+    <div id="learn-more-container"></div>
+
+    <!-- Footer -->
+    <div id="footer"></div>
+
+    <!-- JavaScript -->
+    <script src="js/components.js"></script>
+    <script src="js/script.js"></script>
+    <script src="js/learn-more-component.js"></script>
+    
+    <script>
+        document.addEventListener('DOMContentLoaded', function() {
+            LearnMoreComponent.render('learn-more-container', 'board');
+        });
+    </script>
+</body>
+</html>

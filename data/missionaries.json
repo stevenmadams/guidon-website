@@ -1,0 +1,28 @@
+[
+  {
+    "id": "1",
+    "slug": "adams",
+    "name": "Steven & Hannah Adams",
+    "location": "Hill Air Force Base, Utah",
+    "description": "Steven and Hannah have been serving military families for over 15 years, providing spiritual guidance and support to airmen and their families at Hill Air Force Base.",
+    "contact": {
+      "phone": "(801) 777-XXXX",
+      "email": "steven.hannah@guidonministries.org"
+    },
+    "ministryFocus": [
+      "Marriage Counseling",
+      "Youth Ministry",
+      "Bible Study Leadership",
+      "Community Outreach"
+    ],
+    "newsletter": {
+      "url": "https://guidon.faith/newsletter",
+      "buttonText": "Subscribe to Updates"
+    },
+    "photo": {
+      "url": "assets/images/missionaries/adams.png",
+      "placeholder": "fas fa-user-friends"
+    },
+    "locationId": "1"
+  }
+]

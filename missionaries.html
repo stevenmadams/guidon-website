@@ -1,0 +1,121 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Our Missionaries - Guidon Ministries</title>
+    <meta name="description" content="Meet Steven & Hannah Adams, dedicated missionaries serving with Guidon Ministries to spread faith, hope, and love in our community.">
+    
+    <!-- Google Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@400;500;600;700&family=Merriweather:wght@300;400;700&display=swap" rel="stylesheet">
+    
+    <!-- Favicon -->
+    <link rel="icon" type="image/png" sizes="32x32" href="assets/images/logos/Round Gold.png">
+    <link rel="icon" type="image/png" sizes="16x16" href="assets/images/logos/Round Gold.png">
+    <link rel="apple-touch-icon" sizes="180x180" href="assets/images/logos/Round Gold.png">
+    
+    <!-- Font Awesome for icons -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+    
+    <!-- Givebutter -->
+    <script
+      async
+      src="https://widgets.givebutter.com/latest.umd.cjs?acct=LWtzPkAFTBZx1y7c&p=other"
+    ></script>
+    
+    <!-- Main stylesheet -->
+    <link rel="stylesheet" href="css/styles.css">
+</head>
+<body>
+    <!-- Navigation will be loaded here -->
+    <div id="nav"></div>
+
+    <!-- Main Content -->
+    <main>
+    <!-- Hero Section -->
+    <div id="page-hero" data-title="Our Missionaries" data-subtitle="Meet the dedicated servants who carry our mission forward with faith, love, and unwavering commitment"></div>
+
+        <!-- Missionaries Section -->
+        <section class="missionaries-section">
+            <div class="container">
+                <div class="missionaries-intro">
+                    <h2>Called to Serve</h2>
+                    <p>Our missionaries are the heart and hands of Guidon Ministries, bringing the message of hope, faith, and love to communities near and far. They embody our mission of serving with purpose and leading with faith.</p>
+                </div>
+
+                <!-- Missionary profiles will be loaded dynamically from CSV data -->
+                <div id="missionary-profiles-container">
+                    <!-- Missionary profiles will be loaded here -->
+                </div>
+
+                <!-- Support Our Missionaries -->
+                <div class="missionary-support">
+                    <h3>Support Our Missionaries</h3>
+                    <p>Steven and Hannah's ministry is made possible through the prayers and financial support of faithful partners like you. Your support enables them to continue their vital work of serving military families and spreading God's love.</p>
+                    
+                    <div class="support-options" id="support-options">
+                        <!-- Support option cards will be loaded dynamically from static data -->
+                    </div>
+                </div>
+
+                <!-- Contact Missionaries -->
+                <div class="missionary-contact">
+                    <h3>Connect with Steven & Hannah</h3>
+                    <p>We'd love to hear from you! Whether you have questions about their ministry, want to share a prayer request, or are interested in supporting their work, please don't hesitate to reach out.</p>
+                    
+                    <div class="contact-info">
+                        <div class="contact-item">
+                            <i class="fas fa-envelope"></i>
+                            <div>
+                                <strong>Email:</strong>
+                                <p>steven.hannah@guidonministries.org</p>
+                            </div>
+                        </div>
+                        
+                        <div class="contact-item">
+                            <i class="fas fa-phone"></i>
+                            <div>
+                                <strong>Phone:</strong>
+                                <p>(801) 777-XXXX</p>
+                            </div>
+                        </div>
+                        
+                        <div class="contact-item">
+                            <i class="fas fa-map-marker-alt"></i>
+                            <div>
+                                <strong>Location:</strong>
+                                <p>Hill Air Force Base, Utah</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <!-- Footer will be loaded here -->
+    <div id="footer"></div>
+
+    <!-- JavaScript -->
+    <script src="js/components.js"></script>
+    <script src="js/card-components.js"></script>
+    <script src="js/template-system.js"></script>
+    <script src="js/static-data.js"></script>
+    <script src="js/script.js"></script>
+    <script>
+        // Load missionary data from CSV
+        document.addEventListener('DOMContentLoaded', async function() {
+            try {
+                await CardComponents.renderMissionaryCards('missionary-profiles-container', 'data/missionaries.csv', false);
+                TemplateSystem.renderComponents('support-options', StaticData.supportOptions, TemplateSystem.createSupportCard);
+            } catch (error) {
+                console.error('Error loading missionary data:', error);
+                document.getElementById('missionary-profiles-container').innerHTML = 
+                    '<p>Unable to load missionary data. Please try again later.</p>';
+            }
+        });
+    </script>
+</body>
+</html>

@@ -1,0 +1,448 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Data Management - Guidon Ministries</title>
+    <meta name="description" content="Manage locations and missionaries data for Guidon Ministries website.">
+    
+    <!-- Google Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@400;500;600;700&family=Merriweather:wght@300;400;700&display=swap" rel="stylesheet">
+    
+    <!-- Favicon -->
+    <link rel="icon" type="image/png" sizes="32x32" href="assets/images/logos/Round Gold.png">
+    <link rel="icon" type="image/png" sizes="16x16" href="assets/images/logos/Round Gold.png">
+    <link rel="apple-touch-icon" sizes="180x180" href="assets/images/logos/Round Gold.png">
+    
+    <!-- Font Awesome for icons -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+    
+    <!-- Main stylesheet -->
+    <link rel="stylesheet" href="css/styles.css">
+    
+    <style>
+        .data-management {
+            padding: 4rem 0;
+            background: var(--light-parchment);
+            min-height: 100vh;
+        }
+        
+        .management-container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 2rem;
+        }
+        
+        .management-header {
+            text-align: center;
+            margin-bottom: 3rem;
+        }
+        
+        .management-header h1 {
+            color: var(--midnight-blue-black);
+            margin-bottom: 1rem;
+        }
+        
+        .management-tabs {
+            display: flex;
+            justify-content: center;
+            gap: 1rem;
+            margin-bottom: 3rem;
+        }
+        
+        .management-tab {
+            background: rgba(255, 255, 255, 0.1);
+            backdrop-filter: blur(15px);
+            -webkit-backdrop-filter: blur(15px);
+            border: 1px solid rgba(196, 167, 71, 0.2);
+            color: var(--eerie-black);
+            padding: 1rem 2rem;
+            border-radius: 25px;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.3s ease;
+        }
+        
+        .management-tab:hover {
+            background: rgba(196, 167, 71, 0.1);
+            border-color: rgba(196, 167, 71, 0.3);
+        }
+        
+        .management-tab.active {
+            background: linear-gradient(135deg, rgba(196, 167, 71, 0.9), rgba(212, 184, 87, 0.9));
+            color: var(--midnight-blue-black);
+            border-color: rgba(196, 167, 71, 0.4);
+        }
+        
+        .data-section {
+            display: none;
+        }
+        
+        .data-section.active {
+            display: block;
+        }
+        
+        .data-form {
+            background: rgba(255, 255, 255, 0.1);
+            backdrop-filter: blur(20px);
+            -webkit-backdrop-filter: blur(20px);
+            border-radius: 25px;
+            padding: 2rem;
+            border: 1px solid rgba(196, 167, 71, 0.15);
+            box-shadow: 0 8px 32px rgba(0, 0, 0, 0.05);
+            margin-bottom: 2rem;
+        }
+        
+        .form-group {
+            margin-bottom: 1.5rem;
+        }
+        
+        .form-group label {
+            display: block;
+            color: var(--midnight-blue-black);
+            font-weight: 600;
+            margin-bottom: 0.5rem;
+        }
+        
+        .form-group input,
+        .form-group textarea,
+        .form-group select {
+            width: 100%;
+            padding: 0.75rem;
+            border: 1px solid rgba(196, 167, 71, 0.3);
+            border-radius: 10px;
+            background: rgba(255, 255, 255, 0.8);
+            color: var(--eerie-black);
+            font-family: 'Merriweather', serif;
+        }
+        
+        .form-group textarea {
+            min-height: 100px;
+            resize: vertical;
+        }
+        
+        .form-actions {
+            display: flex;
+            gap: 1rem;
+            justify-content: center;
+            margin-top: 2rem;
+        }
+        
+        .btn {
+            padding: 0.75rem 1.5rem;
+            border: none;
+            border-radius: 25px;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            text-decoration: none;
+            display: inline-block;
+        }
+        
+        .btn-primary {
+            background: linear-gradient(135deg, rgba(196, 167, 71, 0.9), rgba(212, 184, 87, 0.9));
+            color: var(--midnight-blue-black);
+        }
+        
+        .btn-primary:hover {
+            background: linear-gradient(135deg, rgba(212, 184, 87, 0.95), rgba(196, 167, 71, 0.95));
+            transform: translateY(-2px);
+        }
+        
+        .btn-secondary {
+            background: rgba(255, 255, 255, 0.1);
+            color: var(--eerie-black);
+            border: 1px solid rgba(196, 167, 71, 0.3);
+        }
+        
+        .btn-secondary:hover {
+            background: rgba(196, 167, 71, 0.1);
+        }
+        
+        .data-preview {
+            background: rgba(255, 255, 255, 0.1);
+            backdrop-filter: blur(20px);
+            -webkit-backdrop-filter: blur(20px);
+            border-radius: 25px;
+            padding: 2rem;
+            border: 1px solid rgba(196, 167, 71, 0.15);
+            box-shadow: 0 8px 32px rgba(0, 0, 0, 0.05);
+        }
+        
+        .preview-title {
+            color: var(--midnight-blue-black);
+            margin-bottom: 1rem;
+        }
+        
+        .preview-content {
+            background: rgba(255, 255, 255, 0.5);
+            padding: 1rem;
+            border-radius: 10px;
+            font-family: monospace;
+            white-space: pre-wrap;
+            max-height: 300px;
+            overflow-y: auto;
+        }
+        
+        .instructions {
+            background: rgba(8, 14, 33, 0.05);
+            border-radius: 20px;
+            padding: 2rem;
+            margin: 2rem 0;
+        }
+        
+        .instructions h3 {
+            color: var(--midnight-blue-black);
+            margin-bottom: 1rem;
+        }
+        
+        .instructions ol {
+            margin: 1rem 0;
+            padding-left: 1.5rem;
+        }
+        
+        .instructions li {
+            margin: 0.5rem 0;
+            color: var(--eerie-black);
+        }
+    </style>
+</head>
+<body>
+    <!-- Navigation will be loaded here -->
+    <div id="nav"></div>
+
+    <!-- Main Content -->
+    <main>
+        <div class="data-management">
+            <div class="management-container">
+                <div class="management-header">
+                    <h1>Data Management</h1>
+                    <p>Manage locations and missionaries data for the Guidon Ministries website.</p>
+                </div>
+
+                <div class="management-tabs">
+                    <button class="management-tab active" data-tab="locations">Locations</button>
+                    <button class="management-tab" data-tab="missionaries">Missionaries</button>
+                </div>
+
+                <!-- Instructions -->
+                <div class="instructions">
+                    <h3>How to Use This System</h3>
+                    <ol>
+                        <li>Fill out the form below to add new locations or missionaries</li>
+                        <li>Click "Preview CSV" to see how the data will be formatted</li>
+                        <li>Copy the generated CSV content</li>
+                        <li>Paste it into the corresponding CSV file in the <code>data/</code> folder</li>
+                        <li>Save the file and refresh the website to see your changes</li>
+                    </ol>
+                </div>
+
+                <!-- Locations Section -->
+                <div class="data-section active" id="locations-section">
+                    <div class="data-form">
+                        <h3>Add New Location</h3>
+                        <form id="location-form">
+                            <div class="form-group">
+                                <label for="location-name">Location Name *</label>
+                                <input type="text" id="location-name" required>
+                            </div>
+                            <div class="form-group">
+                                <label for="location-address">Address</label>
+                                <input type="text" id="location-address">
+                            </div>
+                            <div class="form-group">
+                                <label for="location-city">City *</label>
+                                <input type="text" id="location-city" required>
+                            </div>
+                            <div class="form-group">
+                                <label for="location-state">State *</label>
+                                <input type="text" id="location-state" required>
+                            </div>
+                            <div class="form-group">
+                                <label for="location-description">Description *</label>
+                                <textarea id="location-description" required></textarea>
+                            </div>
+                            <div class="form-group">
+                                <label for="location-services">Services (comma-separated) *</label>
+                                <textarea id="location-services" required placeholder="Weekly worship services, Fellowship groups and Bible studies, Community outreach programs"></textarea>
+                            </div>
+                            <div class="form-group">
+                                <label for="location-service-times">Service Times (comma-separated) *</label>
+                                <textarea id="location-service-times" required placeholder="Sundays at 10:00 AM, Wednesday Bible Study at 7:00 PM"></textarea>
+                            </div>
+                            <div class="form-group">
+                                <label for="location-details">Location Details *</label>
+                                <textarea id="location-details" required placeholder="Hill Air Force Base Chapel, Ogden, Utah"></textarea>
+                            </div>
+                            <div class="form-group">
+                                <label for="location-phone">Contact Phone</label>
+                                <input type="text" id="location-phone" placeholder="(801) 777-XXXX">
+                            </div>
+                            <div class="form-group">
+                                <label for="location-email">Contact Email</label>
+                                <input type="email" id="location-email" placeholder="hillafb@guidonministries.org">
+                            </div>
+                            <div class="form-group">
+                                <label for="location-icon">Icon Class (Font Awesome)</label>
+                                <input type="text" id="location-icon" placeholder="fas fa-plane">
+                            </div>
+                            <div class="form-actions">
+                                <button type="button" class="btn btn-primary" onclick="previewLocationCSV()">Preview CSV</button>
+                                <button type="button" class="btn btn-secondary" onclick="clearLocationForm()">Clear Form</button>
+                            </div>
+                        </form>
+                    </div>
+                    
+                    <div class="data-preview" id="location-preview" style="display: none;">
+                        <h4 class="preview-title">Generated CSV Content:</h4>
+                        <div class="preview-content" id="location-csv-content"></div>
+                    </div>
+                </div>
+
+                <!-- Missionaries Section -->
+                <div class="data-section" id="missionaries-section">
+                    <div class="data-form">
+                        <h3>Add New Missionary</h3>
+                        <form id="missionary-form">
+                            <div class="form-group">
+                                <label for="missionary-name">Name *</label>
+                                <input type="text" id="missionary-name" required>
+                            </div>
+                            <div class="form-group">
+                                <label for="missionary-location">Location *</label>
+                                <input type="text" id="missionary-location" required placeholder="Hill Air Force Base Utah">
+                            </div>
+                            <div class="form-group">
+                                <label for="missionary-role">Role *</label>
+                                <input type="text" id="missionary-role" required placeholder="Missionary Couple">
+                            </div>
+                            <div class="form-group">
+                                <label for="missionary-description">Description *</label>
+                                <textarea id="missionary-description" required></textarea>
+                            </div>
+                            <div class="form-group">
+                                <label for="missionary-photo">Photo Placeholder Icon</label>
+                                <input type="text" id="missionary-photo" placeholder="fas fa-users">
+                            </div>
+                            <div class="form-group">
+                                <label for="missionary-email">Contact Email</label>
+                                <input type="email" id="missionary-email" placeholder="steven.hannah@guidonministries.org">
+                            </div>
+                            <div class="form-group">
+                                <label for="missionary-phone">Contact Phone</label>
+                                <input type="text" id="missionary-phone" placeholder="(801) 777-XXXX">
+                            </div>
+                            <div class="form-group">
+                                <label for="missionary-services">Services (comma-separated) *</label>
+                                <textarea id="missionary-services" required placeholder="Leading worship services and Bible studies, Mentoring and discipleship programs"></textarea>
+                            </div>
+                            <div class="form-group">
+                                <label for="missionary-impact">Impact Stats (comma-separated)</label>
+                                <textarea id="missionary-impact" placeholder="5+ Years of Service, 100+ Families Served, 50+ Community Events"></textarea>
+                            </div>
+                            <div class="form-group">
+                                <label for="missionary-testimonials">Testimonials (comma-separated)</label>
+                                <textarea id="missionary-testimonials" placeholder="Steven and Hannah have been a blessing to our family..., Their ministry has created a true sense of community..."></textarea>
+                            </div>
+                            <div class="form-actions">
+                                <button type="button" class="btn btn-primary" onclick="previewMissionaryCSV()">Preview CSV</button>
+                                <button type="button" class="btn btn-secondary" onclick="clearMissionaryForm()">Clear Form</button>
+                            </div>
+                        </form>
+                    </div>
+                    
+                    <div class="data-preview" id="missionary-preview" style="display: none;">
+                        <h4 class="preview-title">Generated CSV Content:</h4>
+                        <div class="preview-content" id="missionary-csv-content"></div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </main>
+
+    <!-- Footer will be loaded here -->
+    <div id="footer"></div>
+
+    <!-- JavaScript -->
+    <script src="js/components.js"></script>
+    <script src="js/script.js"></script>
+    <script>
+        // Tab functionality
+        document.addEventListener('DOMContentLoaded', function() {
+            const tabs = document.querySelectorAll('.management-tab');
+            const sections = document.querySelectorAll('.data-section');
+            
+            tabs.forEach(tab => {
+                tab.addEventListener('click', function() {
+                    const targetTab = this.getAttribute('data-tab');
+                    
+                    // Remove active class from all tabs and sections
+                    tabs.forEach(t => t.classList.remove('active'));
+                    sections.forEach(s => s.classList.remove('active'));
+                    
+                    // Add active class to clicked tab and corresponding section
+                    this.classList.add('active');
+                    document.getElementById(targetTab + '-section').classList.add('active');
+                });
+            });
+        });
+
+        // Location form functions
+        function previewLocationCSV() {
+            const form = document.getElementById('location-form');
+            const formData = new FormData(form);
+            
+            const csvRow = [
+                formData.get('location-name') || '',
+                formData.get('location-address') || '',
+                formData.get('location-city') || '',
+                formData.get('location-state') || '',
+                formData.get('location-description') || '',
+                formData.get('location-services') || '',
+                formData.get('location-service-times') || '',
+                formData.get('location-details') || '',
+                formData.get('location-phone') || '',
+                formData.get('location-email') || '',
+                formData.get('location-icon') || 'fas fa-map-marker-alt'
+            ].map(field => `"${field}"`).join(',');
+            
+            document.getElementById('location-csv-content').textContent = csvRow;
+            document.getElementById('location-preview').style.display = 'block';
+        }
+
+        function clearLocationForm() {
+            document.getElementById('location-form').reset();
+            document.getElementById('location-preview').style.display = 'none';
+        }
+
+        // Missionary form functions
+        function previewMissionaryCSV() {
+            const form = document.getElementById('missionary-form');
+            const formData = new FormData(form);
+            
+            const csvRow = [
+                formData.get('missionary-name') || '',
+                formData.get('missionary-location') || '',
+                formData.get('missionary-role') || '',
+                formData.get('missionary-description') || '',
+                formData.get('missionary-photo') || 'fas fa-users',
+                formData.get('missionary-email') || '',
+                formData.get('missionary-phone') || '',
+                formData.get('missionary-services') || '',
+                formData.get('missionary-impact') || '',
+                formData.get('missionary-testimonials') || ''
+            ].map(field => `"${field}"`).join(',');
+            
+            document.getElementById('missionary-csv-content').textContent = csvRow;
+            document.getElementById('missionary-preview').style.display = 'block';
+        }
+
+        function clearMissionaryForm() {
+            document.getElementById('missionary-form').reset();
+            document.getElementById('missionary-preview').style.display = 'none';
+        }
+    </script>
+</body>
+</html>

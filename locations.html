@@ -1,0 +1,178 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Find Us - Guidon Ministries</title>
+    <meta name="description" content="Find Guidon Ministries locations and missionaries near you. Connect with our team serving at military bases across the nation.">
+    
+    <!-- Google Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@400;500;600;700&family=Merriweather:wght@300;400;700&display=swap" rel="stylesheet">
+    
+    <!-- Favicon -->
+    <link rel="icon" type="image/png" sizes="32x32" href="assets/images/logos/Round Gold.png">
+    <link rel="icon" type="image/png" sizes="16x16" href="assets/images/logos/Round Gold.png">
+    <link rel="apple-touch-icon" sizes="180x180" href="assets/images/logos/Round Gold.png">
+    
+    <!-- Font Awesome for icons -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+    
+    <!-- Givebutter -->
+    <script
+      async
+      src="https://widgets.givebutter.com/latest.umd.cjs?acct=LWtzPkAFTBZx1y7c&p=other"
+    ></script>
+    
+    <!-- Main stylesheet -->
+    <link rel="stylesheet" href="css/styles.css">
+</head>
+<body>
+    <!-- Navigation will be loaded here -->
+    <div id="nav"></div>
+
+    <!-- Main Content -->
+    <main>
+    <!-- Hero Section -->
+    <div id="page-hero" data-title="Find Us" data-subtitle="Connect with Guidon Ministries locations and missionaries serving military communities across the nation"></div>
+
+        <!-- Find Us Section -->
+        <section class="find-us-section">
+            <div class="container">
+                <div class="find-us-intro">
+                    <h2>Find Guidon Ministries</h2>
+                    <p>Whether you're looking for a ministry location near your base or want to connect with our missionaries, we're here to help you find the support and community you need.</p>
+                </div>
+
+                <!-- Directory Navigation -->
+                <div class="directory-nav">
+                    <button class="directory-tab active" data-tab="locations">Locations</button>
+                    <button class="directory-tab" data-tab="missionaries">Missionaries</button>
+                </div>
+
+                <!-- Locations Directory -->
+                <div class="directory-content" id="locations-content">
+                    <h3>Ministry Locations</h3>
+                    <div id="locations-container">
+                        <!-- Location cards will be loaded dynamically from JSON data -->
+                    </div>
+                </div>
+
+                <!-- Missionaries Directory -->
+                <div class="directory-content" id="missionaries-content" style="display: none;">
+                    <h3>Our Missionaries</h3>
+                    <p class="directory-description">Meet the dedicated missionaries serving military communities across the nation.</p>
+                    
+                    <div class="missionaries-grid" id="missionaries-container">
+                        <!-- Missionary cards will be loaded dynamically from CSV data -->
+                    </div>
+                </div>
+
+                <!-- Future Locations -->
+                <div class="future-locations">
+                    <h3>Expanding Our Reach</h3>
+                    <p>As Guidon Ministries grows, we are prayerfully considering new locations where we can serve communities in need. We believe in the power of faith to transform lives and are committed to bringing hope to new areas.</p>
+                    
+                    <div class="expansion-info" id="expansion-container">
+                        <!-- Expansion items will be loaded dynamically from CSV data -->
+                    </div>
+                    
+                    <div class="expansion-cta">
+                        <a href="join.html" class="cta-button primary">
+                            <i class="fas fa-users"></i>
+                            Join Our Mission
+                        </a>
+                        <p class="cta-description">Help us bring gospel ministry to military communities across the nation</p>
+                    </div>
+                </div>
+
+            </div>
+        </section>
+
+        <!-- Learn More Section -->
+        <div id="learn-more-container"></div>
+    </main>
+
+    <!-- Footer will be loaded here -->
+    <div id="footer"></div>
+
+    <!-- No external dependencies needed for JSON loading -->
+
+    <!-- JavaScript -->
+    <script src="js/components.js"></script>
+    <script src="js/template-system.js"></script>
+    <script src="js/static-data.js"></script>
+    <script src="js/learn-more-component.js"></script>
+    <script src="js/script.js"></script>
+    <script type="module">
+        import CardComponents from './js/card-components.js';
+
+        // Directory tab functionality and data loading
+        document.addEventListener('DOMContentLoaded', async function() {
+            const tabs = document.querySelectorAll('.directory-tab');
+            const contents = document.querySelectorAll('.directory-content');
+            
+            // Load initial data
+            await loadLocationData();
+            await loadMissionaryData();
+            loadAdditionalData();
+            
+            tabs.forEach(tab => {
+                tab.addEventListener('click', function() {
+                    const targetTab = this.getAttribute('data-tab');
+                    
+                    // Remove active class from all tabs
+                    tabs.forEach(t => t.classList.remove('active'));
+                    // Add active class to clicked tab
+                    this.classList.add('active');
+                    
+                    // Hide all content
+                    contents.forEach(content => {
+                        content.style.display = 'none';
+                    });
+                    
+                    // Show target content
+                    const targetContent = document.getElementById(targetTab + '-content');
+                    if (targetContent) {
+                        targetContent.style.display = 'block';
+                    }
+                });
+            });
+        });
+
+        // Load location data from JSON
+        async function loadLocationData() {
+            try {
+                await CardComponents.renderLocationCards('locations-container', 'json');
+            } catch (error) {
+                console.error('Error loading location data:', error);
+                document.getElementById('locations-container').innerHTML = 
+                    '<p>Unable to load location data. Please try again later.</p>';
+            }
+        }
+
+        // Load missionary data from JSON
+        async function loadMissionaryData() {
+            try {
+                await CardComponents.renderMissionaryCards('missionaries-container', 'json', true);
+            } catch (error) {
+                console.error('Error loading missionary data:', error);
+                document.getElementById('missionaries-container').innerHTML = 
+                    '<p>Unable to load missionary data. Please try again later.</p>';
+            }
+        }
+
+        // Load additional static data
+        function loadAdditionalData() {
+            try {
+                TemplateSystem.renderComponents('expansion-container', StaticData.expansionItems, TemplateSystem.createExpansionItem);
+                // Load Learn More section
+                LearnMoreComponent.render('learn-more-container', 'locations');
+            } catch (error) {
+                console.error('Error loading additional data:', error);
+            }
+        }
+    </script>
+</body>
+</html>

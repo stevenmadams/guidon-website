@@ -1,0 +1,178 @@
+// Learn More Component - Reusable across pages
+class LearnMoreComponent {
+    static render(containerId, pageType) {
+        const container = document.getElementById(containerId);
+        if (!container) return;
+
+        let learnMoreData = this.getLearnMoreData(pageType);
+        
+        const html = `
+            <section class="learn-more">
+                <div class="container">
+                    <h2 class="section-title centered">Learn More</h2>
+                    <p class="section-description centered">Explore additional resources to learn more about our ministry, leadership, and beliefs.</p>
+                    
+                    <div class="learn-more-grid">
+                        ${learnMoreData.map(item => `
+                            <div class="learn-more-card">
+                                <div class="card-icon">
+                                    <i class="${item.icon}"></i>
+                                </div>
+                                <h3>${item.title}</h3>
+                                <p>${item.description}</p>
+                                <a href="${item.link}" class="cta-button secondary">${item.buttonText}</a>
+                            </div>
+                        `).join('')}
+                    </div>
+                </div>
+            </section>
+        `;
+        
+        container.innerHTML = html;
+    }
+
+    static getLearnMoreData(pageType) {
+        const baseData = {
+            about: [
+                {
+                    icon: "fas fa-users",
+                    title: "Board of Directors",
+                    description: "Meet the leaders who guide our ministry and provide strategic direction.",
+                    link: "board.html",
+                    buttonText: "View Board"
+                },
+                {
+                    icon: "fas fa-book-open",
+                    title: "Statement of Faith",
+                    description: "Read our complete theological foundation and biblical convictions.",
+                    link: "statement-of-faith.html",
+                    buttonText: "Read Statement"
+                },
+                {
+                    icon: "fas fa-handshake",
+                    title: "Partner With Us",
+                    description: "Learn how you can support our mission to reach servicemembers with the gospel.",
+                    link: "donate.html",
+                    buttonText: "Get Involved"
+                }
+            ],
+            'statement-of-faith': [
+                {
+                    icon: "fas fa-users",
+                    title: "Board of Directors",
+                    description: "Meet the leaders who guide our ministry and provide strategic direction.",
+                    link: "board.html",
+                    buttonText: "View Board"
+                },
+                {
+                    icon: "fas fa-info-circle",
+                    title: "About Our Ministry",
+                    description: "Learn more about our mission, vision, and the story behind Guidon Ministries.",
+                    link: "about.html",
+                    buttonText: "Learn More"
+                },
+                {
+                    icon: "fas fa-handshake",
+                    title: "Partner With Us",
+                    description: "Learn how you can support our mission to reach servicemembers with the gospel.",
+                    link: "donate.html",
+                    buttonText: "Get Involved"
+                }
+            ],
+            board: [
+                {
+                    icon: "fas fa-book-open",
+                    title: "Statement of Faith",
+                    description: "Read our complete theological foundation and biblical convictions.",
+                    link: "statement-of-faith.html",
+                    buttonText: "Read Statement"
+                },
+                {
+                    icon: "fas fa-info-circle",
+                    title: "About Our Ministry",
+                    description: "Learn more about our mission, vision, and the story behind Guidon Ministries.",
+                    link: "about.html",
+                    buttonText: "Learn More"
+                },
+                {
+                    icon: "fas fa-handshake",
+                    title: "Partner With Us",
+                    description: "Learn how you can support our mission to reach servicemembers with the gospel.",
+                    link: "donate.html",
+                    buttonText: "Get Involved"
+                }
+            ],
+            'join-our-mission': [
+                {
+                    icon: "fas fa-info-circle",
+                    title: "About Our Ministry",
+                    description: "Learn more about our mission, vision, and the story behind Guidon Ministries.",
+                    link: "about.html",
+                    buttonText: "Learn More"
+                },
+                {
+                    icon: "fas fa-book-open",
+                    title: "Statement of Faith",
+                    description: "Read our complete theological foundation and biblical convictions.",
+                    link: "statement-of-faith.html",
+                    buttonText: "Read Statement"
+                },
+                {
+                    icon: "fas fa-handshake",
+                    title: "Partner With Us",
+                    description: "Learn how you can support our mission to reach servicemembers with the gospel.",
+                    link: "donate.html",
+                    buttonText: "Get Involved"
+                }
+            ],
+            location: [
+                {
+                    icon: "fas fa-info-circle",
+                    title: "About Guidon",
+                    description: "Learn more about our mission and vision",
+                    link: "about.html",
+                    buttonText: "Learn More"
+                },
+                {
+                    icon: "fas fa-users",
+                    title: "Our Missionaries",
+                    description: "Meet the people serving at this location",
+                    link: "missionaries.html",
+                    buttonText: "View Missionaries"
+                },
+                {
+                    icon: "fas fa-handshake",
+                    title: "Join Our Mission",
+                    description: "Get involved in our ministry",
+                    link: "join.html",
+                    buttonText: "Get Involved"
+                }
+            ],
+            missionary: [
+                {
+                    icon: "fas fa-info-circle",
+                    title: "About Guidon",
+                    description: "Learn more about our mission and vision",
+                    link: "about.html",
+                    buttonText: "Learn More"
+                },
+                {
+                    icon: "fas fa-map-marker-alt",
+                    title: "Our Locations",
+                    description: "See where we serve",
+                    link: "locations.html",
+                    buttonText: "View Locations"
+                },
+                {
+                    icon: "fas fa-handshake",
+                    title: "Join Our Mission",
+                    description: "Get involved in our ministry",
+                    link: "join.html",
+                    buttonText: "Get Involved"
+                }
+            ]
+        };
+
+        return baseData[pageType] || baseData.about;
+    }
+}

@@ -1,0 +1,298 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Missionary - Guidon Ministries</title>
+    
+    <!-- Font Awesome for icons -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+    
+    <!-- Google Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@400;500;600;700&family=Merriweather:wght@300;400;700&display=swap" rel="stylesheet">
+    
+    <!-- Main stylesheet -->
+    <link rel="stylesheet" href="css/styles.css">
+</head>
+<body>
+    <!-- Navigation will be loaded here -->
+    <div id="nav"></div>
+
+    <!-- Hero Section -->
+    <div id="page-hero" data-title="Loading..." data-subtitle="Loading missionary details..."></div>
+
+    <!-- Missionary Details -->
+    <main class="main-content">
+        <section class="missionary-details-section">
+            <div class="container">
+                <div class="missionary-details-grid">
+                    <!-- First Column: Missionary Image + Location Card -->
+                    <div class="missionary-first-column">
+                        <!-- Missionary Image -->
+                        <div class="missionary-image-container">
+                            <img id="missionary-image" src="" alt="" onerror="this.style.display='none'; this.nextElementSibling.style.display='flex';">
+                            <div class="missionary-icon-fallback" style="display: none;">
+                                <i id="missionary-icon" class="fas fa-users"></i>
+                            </div>
+                        </div>
+
+                        <!-- Location Card (if missionary serves at a specific location) -->
+                        <div id="location-card-container" style="display: none;">
+                            <div class="location-card-missionary">
+                                <div class="location-image">
+                                    <img id="location-image" src="" alt="" onerror="this.style.display='none'; this.nextElementSibling.style.display='flex';">
+                                    <div class="location-icon-fallback" style="display: none;">
+                                        <i id="location-icon" class="fas fa-plane"></i>
+                                    </div>
+                                </div>
+                                <div class="location-info">
+                                    <h3 id="location-name">Loading...</h3>
+                                    <p id="location-address">Loading...</p>
+                                    <a href="#" id="location-link" class="cta-button primary">Learn More</a>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Second Column: Missionary Info -->
+                    <div class="missionary-info">
+                        <div class="missionary-description">
+                            <h3>Their Story</h3>
+                            <p id="missionary-description">Loading description...</p>
+                        </div>
+
+                        <!-- Contact Information -->
+                        <div class="contact-info">
+                            <h3>Contact Information</h3>
+                            <div class="contact-details">
+                                <div class="contact-item">
+                                    <i class="fas fa-envelope"></i>
+                                    <div>
+                                        <strong>Email:</strong>
+                                        <p id="contact-email">Loading...</p>
+                                    </div>
+                                </div>
+                                <div class="contact-item">
+                                    <i class="fas fa-phone"></i>
+                                    <div>
+                                        <strong>Phone:</strong>
+                                        <p id="contact-phone">Loading...</p>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- Ministry Focus -->
+                        <div class="ministry-focus">
+                            <h3>Ministry Focus</h3>
+                            <ul id="services-list">
+                                <!-- Services will be loaded dynamically -->
+                            </ul>
+                        </div>
+
+                        <!-- Newsletter Signup (only shown if present) -->
+                        <div id="newsletter-section" class="newsletter-section" style="display: none;">
+                            <h3>Stay Connected</h3>
+                            <p>Subscribe to receive updates about our ministry and upcoming events.</p>
+                            <a id="newsletter-button" href="#" target="_blank" class="cta-button primary" style="display: inline-block; margin-top: 1rem;">
+                                <i class="fas fa-envelope-open-text"></i>
+                                <span id="newsletter-button-text">Subscribe to Updates</span>
+                            </a>
+                        </div>
+
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Learn More Section -->
+        <div id="learn-more-container"></div>
+    </main>
+
+    <!-- Footer will be loaded here -->
+    <div id="footer"></div>
+
+        <!-- No external dependencies needed for JSON loading -->
+
+    <!-- JavaScript -->
+    <script src="js/components.js"></script>
+    <script type="module" src="js/card-components.js"></script>
+    <script src="js/learn-more-component.js"></script>
+    <script>
+        document.addEventListener('DOMContentLoaded', function() {
+            // Get missionary ID or slug from URL parameters
+            const urlParams = new URLSearchParams(window.location.search);
+            const missionaryId = urlParams.get('id');
+            const missionarySlug = urlParams.get('slug');
+            
+            if (!missionaryId && !missionarySlug) {
+                loadPageHero('page-hero', 'Missionary Not Found', 'The requested missionary could not be found.');
+                return;
+            }
+
+            // Load missionary data
+            loadMissionaryDetails(missionaryId, missionarySlug);
+        });
+
+        async function loadMissionaryDetails(missionaryId, missionarySlug) {
+            try {
+                // Load missionaries from JSON file
+                const response = await fetch('data/missionaries.json');
+                if (!response.ok) {
+                    throw new Error(`HTTP error! status: ${response.status}`);
+                }
+                const missionaries = await response.json();
+                
+                // Find the missionary by slug first, then fall back to ID
+                const missionary = missionaries.find(miss => 
+                    (missionarySlug && miss.slug === missionarySlug) || 
+                    (missionaryId && miss.id === missionaryId)
+                );
+                
+                if (!missionary) {
+                    loadPageHero('page-hero', 'Missionary Not Found', 'The requested missionary could not be found.');
+                    return;
+                }
+
+                // Update page content
+                document.getElementById('missionary-description').textContent = missionary.description;
+                document.getElementById('contact-email').textContent = missionary.contact.email;
+                document.getElementById('contact-phone').textContent = missionary.contact.phone;
+                
+                // Update image
+                const image = document.getElementById('missionary-image');
+                console.log('Missionary object:', missionary);
+                console.log('Missionary photo data:', missionary.photo);
+                const imageSrc = missionary.photo.url || `assets/images/missionaries/${missionary.id}.png`;
+                console.log('Setting missionary image src to:', `${imageSrc}?t=${Date.now()}`);
+                image.src = `${imageSrc}?t=${Date.now()}`;
+                image.alt = missionary.name;
+                console.log('Image src after setting:', image.src);
+                
+                // Add load/error handlers
+                image.onload = function() {
+                    console.log('✅ Missionary image loaded successfully!');
+                    // Hide the fallback icon when image loads
+                    document.querySelector('.missionary-icon-fallback').style.display = 'none';
+                    this.style.display = 'block';
+                };
+                image.onerror = function() {
+                    console.error('❌ Missionary image failed to load:', this.src);
+                    // Show the fallback icon when image fails
+                    document.querySelector('.missionary-icon-fallback').style.display = 'flex';
+                    this.style.display = 'none';
+                };
+                
+                // Update icon fallback
+                document.getElementById('missionary-icon').className = missionary.photo.placeholder;
+                
+                // Update services
+                const servicesList = document.getElementById('services-list');
+                const services = missionary.ministryFocus.map(service => 
+                    `<li>${service}</li>`
+                ).join('');
+                servicesList.innerHTML = services;
+                
+                // Update newsletter section (only show if present)
+                if (missionary.newsletter && missionary.newsletter.url) {
+                    const newsletterSection = document.getElementById('newsletter-section');
+                    const newsletterButton = document.getElementById('newsletter-button');
+                    const newsletterButtonText = document.getElementById('newsletter-button-text');
+                    
+                    newsletterButton.href = missionary.newsletter.url;
+                    
+                    // Use custom button text if provided, otherwise use default
+                    if (missionary.newsletter.buttonText) {
+                        newsletterButtonText.textContent = missionary.newsletter.buttonText;
+                    }
+                    
+                    newsletterSection.style.display = 'block';
+                }
+                
+                // Update page title
+                document.title = `${missionary.name} - Guidon Ministries`;
+                
+                // Update hero section
+                const heroElement = document.getElementById('page-hero');
+                heroElement.setAttribute('data-title', missionary.name);
+                heroElement.setAttribute('data-subtitle', `Serving at ${missionary.location}`);
+                
+                // Reload the hero content with updated data
+                loadPageHero('page-hero', missionary.name, `Serving at ${missionary.location}`);
+                
+                // Load location data if this missionary serves at a specific location
+                if (missionary.locationId) {
+                    await loadLocationForMissionary(missionary.locationId);
+                }
+                
+                // Load Learn More section
+                LearnMoreComponent.render('learn-more-container', 'missionary');
+                
+            } catch (error) {
+                console.error('Error loading missionary details:', error);
+                // Update hero section with error message
+                loadPageHero('page-hero', 'Error Loading Missionary', 'There was an error loading the missionary details.');
+            }
+        }
+
+        async function loadLocationForMissionary(locationId) {
+            try {
+                // Load locations from JSON file
+                const response = await fetch('data/locations.json');
+                if (!response.ok) {
+                    throw new Error(`HTTP error! status: ${response.status}`);
+                }
+                const locations = await response.json();
+                
+                // Find the location by ID
+                const location = locations.find(loc => loc.id === locationId);
+                
+                if (!location) {
+                    document.getElementById('location-card-container').style.display = 'none';
+                    return;
+                }
+                
+                // Show the location card
+                document.getElementById('location-card-container').style.display = 'block';
+                
+                // Update location content
+                document.getElementById('location-name').textContent = location.name;
+                document.getElementById('location-address').textContent = `${location.city}, ${location.state}`;
+                document.getElementById('location-link').href = `location.html?id=${location.id}`;
+                
+                // Update location image
+                const locationImage = document.getElementById('location-image');
+                console.log('Loading location image for:', location.name);
+                console.log('Location images data:', location.images);
+                const locationImageSrc = location.images?.main || `assets/images/locations/${location.id}.png`;
+                console.log('Setting location image src to:', `${locationImageSrc}?t=${Date.now()}`);
+                locationImage.src = `${locationImageSrc}?t=${Date.now()}`;
+                locationImage.alt = location.name;
+                
+                // Add load/error handlers for location image
+                locationImage.onload = function() {
+                    console.log('✅ Location image loaded successfully on missionary page!');
+                    // Hide the fallback icon when image loads
+                    document.querySelector('.location-icon-fallback').style.display = 'none';
+                    this.style.display = 'block';
+                };
+                locationImage.onerror = function() {
+                    console.error('❌ Location image failed to load on missionary page:', this.src);
+                    // Show the fallback icon when image fails
+                    document.querySelector('.location-icon-fallback').style.display = 'flex';
+                    this.style.display = 'none';
+                };
+                
+                // Update location icon fallback
+                document.getElementById('location-icon').className = location.icon;
+            } catch (error) {
+                console.error('Error loading location for missionary:', error);
+                // Hide the location card on error
+                document.getElementById('location-card-container').style.display = 'none';
+            }
+        }
+    </script>
+</body>
+</html>
