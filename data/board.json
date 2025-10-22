@@ -9,6 +9,28 @@
       "placeholder": "fas fa-user"
     },
     "order": 1
+  },
+  {
+    "id": "2",
+    "name": "Coming Soon",
+    "title": "Board Member",
+    "bio": "We are in the process of expanding our board of directors. If you're interested in serving in a leadership capacity, please contact us.",
+    "photo": {
+      "url": "",
+      "placeholder": "fas fa-user"
+    },
+    "order": 2
+  },
+  {
+    "id": "3",
+    "name": "Coming Soon",
+    "title": "Board Member",
+    "bio": "We are in the process of expanding our board of directors. If you're interested in serving in a leadership capacity, please contact us.",
+    "photo": {
+      "url": "",
+      "placeholder": "fas fa-user"
+    },
+    "order": 3
   }
 ]
 
