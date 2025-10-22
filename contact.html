@@ -92,7 +92,16 @@
                         <p>Fill out the form below and we'll get back to you as soon as possible.</p>
                     </div>
                     
-                    <form class="contact-form">
+                    <form class="contact-form" action="https://api.web3forms.com/submit" method="POST">
+                        <!-- Web3Forms Access Key - Get yours at https://web3forms.com -->
+                        <input type="hidden" name="access_key" value="YOUR_ACCESS_KEY_HERE">
+                        
+                        <!-- Optional: Redirect after submission -->
+                        <input type="hidden" name="redirect" value="https://guidon-website.vercel.app/thank-you.html">
+                        
+                        <!-- Optional: Custom subject line -->
+                        <input type="hidden" name="from_name" value="Guidon Contact Form">
+                        
                         <div class="form-row">
                             <div class="form-group">
                                 <label for="name">Full Name *</label>
@@ -127,6 +136,9 @@
                             <label for="message">Message *</label>
                             <textarea id="message" name="message" rows="6" placeholder="Please share your message or question with us..." required></textarea>
                         </div>
+                        
+                        <!-- Honeypot for spam protection -->
+                        <input type="checkbox" name="botcheck" class="hidden" style="display: none;">
                         
                         <div class="form-actions">
                             <button type="submit" class="cta-button primary large">
