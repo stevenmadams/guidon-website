@@ -6068,66 +6068,44 @@ givebutter-widget {
    ================================ */
 
 .error-404-section {
-    padding: 5rem 0;
-    min-height: 80vh;
+    padding: 8rem 0 6rem;
+    min-height: 70vh;
     display: flex;
     align-items: center;
 }
 
 .error-404-content {
-    max-width: 900px;
+    max-width: 700px;
     margin: 0 auto;
     text-align: center;
 }
 
-.error-404-visual {
-    position: relative;
+.error-404-header {
     margin-bottom: 3rem;
 }
 
-.error-number {
-    font-size: 12rem;
+.error-404-title {
+    font-size: 10rem;
     font-weight: 700;
-    color: var(--antique-gold);
-    opacity: 0.2;
+    color: var(--dark-burgundy);
     line-height: 1;
+    margin-bottom: 1rem;
     font-family: 'Cinzel', serif;
 }
 
-.error-icon {
-    position: absolute;
-    top: 50%;
-    left: 50%;
-    transform: translate(-50%, -50%);
-}
-
-.error-icon i {
-    font-size: 5rem;
-    color: var(--dark-burgundy);
-    animation: float 3s ease-in-out infinite;
-}
-
-@keyframes float {
-    0%, 100% {
-        transform: translateY(0);
-    }
-    50% {
-        transform: translateY(-20px);
-    }
-}
-
-.error-404-content h1 {
+.error-404-header h2 {
     color: var(--eerie-black);
-    font-size: 2.5rem;
+    font-size: 2rem;
     margin-bottom: 1rem;
 }
 
 .error-message {
-    font-size: 1.2rem;
+    font-size: 1.1rem;
     color: var(--eerie-black);
-    opacity: 0.8;
-    margin-bottom: 3rem;
+    opacity: 0.7;
     line-height: 1.6;
+    max-width: 500px;
+    margin: 0 auto;
 }
 
 .error-actions {
@@ -6138,103 +6116,62 @@ givebutter-widget {
     flex-wrap: wrap;
 }
 
-.quick-links-404 {
-    background: #F8F9FA;
-    padding: 3rem 2rem;
-    border-radius: 12px;
-    margin-bottom: 3rem;
+.helpful-links-404 {
+    padding-top: 2rem;
+    border-top: 2px solid rgba(196, 167, 71, 0.2);
 }
 
-.quick-links-404 h3 {
+.helpful-links-404 h3 {
     color: var(--eerie-black);
-    margin-bottom: 2rem;
-    font-size: 1.5rem;
-}
-
-.links-grid {
-    display: grid;
-    grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
-    gap: 1rem;
-    max-width: 700px;
-    margin: 0 auto;
-}
-
-.quick-link-card {
-    display: flex;
-    flex-direction: column;
-    align-items: center;
-    gap: 0.75rem;
-    padding: 1.5rem 1rem;
-    background: white;
-    border: 2px solid transparent;
-    border-radius: 8px;
-    text-decoration: none;
-    color: var(--eerie-black);
-    transition: all 0.3s ease;
-}
-
-.quick-link-card:hover {
-    border-color: var(--antique-gold);
-    transform: translateY(-5px);
-    box-shadow: 0 6px 20px rgba(0, 0, 0, 0.1);
-}
-
-.quick-link-card i {
-    font-size: 2rem;
-    color: var(--antique-gold);
-    transition: transform 0.3s ease;
-}
-
-.quick-link-card:hover i {
-    transform: scale(1.1);
-}
-
-.quick-link-card span {
-    font-weight: 600;
-    font-size: 0.95rem;
-}
-
-.error-quote {
-    background: linear-gradient(135deg, var(--dark-burgundy), #7a1f1f);
-    color: var(--light-parchment);
-    padding: 2.5rem 2rem;
-    border-radius: 12px;
-    position: relative;
-    max-width: 600px;
-    margin: 0 auto;
-}
-
-.error-quote .fa-quote-left {
-    font-size: 2rem;
-    opacity: 0.3;
-    margin-bottom: 1rem;
-}
-
-.error-quote p {
+    margin-bottom: 1.5rem;
     font-size: 1.2rem;
-    font-style: italic;
-    line-height: 1.6;
-    margin-bottom: 1rem;
 }
 
-.error-quote .quote-reference {
-    display: block;
-    font-size: 0.95rem;
-    opacity: 0.9;
-    font-weight: 600;
+.links-list {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 1.5rem;
+    justify-content: center;
+}
+
+.links-list a {
+    color: var(--dark-burgundy);
+    text-decoration: none;
+    font-weight: 500;
+    transition: all 0.3s ease;
+    position: relative;
+}
+
+.links-list a::after {
+    content: '';
+    position: absolute;
+    bottom: -3px;
+    left: 0;
+    width: 0;
+    height: 2px;
+    background: var(--antique-gold);
+    transition: width 0.3s ease;
+}
+
+.links-list a:hover {
+    color: var(--antique-gold);
+}
+
+.links-list a:hover::after {
+    width: 100%;
 }
 
 @media (max-width: 768px) {
-    .error-number {
-        font-size: 8rem;
+    .error-404-section {
+        padding: 5rem 0 4rem;
     }
     
-    .error-icon i {
-        font-size: 3.5rem;
+    .error-404-title {
+        font-size: 6rem;
     }
     
-    .error-404-content h1 {
-        font-size: 2rem;
+    .error-404-header h2 {
+        font-size: 1.5rem;
     }
     
     .error-message {
@@ -6243,18 +6180,18 @@ givebutter-widget {
     
     .error-actions {
         flex-direction: column;
+        max-width: 300px;
+        margin-left: auto;
+        margin-right: auto;
     }
     
     .error-actions .cta-button {
         width: 100%;
     }
     
-    .links-grid {
-        grid-template-columns: repeat(2, 1fr);
-    }
-    
-    .quick-links-404 {
-        padding: 2rem 1rem;
+    .links-list {
+        flex-direction: column;
+        gap: 1rem;
     }
 }
 
