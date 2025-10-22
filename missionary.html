@@ -84,14 +84,6 @@
                             </div>
                         </div>
 
-                        <!-- Ministry Focus -->
-                        <div class="ministry-focus">
-                            <h3>Ministry Focus</h3>
-                            <ul id="services-list">
-                                <!-- Services will be loaded dynamically -->
-                            </ul>
-                        </div>
-
                         <!-- Newsletter Signup (only shown if present) -->
                         <div id="newsletter-section" class="newsletter-section" style="display: none;">
                             <h3>Stay Connected</h3>
@@ -195,13 +187,6 @@
                 
                 // Update icon fallback
                 document.getElementById('missionary-icon').className = missionary.photo.placeholder;
-                
-                // Update services
-                const servicesList = document.getElementById('services-list');
-                const services = missionary.ministryFocus.map(service => 
-                    `<li>${service}</li>`
-                ).join('');
-                servicesList.innerHTML = services;
                 
                 // Update newsletter section (only show if present)
                 if (missionary.newsletter && missionary.newsletter.url) {
