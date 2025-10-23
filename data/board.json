@@ -14,9 +14,9 @@
     "id": "2",
     "name": "Eric Conn",
     "title": "Board Member",
-    "bio": "We are in the process of expanding our board of directors. ",
+    "bio": "Eric serves as Executive Pastor of Refuge Church in Utah and CEO of New Christendom Press. His leadership in both pastoral ministry and Christian publishing brings valuable perspective to Guidon's mission of equipping servicemembers with sound biblical teaching.",
     "photo": {
-      "url": "",
+      "url": "assets/images/board/Eric.png",
       "placeholder": "fas fa-user"
     },
     "order": 2
@@ -25,9 +25,9 @@
     "id": "3",
     "name": "David Landis",
     "title": "Treasurer",
-    "bio": "We are in the process of expanding our board of directors. ",
+    "bio": "David is a CPA and Tax Associate specializing in financial accounting in Silicon Valley, California. His expertise in financial stewardship and tax compliance ensures Guidon operates with the highest standards of fiscal responsibility and accountability.",
     "photo": {
-      "url": "",
+      "url": "assets/images/board/David.png",
       "placeholder": "fas fa-user"
     },
     "order": 3
