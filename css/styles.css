@@ -2393,9 +2393,9 @@ a[href*="logos.com"]:hover {
     box-shadow: 0 4px 6px rgba(0, 0, 0, 0.1);
 }
 
-/* Creme cards (for white backgrounds) */
+/* Parchment cards (for white backgrounds) */
 .card-creme {
-    background: #E8DCC8;
+    background: #F0E6D2;
     border-radius: 8px;
     padding: 2rem;
     box-shadow: 0 4px 6px rgba(0, 0, 0, 0.1);
@@ -3676,7 +3676,7 @@ givebutter-widget {
 }
 
 .pillar-card {
-    background: #D4C5B0;
+    background: #F0E6D2;
     border-radius: 8px;
     padding: 2rem;
     text-align: center;
@@ -3899,7 +3899,7 @@ givebutter-widget {
 }
 
 .impact-statement {
-    background: #D4C5B0;
+    background: #F0E6D2;
     border-radius: 8px;
     padding: 3rem 2rem;
     text-align: center;
