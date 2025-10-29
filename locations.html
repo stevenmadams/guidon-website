@@ -90,97 +90,8 @@
             </div>
         </section>
 
-        <!-- Learn More Carousel Section -->
-        <section class="learn-more-carousel">
-            <div class="container">
-                <h2 class="section-title centered">Learn More</h2>
-                <p class="section-description centered">Explore additional resources to learn more about our ministry, leadership, and beliefs.</p>
-            </div>
-            
-            <div class="carousel-container">
-                <div class="carousel-track" id="carousel-track">
-                    <!-- 1. Why Guidon? -->
-                    <div class="carousel-card">
-                        <div class="card-icon">
-                            <i class="fas fa-flag"></i>
-                        </div>
-                        <h3>Why Guidon?</h3>
-                        <p>Discover the meaning behind our name and how we guide servicemembers to Christ.</p>
-                        <a href="about.html" class="cta-button">Learn About Us</a>
-                    </div>
-                    
-                    <!-- 2. Our Story -->
-                    <div class="carousel-card">
-                        <div class="card-icon">
-                            <i class="fas fa-book-open"></i>
-                        </div>
-                        <h3>Our Story</h3>
-                        <p>Learn about the inspiring journey that led us to serve those who serve our nation.</p>
-                        <a href="about.html#story" class="cta-button">Read Our Story</a>
-                    </div>
-                    
-                    <!-- 3. Partner With Us -->
-                    <div class="carousel-card">
-                        <div class="card-icon">
-                            <i class="fas fa-handshake"></i>
-                        </div>
-                        <h3>Partner With Us</h3>
-                        <p>Learn how you can support our mission to reach servicemembers with the gospel.</p>
-                        <a href="donate.html" class="cta-button">Get Involved</a>
-                    </div>
-                    
-                    <!-- 4. Find Us -->
-                    <div class="carousel-card">
-                        <div class="card-icon">
-                            <i class="fas fa-map-marker-alt"></i>
-                        </div>
-                        <h3>Find Us</h3>
-                        <p>Discover our locations and connect with missionaries serving near military bases.</p>
-                        <a href="locations.html" class="cta-button">View Locations</a>
-                    </div>
-                    
-                    <!-- 5. Join Our Mission -->
-                    <div class="carousel-card">
-                        <div class="card-icon">
-                            <i class="fas fa-user-plus"></i>
-                        </div>
-                        <h3>Join Our Mission</h3>
-                        <p>Learn about opportunities to serve as a missionary or chapter leader.</p>
-                        <a href="join.html" class="cta-button">Join Us</a>
-                    </div>
-                    
-                    <!-- 6. Contact Us -->
-                    <div class="carousel-card">
-                        <div class="card-icon">
-                            <i class="fas fa-envelope"></i>
-                        </div>
-                        <h3>Contact Us</h3>
-                        <p>Get in touch with questions, prayer requests, or partnership inquiries.</p>
-                        <a href="contact.html" class="cta-button">Contact</a>
-                    </div>
-                    
-                    <!-- 7. Statement of Faith -->
-                    <div class="carousel-card">
-                        <div class="card-icon">
-                            <i class="fas fa-cross"></i>
-                        </div>
-                        <h3>Statement of Faith</h3>
-                        <p>Read our complete theological foundation and biblical convictions.</p>
-                        <a href="statement-of-faith.html" class="cta-button">Read Statement</a>
-                    </div>
-                    
-                    <!-- 8. Board of Directors -->
-                    <div class="carousel-card">
-                        <div class="card-icon">
-                            <i class="fas fa-users"></i>
-                        </div>
-                        <h3>Board of Directors</h3>
-                        <p>Meet the leaders who guide our ministry and provide strategic direction.</p>
-                        <a href="board.html" class="cta-button">View Board</a>
-                    </div>
-                </div>
-            </div>
-        </section>
+        <!-- Learn More Section -->
+        <div id="learn-more-container"></div>
     </main>
 
     <!-- Footer will be loaded here -->
@@ -256,6 +167,8 @@
         function loadAdditionalData() {
             try {
                 TemplateSystem.renderComponents('expansion-container', StaticData.expansionItems, TemplateSystem.createExpansionItem);
+                // Load Learn More section
+                LearnMoreComponent.render('learn-more-container', 'locations');
             } catch (error) {
                 console.error('Error loading additional data:', error);
             }
