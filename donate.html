@@ -161,10 +161,16 @@
                 
                 // Apply consistent card styling to dynamically loaded cards
                 setTimeout(() => {
-                    // Add creme card styling to pillar cards
+                    // Add creme card styling to pillar cards (bg-white section)
                     const pillarCards = document.querySelectorAll('#pillars-container .pillar-card');
                     pillarCards.forEach(card => {
                         card.classList.add('card-creme');
+                    });
+                    
+                    // Add white card styling to donation method cards (bg-creme section)
+                    const donationMethodCards = document.querySelectorAll('#donation-methods-container .donation-method');
+                    donationMethodCards.forEach(card => {
+                        card.classList.add('card-white');
                     });
                 }, 100);
             } catch (error) {
