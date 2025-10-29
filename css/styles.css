@@ -5256,11 +5256,12 @@ givebutter-widget {
 }
 
 .future-locations {
-    background: rgba(8, 14, 33, 0.05);
-    border-radius: 20px;
+    background: #ffffff;
+    border-radius: 8px;
     padding: 3rem 2rem;
     margin: 2rem 0;
     text-align: center;
+    box-shadow: 0 4px 6px rgba(0, 0, 0, 0.1);
 }
 
 .expansion-info {
