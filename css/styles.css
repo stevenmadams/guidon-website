@@ -1183,7 +1183,7 @@ section {
 }
 
 .opportunity-card {
-    background: white;
+    background: #F0E6D2;
     padding: 2.5rem;
     border-radius: 12px;
     box-shadow: 0 4px 6px rgba(0, 0, 0, 0.1);
@@ -1256,7 +1256,7 @@ section {
 }
 
 .expansion-card {
-    background: white;
+    background: #F0E6D2;
     padding: 2rem;
     border-radius: 12px;
     box-shadow: 0 4px 6px rgba(0, 0, 0, 0.1);
