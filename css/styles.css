@@ -5933,7 +5933,7 @@ givebutter-widget {
 
 @media screen and (max-width: 768px) {
     .page-hero {
-        padding: 7rem 0 3rem;
+        padding: 7rem 0 4rem;
     }
     
     .page-hero-content {
@@ -5995,7 +5995,7 @@ givebutter-widget {
 
 @media screen and (max-width: 480px) {
     .page-hero {
-        padding: 6.5rem 0 2rem;
+        padding: 6.5rem 0 3rem;
     }
     
     .donation-form-container,
