@@ -3678,19 +3678,16 @@ givebutter-widget {
 }
 
 .pillar-card {
-    background: rgba(255, 255, 255, 0.1);
-    backdrop-filter: blur(15px);
-    -webkit-backdrop-filter: blur(15px);
-    border-radius: 20px;
+    border-radius: 8px;
     padding: 2rem;
     text-align: center;
-    border: 1px solid rgba(196, 167, 71, 0.1);
+    box-shadow: 0 4px 6px rgba(0, 0, 0, 0.1);
     transition: transform 0.3s ease, box-shadow 0.3s ease;
 }
 
 .pillar-card:hover {
     transform: translateY(-5px);
-    box-shadow: 0 10px 30px rgba(196, 167, 71, 0.15);
+    box-shadow: 0 10px 30px rgba(0, 0, 0, 0.15);
 }
 
 .pillar-card i {
@@ -3868,19 +3865,16 @@ givebutter-widget {
 }
 
 .donation-method {
-    background: rgba(255, 255, 255, 0.1);
-    backdrop-filter: blur(15px);
-    -webkit-backdrop-filter: blur(15px);
-    border-radius: 20px;
+    border-radius: 8px;
     padding: 2rem;
     text-align: center;
-    border: 1px solid rgba(196, 167, 71, 0.1);
+    box-shadow: 0 4px 6px rgba(0, 0, 0, 0.1);
     transition: transform 0.3s ease, box-shadow 0.3s ease;
 }
 
 .donation-method:hover {
     transform: translateY(-5px);
-    box-shadow: 0 10px 30px rgba(196, 167, 71, 0.1);
+    box-shadow: 0 10px 30px rgba(0, 0, 0, 0.15);
 }
 
 .donation-method i {
