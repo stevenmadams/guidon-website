@@ -402,66 +402,68 @@ section {
 }
 
 /* ================================
-   Curved Section Dividers
+   Curved Section Dividers (Flag Wave Style)
    ================================ */
 
-/* Base curve styling for sections */
+/* Base wave styling for sections */
 .wave-bottom {
     position: relative;
-    padding-bottom: 4rem;
+    padding-bottom: 6rem;
 }
 
 .wave-bottom::after {
     content: '';
     position: absolute;
-    bottom: -1px;
+    bottom: 0;
     left: 0;
     width: 100%;
-    height: 80px;
-    z-index: 1;
-    clip-path: ellipse(60% 100% at 50% 100%);
+    height: 120px;
+    z-index: 10;
+    background-repeat: repeat-x;
+    background-size: 100% 100%;
 }
 
-/* Specific color variants */
+/* Specific color variants - using wavy flag pattern */
 .wave-bottom-white::after {
-    background: var(--white);
+    background-image: url('data:image/svg+xml,<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 120" preserveAspectRatio="none"><path d="M0,0 Q150,40 300,0 T600,0 T900,0 T1200,0 L1200,120 Q1050,80 900,120 T600,120 T300,120 T0,120 Z" fill="%23fdf8f0"/></svg>');
 }
 
 .wave-bottom-creme::after {
-    background: var(--creme);
+    background-image: url('data:image/svg+xml,<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 120" preserveAspectRatio="none"><path d="M0,0 Q150,40 300,0 T600,0 T900,0 T1200,0 L1200,120 Q1050,80 900,120 T600,120 T300,120 T0,120 Z" fill="%23f5eee1"/></svg>');
 }
 
 .wave-bottom-dark::after {
-    background: var(--midnight-blue-black);
+    background-image: url('data:image/svg+xml,<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 120" preserveAspectRatio="none"><path d="M0,0 Q150,40 300,0 T600,0 T900,0 T1200,0 L1200,120 Q1050,80 900,120 T600,120 T300,120 T0,120 Z" fill="%23080e21"/></svg>');
 }
 
 .wave-bottom-light::after {
-    background: var(--light-parchment);
+    background-image: url('data:image/svg+xml,<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 120" preserveAspectRatio="none"><path d="M0,0 Q150,40 300,0 T600,0 T900,0 T1200,0 L1200,120 Q1050,80 900,120 T600,120 T300,120 T0,120 Z" fill="%23f0ece3"/></svg>');
 }
 
-/* Wave top for sections that need a curve on top */
+/* Wave top for sections that need a wave on top */
 .wave-top {
     position: relative;
-    padding-top: 4rem;
+    padding-top: 6rem;
 }
 
 .wave-top::before {
     content: '';
     position: absolute;
-    top: -1px;
+    top: 0;
     left: 0;
     width: 100%;
-    height: 80px;
-    z-index: 1;
-    clip-path: ellipse(60% 100% at 50% 0%);
+    height: 120px;
+    z-index: 10;
+    background-repeat: repeat-x;
+    background-size: 100% 100%;
 }
 
 .wave-top-white::before {
-    background: var(--white);
+    background-image: url('data:image/svg+xml,<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 120" preserveAspectRatio="none"><path d="M0,120 Q150,80 300,120 T600,120 T900,120 T1200,120 L1200,0 Q1050,40 900,0 T600,0 T300,0 T0,0 Z" fill="%23fdf8f0"/></svg>');
 }
 
 .wave-top-creme::before {
-    background: var(--creme);
+    background-image: url('data:image/svg+xml,<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 120" preserveAspectRatio="none"><path d="M0,120 Q150,80 300,120 T600,120 T900,120 T1200,120 L1200,0 Q1050,40 900,0 T600,0 T300,0 T0,0 Z" fill="%23f5eee1"/></svg>');
 }
 
 /* ================================
@@ -486,13 +488,14 @@ section {
 .hero::after {
     content: '';
     position: absolute;
-    bottom: -1px;
+    bottom: 0;
     left: 0;
     width: 100%;
-    height: 80px;
-    background: var(--white);
-    clip-path: ellipse(60% 100% at 50% 100%);
-    z-index: 1;
+    height: 120px;
+    z-index: 10;
+    background-image: url('data:image/svg+xml,<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 120" preserveAspectRatio="none"><path d="M0,0 Q150,40 300,0 T600,0 T900,0 T1200,0 L1200,120 Q1050,80 900,120 T600,120 T300,120 T0,120 Z" fill="%23fdf8f0"/></svg>');
+    background-repeat: repeat-x;
+    background-size: 100% 100%;
 }
 
 
