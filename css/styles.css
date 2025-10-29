@@ -3678,6 +3678,7 @@ givebutter-widget {
 }
 
 .pillar-card {
+    background: #EFE8DB;
     border-radius: 8px;
     padding: 2rem;
     text-align: center;
@@ -3865,6 +3866,7 @@ givebutter-widget {
 }
 
 .donation-method {
+    background: #ffffff;
     border-radius: 8px;
     padding: 2rem;
     text-align: center;
@@ -3899,11 +3901,12 @@ givebutter-widget {
 }
 
 .impact-statement {
-    background: rgba(8, 14, 33, 0.05);
-    border-radius: 20px;
+    background: #EFE8DB;
+    border-radius: 8px;
     padding: 3rem 2rem;
     text-align: center;
     margin: 4rem 0;
+    box-shadow: 0 4px 6px rgba(0, 0, 0, 0.1);
 }
 
 .impact-statement h3 {
