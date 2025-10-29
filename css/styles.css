@@ -3638,12 +3638,10 @@ givebutter-widget {
 
 .donation-section {
     padding: 4rem 0;
-    background: var(--light-parchment);
 }
 
 .donation-options-section {
     padding: 4rem 0;
-    background: white;
 }
 
 .donation-content {
