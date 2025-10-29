@@ -402,6 +402,44 @@ section {
 }
 
 /* ================================
+   Section Gradient Transitions
+   ================================ */
+
+.gradient-fade-bottom {
+    position: relative;
+}
+
+.gradient-fade-bottom::after {
+    content: '';
+    position: absolute;
+    bottom: 0;
+    left: 0;
+    width: 100%;
+    height: 150px;
+    z-index: 0;
+    pointer-events: none;
+}
+
+/* Specific gradient variants */
+.fade-to-white::after {
+    background: linear-gradient(to bottom, transparent 0%, rgba(253, 248, 240, 0.3) 50%, rgba(253, 248, 240, 1) 100%);
+}
+
+.fade-to-creme::after {
+    background: linear-gradient(to bottom, transparent 0%, rgba(245, 238, 225, 0.3) 50%, rgba(245, 238, 225, 1) 100%);
+}
+
+.fade-to-light::after {
+    background: linear-gradient(to bottom, transparent 0%, rgba(240, 236, 227, 0.3) 50%, rgba(240, 236, 227, 1) 100%);
+}
+
+/* Ensure content stays above gradient */
+.gradient-fade-bottom > * {
+    position: relative;
+    z-index: 1;
+}
+
+/* ================================
    Hero Section
    ================================ */
 
