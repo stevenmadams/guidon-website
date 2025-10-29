@@ -2374,7 +2374,7 @@ a[href*="logos.com"]:hover {
 
 /* White background sections */
 .bg-white {
-    background: white;
+    background: #ffffff;
 }
 
 /* Creme background sections */
@@ -2387,7 +2387,7 @@ a[href*="logos.com"]:hover {
 
 /* White cards (for creme backgrounds) */
 .card-white {
-    background: white;
+    background: #ffffff;
     border-radius: 8px;
     padding: 2rem;
     box-shadow: 0 4px 6px rgba(0, 0, 0, 0.1);
@@ -2395,7 +2395,7 @@ a[href*="logos.com"]:hover {
 
 /* Creme cards (for white backgrounds) */
 .card-creme {
-    background: var(--light-parchment);
+    background: #EFE8DB;
     border-radius: 8px;
     padding: 2rem;
     box-shadow: 0 4px 6px rgba(0, 0, 0, 0.1);
