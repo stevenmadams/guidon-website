@@ -4619,6 +4619,71 @@ givebutter-widget {
     font-weight: 600;
 }
 
+.story-card {
+    max-width: 900px;
+    margin: 0 auto;
+}
+
+.story-card h3 {
+    color: var(--midnight-blue-black);
+    margin-top: 2rem;
+    margin-bottom: 1rem;
+    font-size: 1.5rem;
+}
+
+.story-card h3:first-child {
+    margin-top: 0;
+}
+
+.story-card p {
+    margin-bottom: 1rem;
+    line-height: 1.8;
+}
+
+/* Read More functionality - mobile only */
+.story-read-more-btn {
+    display: none;
+}
+
+@media (max-width: 768px) {
+    .story-expandable {
+        max-height: 0;
+        overflow: hidden;
+        transition: max-height 0.3s ease;
+    }
+    
+    .story-expandable.expanded {
+        max-height: 2000px;
+    }
+    
+    .story-read-more-btn {
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        gap: 0.5rem;
+        width: 100%;
+        margin-top: 1.5rem;
+        padding: 0.875rem;
+        background: var(--antique-gold);
+        color: var(--midnight-blue-black);
+        border: none;
+        border-radius: 8px;
+        font-weight: 600;
+        font-size: 1rem;
+        cursor: pointer;
+        transition: all 0.3s ease;
+    }
+    
+    .story-read-more-btn:hover {
+        background: #d4b857;
+        transform: translateY(-2px);
+    }
+    
+    .story-read-more-btn i {
+        transition: transform 0.3s ease;
+    }
+}
+
 /* Story Two-Column Layout */
 .story-layout {
     display: flex;

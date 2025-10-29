@@ -116,14 +116,21 @@
                     <p>Guidon Ministries was founded out of conviction that this generation of servicemembers faces a spiritual crossroads. The military has long been a place of discipline, duty, and sacrifice, yet today those virtues are often detached from truth. Many young men and women enter service without grounding in Scripture, without a connection to a local church, and without a clear picture of what faithful obedience looks like in a shifting culture.</p>
                     <p>Guidon exists to meet that need. We raise up missionaries to the military community, people who proclaim Christ, live with integrity, and strengthen the church on and around military bases.</p>
                     
-                    <h3>Rooted in Conviction</h3>
-                    <p>The call to reach servicemembers is not new, but the urgency has grown. Our culture is changing rapidly, and the armed forces reflect that change. Moral clarity has given way to confusion. Conviction is often replaced by comfort. The next generation needs truth that does not move.</p>
-                    <p>In September 2025, Charlie Kirk was martyred while speaking at Utah Valley University. His death, combined with a rising generation hungry for truth, made clear that Christianity must take a stand. What Charlie had been doing on college campuses—challenging young people with conviction and biblical truth—was stirring hearts across the nation.</p>
-                    <p>That raised an important question: Who is doing this for the military? When the founders looked for conservative, biblically faithful ministries reaching servicemembers with truth and discipling them in sound doctrine, they found a gap that needed to be filled. Out of that conviction, Guidon was born.</p>
+                    <div class="story-expandable">
+                        <h3>Rooted in Conviction</h3>
+                        <p>The call to reach servicemembers is not new, but the urgency has grown. Our culture is changing rapidly, and the armed forces reflect that change. Moral clarity has given way to confusion. Conviction is often replaced by comfort. The next generation needs truth that does not move.</p>
+                        <p>In September 2025, Charlie Kirk was martyred while speaking at Utah Valley University. His death, combined with a rising generation hungry for truth, made clear that Christianity must take a stand. What Charlie had been doing on college campuses—challenging young people with conviction and biblical truth—was stirring hearts across the nation.</p>
+                        <p>That raised an important question: Who is doing this for the military? When the founders looked for conservative, biblically faithful ministries reaching servicemembers with truth and discipling them in sound doctrine, they found a gap that needed to be filled. Out of that conviction, Guidon was born.</p>
+                        
+                        <h3>The Moment Before Us</h3>
+                        <p>This is a decisive time. Across the country, young adults are searching for stability and meaning. Many are open to truth but lack direction. The military is full of opportunity, structured yet transient, and ready for faithful influence.</p>
+                        <p><strong>Guidon exists for this moment, to be a rally point for servicemembers who want to stand firm in truth and live faithfully in a world that has forgotten what faithfulness means.</strong></p>
+                    </div>
                     
-                    <h3>The Moment Before Us</h3>
-                    <p>This is a decisive time. Across the country, young adults are searching for stability and meaning. Many are open to truth but lack direction. The military is full of opportunity, structured yet transient, and ready for faithful influence.</p>
-                    <p><strong>Guidon exists for this moment, to be a rally point for servicemembers who want to stand firm in truth and live faithfully in a world that has forgotten what faithfulness means.</strong></p>
+                    <button class="story-read-more-btn" onclick="toggleStory()">
+                        <span class="read-more-text">Read More</span>
+                        <i class="fas fa-chevron-down"></i>
+                    </button>
                 </div>
 
                 <div class="story-cta">
@@ -176,5 +183,27 @@
     <!-- Scripts -->
     <script src="js/components.js"></script>
     <script src="js/script.js"></script>
+    
+    <!-- Story Read More Script -->
+    <script>
+        function toggleStory() {
+            const expandable = document.querySelector('.story-expandable');
+            const btn = document.querySelector('.story-read-more-btn');
+            const btnText = btn.querySelector('.read-more-text');
+            const icon = btn.querySelector('i');
+            
+            if (expandable.classList.contains('expanded')) {
+                expandable.classList.remove('expanded');
+                btnText.textContent = 'Read More';
+                icon.classList.remove('fa-chevron-up');
+                icon.classList.add('fa-chevron-down');
+            } else {
+                expandable.classList.add('expanded');
+                btnText.textContent = 'Read Less';
+                icon.classList.remove('fa-chevron-down');
+                icon.classList.add('fa-chevron-up');
+            }
+        }
+    </script>
 </body>
 </html>
