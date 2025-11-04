@@ -4623,20 +4623,54 @@ givebutter-widget {
     margin: 0 auto;
 }
 
-.story-card h3 {
+.story-section {
+    margin-bottom: 2.5rem;
+    padding-bottom: 2.5rem;
+    border-bottom: 1px solid rgba(196, 167, 71, 0.2);
+}
+
+.story-section:last-child {
+    border-bottom: none;
+    margin-bottom: 0;
+    padding-bottom: 0;
+}
+
+.story-section-header {
+    display: flex;
+    align-items: center;
+    gap: 1rem;
+    margin-bottom: 1.5rem;
+}
+
+.story-icon {
+    width: 50px;
+    height: 50px;
+    min-width: 50px;
+    background: linear-gradient(135deg, var(--antique-gold), #d4b857);
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 1.25rem;
     color: var(--midnight-blue-black);
-    margin-top: 2rem;
-    margin-bottom: 1rem;
+    box-shadow: 0 4px 6px rgba(196, 167, 71, 0.2);
+}
+
+.story-section h3 {
+    color: var(--midnight-blue-black);
+    margin: 0;
     font-size: 1.5rem;
+    font-weight: 600;
 }
 
-.story-card h3:first-child {
-    margin-top: 0;
-}
-
-.story-card p {
+.story-section p {
     margin-bottom: 1rem;
     line-height: 1.8;
+    color: #333;
+}
+
+.story-section p:last-child {
+    margin-bottom: 0;
 }
 
 /* Read More functionality - mobile only */
@@ -5082,9 +5116,7 @@ givebutter-widget {
 }
 
 .board-member {
-    background: rgba(255, 255, 255, 0.1);
-    backdrop-filter: blur(20px);
-    -webkit-backdrop-filter: blur(20px);
+    background: #F0E6D2; /* Parchment for cards on white background */
     border-radius: 25px;
     padding: 2rem;
     border: 1px solid rgba(196, 167, 71, 0.15);
