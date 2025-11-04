@@ -4283,8 +4283,12 @@ givebutter-widget {
 
 .missionary-description p {
     color: var(--eerie-black);
-    line-height: 1.6;
-    margin: 0;
+    line-height: 1.8;
+    margin: 0 0 1.5rem 0;
+}
+
+.missionary-description p:last-child {
+    margin-bottom: 0;
 }
 
 .missionary-services h5 {
