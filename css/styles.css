@@ -2509,7 +2509,29 @@ a[href*="logos.com"]:hover {
 @media (max-width: 768px) {
     .carousel-card {
         min-width: 280px;
-        height: 300px;
+        max-width: 280px;
+        min-height: auto; /* Allow card to expand based on content */
+        padding: 2rem 1.5rem;
+    }
+    
+    .carousel-card .card-icon {
+        width: 70px;
+        height: 70px;
+        margin-bottom: 1.5rem;
+    }
+    
+    .carousel-card .card-icon i {
+        font-size: 1.75rem;
+    }
+    
+    .carousel-card h3 {
+        font-size: 1.3rem;
+        margin-bottom: 1rem;
+    }
+    
+    .carousel-card p {
+        font-size: 0.95rem;
+        margin-bottom: 1.5rem;
     }
     
     .carousel-track {
@@ -2520,7 +2542,28 @@ a[href*="logos.com"]:hover {
 @media (max-width: 480px) {
     .carousel-card {
         min-width: 260px;
-        padding: 1.5rem;
+        max-width: 260px;
+        padding: 1.75rem 1.25rem;
+    }
+    
+    .carousel-card .card-icon {
+        width: 60px;
+        height: 60px;
+        margin-bottom: 1.25rem;
+    }
+    
+    .carousel-card .card-icon i {
+        font-size: 1.5rem;
+    }
+    
+    .carousel-card h3 {
+        font-size: 1.2rem;
+        margin-bottom: 1rem;
+    }
+    
+    .carousel-card p {
+        font-size: 0.9rem;
+        margin-bottom: 1.25rem;
     }
     
     .carousel-track {
