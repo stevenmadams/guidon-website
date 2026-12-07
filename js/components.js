@@ -30,7 +30,6 @@ function loadComponents() {
 function loadHeader() {
     // This function is a placeholder for future header component loading
     // For now, we'll rely on each page having the correct head elements
-    console.log('✅ Header loading (placeholder)');
 }
 
 function loadPageHero(containerId, title, subtitle) {
@@ -40,9 +39,6 @@ function loadPageHero(containerId, title, subtitle) {
         return;
     }
     
-    console.log('✅ Loading page hero with title:', title);
-    console.log('📝 Subtitle:', subtitle);
-    console.log('🔥 UPDATED VERSION - FONT FAMILY ADDED');
     
     const heroHTML = `
         <section class="page-hero patriotic-bg">
@@ -56,8 +52,6 @@ function loadPageHero(containerId, title, subtitle) {
     `;
     
     container.innerHTML = heroHTML;
-    console.log('✅ Hero HTML injected');
-    console.log('🔍 Subtitle element:', container.querySelector('.page-subtitle'));
 }
 
 function loadComponent(containerId, filePath) {
@@ -84,6 +78,7 @@ function loadComponent(containerId, filePath) {
         })
         .then(html => {
             container.innerHTML = html;
+            container.querySelectorAll('.footer-year').forEach(el => { el.textContent = new Date().getFullYear(); });
             
             // Re-initialize any JavaScript that might be needed for the loaded content
             initializeLoadedContent();
@@ -112,6 +107,7 @@ function loadComponentInline(containerId) {
                     <div class="nav-menu">
                         <a href="index.html" class="nav-link">Home</a>
                         <a href="about.html" class="nav-link">About</a>
+            <a href="index.html#pillars" class="nav-link">Four Pillars</a>
                         <a href="locations.html" class="nav-link">Find Us</a>
                         <a href="donate.html" class="nav-link nav-donate-btn">Donate</a>
                     </div>
@@ -130,11 +126,9 @@ function loadComponentInline(containerId) {
 }
 
 function initializeLoadedContent() {
-    console.log('🔧 Initializing loaded content...');
     
     // Only initialize navigation once
     if (navigationInitialized) {
-        console.log('⚠️ Navigation already initialized, skipping...');
         return;
     }
     
@@ -143,18 +137,13 @@ function initializeLoadedContent() {
     const navMenu = document.querySelector('.nav-menu');
     const navLinks = document.querySelectorAll('.nav-link');
 
-    console.log('📍 navToggle:', navToggle);
-    console.log('📍 navMenu:', navMenu);
 
     if (navToggle && navMenu) {
-        console.log('✅ Setting up mobile menu...');
         
         navToggle.addEventListener('click', function(e) {
             e.stopPropagation();
-            console.log('🔥 CLICKED!');
             navMenu.classList.toggle('active');
             navToggle.classList.toggle('active');
-            console.log('Classes after toggle:', navMenu.className);
         });
 
         // Close menu when clicking a link
@@ -174,7 +163,6 @@ function initializeLoadedContent() {
         });
         
         navigationInitialized = true;
-        console.log('✅ Navigation initialized!');
     }
     
     // Add smooth scrolling for internal anchor links
