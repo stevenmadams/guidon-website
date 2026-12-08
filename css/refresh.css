@@ -573,3 +573,268 @@ h1, .page-title {
         gap: 2rem;
     }
 }
+
+/* ==========================================================
+   Round 2: more color, contrast and brand character
+   ========================================================== */
+
+/* Brand display font for section headings */
+.hp-section h2,
+.section-title,
+.learn-more .section-title {
+    font-family: var(--display) !important;
+    font-weight: 600;
+    letter-spacing: 0.01em;
+}
+
+/* Labels get a short gold rule, like a guidon staff */
+.hp-label,
+.hp-eyebrow {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.75rem;
+}
+
+.hp-label::before,
+.hp-eyebrow::before {
+    content: '';
+    width: 28px;
+    height: 2px;
+    background: var(--gold);
+}
+
+/* Hero: warmer gradient with a crimson edge */
+.hp-hero {
+    background:
+        linear-gradient(100deg, rgba(8, 14, 33, 0.95) 0%, rgba(8, 14, 33, 0.75) 45%, rgba(94, 22, 22, 0.55) 100%),
+        url('../assets/images/logos/guidons.png') center 30% / cover no-repeat;
+    border-bottom: 6px solid var(--crimson);
+}
+
+.hp-hero-title {
+    text-shadow: 0 2px 24px rgba(0, 0, 0, 0.35);
+}
+
+/* Mission: parchment with the gold flag mark */
+.hp-mission {
+    background: var(--parchment);
+    text-align: center;
+    padding: 6.5rem 0;
+}
+
+.hp-mission .hp-label {
+    justify-content: center;
+}
+
+.hp-mission-mark {
+    width: 72px;
+    height: 72px;
+    display: block;
+    margin: 0 auto 1.5rem;
+}
+
+.hp-mission-text {
+    font-size: clamp(1.4rem, 2.6vw, 2rem);
+    line-height: 1.45;
+}
+
+/* Pillars: navy band with gold numerals */
+.hp-pillars {
+    background:
+        radial-gradient(circle at 85% 0%, rgba(94, 22, 22, 0.45), transparent 55%),
+        var(--navy);
+    color: rgba(250, 243, 227, 0.85);
+    border: none;
+}
+
+.hp-pillars h2 {
+    color: var(--parchment);
+}
+
+.hp-pillars .hp-label {
+    color: var(--gold);
+}
+
+.hp-pillars .hp-section-head p:last-child {
+    color: rgba(250, 243, 227, 0.7);
+}
+
+.hp-pillar-grid {
+    gap: 1.25rem;
+}
+
+.hp-pillar {
+    background: rgba(255, 255, 255, 0.04);
+    border: 1px solid rgba(196, 167, 71, 0.25);
+    border-top: 4px solid var(--gold);
+    border-radius: 4px;
+    padding: 2rem 1.5rem 1.75rem;
+    transition: background-color 0.25s ease, border-color 0.25s ease;
+}
+
+.hp-pillar:hover {
+    background: rgba(255, 255, 255, 0.07);
+    border-color: rgba(196, 167, 71, 0.5);
+}
+
+.hp-pillar-num {
+    font-size: 2.6rem;
+    line-height: 1;
+    color: var(--gold);
+    margin-bottom: 1rem;
+}
+
+.hp-pillar h3 {
+    font-family: var(--display);
+    color: var(--parchment);
+    font-size: 1.35rem;
+}
+
+.hp-pillar-q {
+    color: #E6CF85;
+}
+
+.hp-pillar p:last-child {
+    color: rgba(250, 243, 227, 0.78);
+}
+
+/* Split images get a gold offset frame */
+.hp-split-media {
+    position: relative;
+}
+
+.hp-split-media::before {
+    content: '';
+    position: absolute;
+    inset: 18px -18px -18px 18px;
+    border: 2px solid var(--gold);
+    border-radius: 4px;
+    z-index: 0;
+}
+
+.hp-split-reverse .hp-split-media::before {
+    inset: 18px 18px -18px -18px;
+}
+
+.hp-split-media img {
+    position: relative;
+    z-index: 1;
+    box-shadow: 0 18px 40px rgba(8, 14, 33, 0.18);
+}
+
+.hp-list li {
+    padding-left: 1.6rem;
+    position: relative;
+}
+
+.hp-list li::before {
+    content: '';
+    position: absolute;
+    left: 0;
+    top: 50%;
+    width: 10px;
+    height: 10px;
+    margin-top: -5px;
+    background: var(--crimson);
+    clip-path: polygon(0 0, 100% 50%, 0 100%);
+}
+
+/* Quote band over the Hill AFB photo */
+.hp-quote {
+    padding: 7rem 0;
+    text-align: center;
+    background:
+        linear-gradient(rgba(8, 14, 33, 0.62), rgba(8, 14, 33, 0.78)),
+        url('../assets/images/locations/hill.png') center 35% / cover no-repeat;
+}
+
+.hp-quote blockquote {
+    margin: 0;
+}
+
+.hp-quote blockquote p {
+    font-family: var(--serif);
+    font-style: italic;
+    font-size: clamp(1.4rem, 2.8vw, 2.1rem);
+    line-height: 1.45;
+    color: var(--parchment);
+    margin: 0;
+}
+
+.hp-quote blockquote p::before {
+    content: '\201C';
+    display: block;
+    font-family: var(--display);
+    font-style: normal;
+    font-size: 4.5rem;
+    line-height: 0.8;
+    color: var(--gold);
+    margin-bottom: 0.75rem;
+}
+
+.hp-where {
+    padding-top: 6rem;
+    background: var(--parchment);
+}
+
+/* Support: crimson band */
+.hp-support {
+    background:
+        radial-gradient(circle at 15% 100%, rgba(8, 14, 33, 0.45), transparent 60%),
+        var(--crimson);
+    color: rgba(250, 243, 227, 0.9);
+}
+
+/* Inner pages: a navy "Learn More" band with gold links */
+.learn-more {
+    background: var(--navy) !important;
+    border-top: 6px solid var(--crimson);
+}
+
+.learn-more .section-title {
+    color: var(--parchment) !important;
+}
+
+.learn-more .section-description {
+    color: rgba(250, 243, 227, 0.7);
+}
+
+.learn-more-card {
+    border-top: 3px solid var(--gold) !important;
+}
+
+.learn-more-card h3 {
+    color: var(--parchment) !important;
+}
+
+.learn-more-card p {
+    color: rgba(250, 243, 227, 0.75) !important;
+}
+
+.learn-more-card .cta-button,
+.learn-more-card .cta-button.secondary {
+    color: var(--gold) !important;
+}
+
+.page-hero {
+    border-bottom: 6px solid var(--crimson);
+}
+
+@media (max-width: 768px) {
+    .hp-where {
+        padding-top: 4rem;
+    }
+
+    .hp-quote {
+        padding: 4.5rem 0;
+    }
+
+    .hp-split-media::before,
+    .hp-split-reverse .hp-split-media::before {
+        inset: 12px -12px -12px 12px;
+    }
+
+    .hp-split-media {
+        margin-right: 12px;
+    }
+}
