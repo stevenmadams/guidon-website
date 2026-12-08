@@ -108,7 +108,7 @@ function loadComponentInline(containerId) {
                         <a href="index.html" class="nav-link">Home</a>
                         <a href="about.html" class="nav-link">About</a>
             <a href="index.html#pillars" class="nav-link">Four Pillars</a>
-                        <a href="locations.html" class="nav-link">Find Us</a>
+                        <a href="location.html?slug=hill" class="nav-link">Hill AFB</a>
                         <a href="donate.html" class="nav-link nav-donate-btn">Donate</a>
                     </div>
                     <div class="nav-toggle">

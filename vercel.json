@@ -9,6 +9,16 @@
       "source": "/hill",
       "destination": "/location.html?slug=hill",
       "permanent": false
+    },
+    {
+      "source": "/locations",
+      "destination": "/location.html?slug=hill",
+      "permanent": false
+    },
+    {
+      "source": "/locations.html",
+      "destination": "/location.html?slug=hill",
+      "permanent": false
     }
   ],
   "headers": [
@@ -43,4 +53,3 @@
   "cleanUrls": true,
   "trailingSlash": false
 }
-

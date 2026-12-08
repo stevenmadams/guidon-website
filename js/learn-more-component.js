@@ -158,10 +158,10 @@ class LearnMoreComponent {
                 },
                 {
                     icon: "fas fa-map-marker-alt",
-                    title: "Our Locations",
+                    title: "Hill AFB",
                     description: "See where we serve",
-                    link: "locations.html",
-                    buttonText: "View Locations"
+                    link: "location.html?slug=hill",
+                    buttonText: "Visit Hill AFB"
                 },
                 {
                     icon: "fas fa-handshake",
