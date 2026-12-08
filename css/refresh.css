@@ -867,3 +867,35 @@ h1, .page-title, .hp-hero-title,
     font-size: clamp(2.6rem, 6vw, 4.2rem);
     letter-spacing: 0.03em;
 }
+
+/* ---------- Approved photos ---------- */
+
+.join-intro {
+    margin-bottom: 4rem;
+    text-align: left;
+}
+
+.join-intro .section-title {
+    text-align: left;
+    margin-bottom: 1rem;
+}
+
+.why-guidon::before {
+    background-image: url('../assets/images/photos/arlington.jpg') !important;
+    background-position: center 60% !important;
+    filter: none !important;
+    opacity: 1 !important;
+}
+
+.why-guidon::after {
+    background: linear-gradient(180deg, rgba(8, 14, 33, 0.55) 0%, rgba(8, 14, 33, 0.75) 100%) !important;
+}
+
+.why-guidon h2,
+.why-guidon .why-guidon-content > p {
+    color: var(--parchment) !important;
+}
+
+.why-guidon .why-guidon-content > p strong {
+    color: #E6CF85;
+}
