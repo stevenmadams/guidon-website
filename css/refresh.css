@@ -2357,3 +2357,6 @@ h1, .page-title, .hp-hero-title,
 .hp-pillar-icon svg { width:100%; height:100%; display:block; }
 .hp-columns .hp-pillar, .pg-pillars-strip li { text-align:center; }
 .pg-pillars-strip .hp-pillar-icon { width:52px; height:52px; }
+.pp-icon { display:block; width:76px; height:76px; color:var(--gold-dark); margin-bottom:1rem; }
+.pp-icon svg { width:100%; height:100%; display:block; }
+.pp-alt .pp-icon { color:var(--gold); }
