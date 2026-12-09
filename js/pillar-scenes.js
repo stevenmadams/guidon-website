@@ -30,7 +30,10 @@
             big.textContent = q.textContent;
             s.querySelector('.pscene-pin').appendChild(big);
         }
+        var walkEl = s.querySelector('.pscene-walk');
+        if (walkEl) s.classList.add('pscene-split');
         return {
+            walk: walkEl,
             big: big,
             el: s,
             layers: [].slice.call(s.querySelectorAll('.pscene-layer')).map(function (l) {
@@ -52,7 +55,9 @@
         items.forEach(function (it) {
             var r = it.el.getBoundingClientRect();
             if (r.bottom < 0 || r.top > vh) return;
-            var p = clamp((navH - r.top) / (r.height - vh + navH), 0, 1);
+            // With a walk spacer the camera finishes as the details start rising.
+            var span = it.walk ? it.walk.offsetHeight : (r.height - vh + navH);
+            var p = clamp((navH - r.top) / span, 0, 1);
             var walk = ease(clamp(p / .8, 0, 1));
             it.layers.forEach(function (l) {
                 l.el.style.transform = 'scale(' + (1 + l.depth * walk).toFixed(4) + ')';
@@ -67,7 +72,10 @@
             var c = clamp((p - .5) / .3, 0, 1);
             it.shade.style.opacity = c.toFixed(3);
             it.copy.style.opacity = c.toFixed(3);
-            it.copy.style.transform = 'translate(-50%,' + ((1 - c) * 30).toFixed(1) + 'px)';
+            var dy = ((1 - c) * 30).toFixed(1);
+            it.copy.style.transform = (it.walk && window.innerWidth >= 980)
+                ? 'translate(-50%,calc(-50% + ' + dy + 'px))'
+                : 'translate(-50%,' + dy + 'px)';
         });
     }
     var ticking = false;

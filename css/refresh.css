@@ -2850,3 +2850,41 @@ h1, .page-title, .hp-hero-title,
     background: radial-gradient(closest-side, rgba(8,14,33,.5), rgba(8,14,33,0));
 }
 @media (prefers-reduced-motion: reduce) { .pscene-bigq { display: none; } }
+
+/* Pillars page: scene stays pinned; title on the left half, details scroll up the right half */
+.pscene:has(.pscene-walk) { height: auto; }
+.pscene-walk { height: 240vh; }
+.pscene-detail { position: relative; z-index: 2; padding: 0 0 14vh; background: none !important; }
+.pscene-detail .pp-pillar-inner {
+    display: block; max-width: none; margin: 0; padding: 3.25rem 3rem 3rem;
+    background-color: var(--paper);
+    background-image:
+        linear-gradient(var(--gold), var(--gold)),
+        linear-gradient(var(--gold), var(--gold)),
+        linear-gradient(var(--gold), var(--gold));
+    background-size: 100% 4px, 100% 1px, 100% 1px;
+    background-position: 0 0, 0 7px, 0 10px;
+    background-repeat: no-repeat;
+    box-shadow: 0 30px 80px rgba(0,0,0,.45);
+}
+.pscene-detail.pp-alt .pp-pillar-inner { background-color: var(--parchment); }
+@media (min-width: 980px) {
+    .pscene-detail { margin-left: 50%; width: 50%; padding-right: 5vw; padding-left: 1vw; }
+    .pscene-detail .pp-pillar-head {
+        position: absolute; width: 1px; height: 1px; overflow: hidden;
+        clip: rect(0 0 0 0); white-space: nowrap;
+    }
+    .pscene-split .pscene-copy { left: 25%; top: 50%; bottom: auto; width: min(520px, 42vw); transform: translate(-50%, -50%); }
+}
+@media (max-width: 979px) {
+    .pscene-detail { padding: 0 4vw 10vh; }
+    .pscene-detail .pp-pillar-inner { padding: 2.5rem 1.5rem 2rem; }
+    .pscene-detail .pp-pillar-head { position: static; margin-bottom: 1.5rem; }
+}
+@media (prefers-reduced-motion: reduce) {
+    .pscene-walk { display: none; }
+    .pscene-detail { margin: 0; width: auto; padding: 0; }
+    .pscene-detail .pp-pillar-head { position: static; width: auto; height: auto; clip: auto; white-space: normal; }
+}
+.pscene-split { height: auto; }
+.pscene-detail .pp-pillar-head { background: none; padding-top: 0; }
