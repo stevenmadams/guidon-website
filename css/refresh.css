@@ -1943,3 +1943,11 @@ h1, .page-title, .hp-hero-title,
     grid-template-columns: 1fr;
     max-width: 820px;
 }
+
+/* Label marker: compass-needle arrowhead (two-tone, pointing right) */
+.hp-label::before,
+.hp-eyebrow::before {
+    width: 26px;
+    height: 12px;
+    background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 26 12'%3E%3Cpolygon points='0,6 8,0 26,6' fill='%23E0C565'/%3E%3Cpolygon points='0,6 8,12 26,6' fill='%23A88D33'/%3E%3C/svg%3E") center / contain no-repeat;
+}
