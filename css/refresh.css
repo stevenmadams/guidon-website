@@ -2961,3 +2961,24 @@ h2[data-scrub] { will-change: opacity, filter; }
     .hp-practice .hp-split { grid-template-columns: minmax(0, 1fr); }
     .hp-fan { min-width: 0; width: 100%; }
 }
+/* Phones: interactive fan. Swipe or tap a side photo to bring it to the front. */
+@media (max-width: 860px) {
+    .hp-fan.is-live { position: relative; display: block; height: calc(68vw * .75 + 70px); padding: 0; touch-action: pan-y; user-select: none; }
+    .hp-fan.is-live .hp-fan-photo {
+        position: absolute; top: 18px; left: 50%; width: 68vw; margin: 0 !important;
+        transition: transform .45s cubic-bezier(.2,.7,.2,1), filter .45s ease;
+        cursor: pointer; -webkit-tap-highlight-color: transparent;
+    }
+    .hp-fan.is-live .hp-fan-photo img { pointer-events: none; -webkit-user-drag: none; }
+    .hp-fan.is-live .is-c { transform: translateX(-50%) rotate(0deg); z-index: 3; cursor: grab; }
+    .hp-fan.is-live .is-l { transform: translateX(calc(-50% - 52vw)) translateY(10px) rotate(-6deg); z-index: 1; filter: brightness(.9); }
+    .hp-fan.is-live .is-r { transform: translateX(calc(-50% + 52vw)) translateY(10px) rotate(6deg); z-index: 2; filter: brightness(.9); }
+    .hp-fan-dots { display: flex; justify-content: center; gap: 8px; position: absolute; left: 0; right: 0; bottom: 6px; }
+    .hp-fan-dots span { width: 7px; height: 7px; background: rgba(8,14,33,.2); transform: rotate(45deg); transition: background .3s; }
+    .hp-fan-dots span.on { background: var(--gold); }
+}
+@media (min-width: 861px) { .hp-fan-dots { display: none; } }
+@media (max-width: 860px) {
+    .hp-fan.is-live .hp-fan-photo { translate: var(--dx, 0px) 0; transition: transform .45s cubic-bezier(.2,.7,.2,1), translate .45s cubic-bezier(.2,.7,.2,1), filter .45s ease; }
+    .hp-fan.is-live.is-dragging .hp-fan-photo { transition: none; }
+}
