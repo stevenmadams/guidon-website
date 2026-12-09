@@ -2822,3 +2822,18 @@ h1, .page-title, .hp-hero-title,
 .gv-grid p { font-size: 1.02rem; line-height: 1.65; color: #33363d; margin: 0; }
 @media (max-width: 980px) { .gv-grid { grid-template-columns: 1fr 1fr; } }
 @media (max-width: 560px) { .gv-grid { grid-template-columns: 1fr; } }
+
+/* Question rows, slimmer (Steven: too thick) */
+.pp-rows { margin-top: 2.5rem; border-bottom: 1px solid rgba(196,167,71,.55); }
+.pp-row {
+    grid-template-columns: 40px 11rem 1fr 1.5rem; gap: 1.5rem;
+    padding: 1.15rem .25rem; background: none; border-top: 1px solid rgba(196,167,71,.55);
+}
+.pp-row:last-child { box-shadow: none; }
+.pp-row-icon { width: 40px; height: 40px; }
+.pp-row h3 { font-size: .85rem; }
+.pp-row-q { font-size: clamp(1.2rem, 1.7vw, 1.55rem); line-height: 1.3; }
+.pp-row-go { font-size: 1.2rem; }
+@media (max-width: 760px) { .pp-row { grid-template-columns: 36px 1fr; } .pp-row-icon { width: 36px; height: 36px; } }
+/* Arriving at a scene from a link lands at its first frame, just under the nav */
+.pscene { scroll-margin-top: var(--nav-h, 90px); }
