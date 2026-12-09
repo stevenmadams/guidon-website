@@ -2945,3 +2945,19 @@ h2[data-scrub] { will-change: opacity, filter; }
     .hp-fan-photo img { aspect-ratio: 4 / 3; }
 }
 @media (prefers-reduced-motion: reduce) { .hp-fan-photo { transition: none; } }
+/* Phones: a static fan, campfire centered in front, the others tucked behind and running off both edges */
+@media (max-width: 860px) {
+    .hp-practice { overflow-x: clip; }
+    .hp-fan {
+        flex-direction: row; justify-content: center; align-items: center; gap: 0;
+        overflow: visible; scroll-snap-type: none; margin: 0 0 2rem; padding: 18px 0 24px;
+    }
+    .hp-fan-photo { flex: 0 0 68vw; }
+    .hp-fan-l { order: 1; transform: rotate(-6deg) translateY(8px); margin-right: -14vw !important; z-index: 1; }
+    .hp-fan-c { order: 2; transform: rotate(0deg); z-index: 3; }
+    .hp-fan-r { order: 3; transform: rotate(6deg) translateY(8px); margin-left: -14vw !important; z-index: 2; }
+}
+@media (max-width: 860px) {
+    .hp-practice .hp-split { grid-template-columns: minmax(0, 1fr); }
+    .hp-fan { min-width: 0; width: 100%; }
+}
