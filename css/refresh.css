@@ -2913,3 +2913,7 @@ h1, .page-title, .hp-hero-title,
 @media (min-width: 980px) and (max-width: 1250px) {
     .pscene-detail.is-pinned .pp-focus { columns: 2; }
 }
+/* Join: "Follow us" label over the social circles */
+.jn-follow { margin: 2.75rem 0 0; color: var(--gold); justify-content: center; text-align: center; }
+.jn-follow::before { display: none !important; }
+.jn-follow + .jn-social { margin-top: 1rem; }
