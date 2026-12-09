@@ -40,7 +40,7 @@
     <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
     
     <link rel="stylesheet" href="css/styles.css">
-    <link rel="stylesheet" href="css/refresh.css?v=20261210g">
+    <link rel="stylesheet" href="css/refresh.css?v=20261210h">
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -70,14 +70,15 @@
         </section>
 
         <!-- Ways to help -->
-        <section class="hp-section jn-help pt-paths">
+        <section class="hp-section hp-pillars pt-paths2">
             <div class="hp-container">
                 <div class="hp-section-head">
                     <p class="hp-label">Three ways to partner</p>
                     <h2>Find where you fit.</h2>
                 </div>
-                <div class="jn-paths">
-                    <article class="jn-path">
+                <ol class="hp-pillar-grid hp-columns pt-cols">
+                    <li class="hp-pillar pt-col">
+                        <div class="hp-col-win" aria-hidden="true" style="--fx:46%"><i class="hp-col-l" data-d="3" data-bg="assets/images/scenes/leadership/bg.jpg"></i><i class="hp-col-l hp-col-mid" data-d="6" data-bg="assets/images/scenes/leadership/mid.webp"></i><i class="hp-col-l hp-col-fg" data-d="10" data-bg="assets/images/scenes/leadership/fg.webp"></i></div>
                         <h3>Mentors</h3>
                         <p>Mature Christian men and women in northern Utah, including veterans and retirees, who want to invest in the airmen of Hill. Mentorship happens across ranks and career stages.</p>
                         <ul>
@@ -85,9 +86,10 @@
                             <li>Agreement with our statement of faith</li>
                             <li>Time to meet regularly with an airman</li>
                         </ul>
-                        <a href="contact.html" class="btn btn-navy">Ask About Mentoring</a>
-                    </article>
-                    <article class="jn-path">
+                        <a href="contact.html" class="btn btn-gold">Ask About Mentoring</a>
+                    </li>
+                    <li class="hp-pillar pt-col">
+                        <div class="hp-col-win" aria-hidden="true" style="--fx:70%"><i class="hp-col-l" data-d="3" data-bg="assets/images/scenes/faith/bg.jpg"></i><i class="hp-col-l hp-col-mid" data-d="6" data-bg="assets/images/scenes/faith/mid-2.webp"></i><i class="hp-col-l hp-col-fg" data-d="10" data-bg="assets/images/scenes/faith/fg-2.webp"></i></div>
                         <h3>Local Churches</h3>
                         <p>Churches near Hill AFB that want to welcome airmen and their families. We help servicemembers find and commit to a faithful local church.</p>
                         <ul>
@@ -95,9 +97,10 @@
                             <li>Heart for military families and veterans</li>
                             <li>Alignment with our statement of faith</li>
                         </ul>
-                        <a href="contact.html" class="btn btn-navy">Partner With Us</a>
-                    </article>
-                    <article class="jn-path">
+                        <a href="contact.html" class="btn btn-gold">Partner With Us</a>
+                    </li>
+                    <li class="hp-pillar pt-col">
+                        <div class="hp-col-win" aria-hidden="true" style="--fx:50%"><i class="hp-col-l" data-d="3" data-bg="assets/images/scenes/family/bg.jpg"></i><i class="hp-col-l hp-col-mid" data-d="6" data-bg="assets/images/scenes/family/mid.webp"></i><i class="hp-col-l hp-col-fg" data-d="10" data-bg="assets/images/scenes/family/fg.webp"></i></div>
                         <h3>Prayer and Giving</h3>
                         <p>Guidon is independent and privately funded. Your prayers and gifts help us build this ministry at Hill.</p>
                         <ul>
@@ -106,11 +109,11 @@
                             <li>Subscribe to updates from the Adams family</li>
                         </ul>
                         <div class="jn-path-actions">
-                            <a href="donate.html" class="btn btn-navy">Give</a>
+                            <a href="donate.html" class="btn btn-gold">Give</a>
                             <a href="https://steven-adams.epistle.org/subscribe" class="btn btn-ghost" target="_blank" rel="noopener">Join Our Newsletter</a>
                         </div>
-                    </article>
-                </div>
+                    </li>
+                </ol>
             </div>
         </section>
 
@@ -134,11 +137,11 @@
     <div id="footer"></div>
 
     <!-- JavaScript -->
-    <script src="js/components.js?v=20261210g"></script>
+    <script src="js/components.js?v=20261210h"></script>
     <script src="js/script.js"></script>
     <script src="js/template-system.js"></script>
     <script src="js/static-data.js"></script>
-    <script src="js/learn-more-component.js?v=20261210g"></script>
+    <script src="js/learn-more-component.js?v=20261210h"></script>
     
     <script>
         document.addEventListener('DOMContentLoaded', function() {
@@ -146,6 +149,7 @@
             LearnMoreComponent.render('learn-more-container', 'partner');
         });
     </script>
-    <script src="js/scroll-motion.js?v=20261210g" defer></script>
+    <script src="js/pillar-windows.js?v=20261210h" defer></script>
+    <script src="js/scroll-motion.js?v=20261210h" defer></script>
 </body>
 </html>
