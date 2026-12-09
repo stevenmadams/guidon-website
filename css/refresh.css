@@ -2665,3 +2665,34 @@ h1, .page-title, .hp-hero-title,
 /* Scene windows: pin every layer to the bottom edge and grow upward, so nothing ever floats */
 .hp-col-l { background-position: center bottom !important; transform-origin: 50% 100%; }
 .hp-col-l, .hp-col-mid, .hp-col-fg { scale: 1.12; }
+
+/* Four Pillars page: the four questions as full-width rows */
+.pp-rows { list-style: none; margin: 3rem 0 0; padding: 0; }
+.pp-row {
+    position: relative;
+    display: grid; grid-template-columns: 64px 13rem 1fr 2rem; align-items: center; gap: 2rem;
+    padding: 2.4rem .5rem 2.2rem;
+    background: var(--triple-rule);
+    transition: background-color .25s ease;
+}
+.pp-row:last-child { box-shadow: 0 1px 0 rgba(196,167,71,.6); }
+.pp-row:hover { background-color: rgba(255,255,255,.035); }
+.pp-row-icon { color: var(--gold); width: 64px; height: 64px; display: block; }
+.pp-row-icon svg { width: 100%; height: 100%; }
+.pp-row h3 {
+    margin: 0; font-family: var(--heading) !important; text-transform: uppercase; font-weight: 700;
+    letter-spacing: .2em; font-size: 1rem; color: var(--gold);
+}
+.pp-row h3 a { color: inherit; text-decoration: none; }
+.pp-row h3 a::after { content: ''; position: absolute; inset: 0; }
+.pp-row-q {
+    margin: 0; font-family: var(--serif); font-weight: 600; color: var(--parchment);
+    font-size: clamp(1.6rem, 2.7vw, 2.5rem); line-height: 1.2;
+}
+.pp-row-go { color: var(--gold); font-size: 1.6rem; transition: transform .25s ease; }
+.pp-row:hover .pp-row-go { transform: translateX(6px); }
+@media (max-width: 760px) {
+    .pp-row { grid-template-columns: 48px 1fr; gap: .6rem 1.2rem; padding: 2rem 0 1.8rem; }
+    .pp-row-icon { width: 48px; height: 48px; grid-row: span 2; align-self: start; }
+    .pp-row-go { display: none; }
+}
