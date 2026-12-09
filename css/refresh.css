@@ -1452,9 +1452,9 @@ h1, .page-title, .hp-hero-title,
 
 :root {
     --triple-rule:
-        linear-gradient(var(--gold), var(--gold)) 0 0 / 100% 4px no-repeat,
-        linear-gradient(var(--gold), var(--gold)) 0 7px / 100% 1px no-repeat,
-        linear-gradient(var(--gold), var(--gold)) 0 10px / 100% 1px no-repeat;
+        linear-gradient(var(--gold), var(--gold)) 0 0 / var(--rule-w, 100%) 4px no-repeat,
+        linear-gradient(var(--gold), var(--gold)) 0 7px / var(--rule-w, 100%) 1px no-repeat,
+        linear-gradient(var(--gold), var(--gold)) 0 10px / var(--rule-w, 100%) 1px no-repeat;
 }
 
 .hp-pillar,
@@ -1479,7 +1479,7 @@ h1, .page-title, .hp-hero-title,
         linear-gradient(var(--gold), var(--gold)),
         linear-gradient(var(--gold), var(--gold)),
         linear-gradient(var(--gold), var(--gold)) !important;
-    background-size: 100% 4px, 100% 1px, 100% 1px !important;
+    background-size: var(--rule-w, 100%) 4px, var(--rule-w, 100%) 1px, var(--rule-w, 100%) 1px !important;
     background-position: 0 0, 0 7px, 0 10px !important;
     background-repeat: no-repeat !important;
     border-top-left-radius: 0 !important;
@@ -1499,9 +1499,9 @@ h1, .page-title, .hp-hero-title,
     width: 32px;
     height: 10px;
     background:
-        linear-gradient(currentColor, currentColor) 0 0 / 100% 3px no-repeat,
-        linear-gradient(currentColor, currentColor) 0 6px / 100% 1px no-repeat,
-        linear-gradient(currentColor, currentColor) 0 9px / 100% 1px no-repeat;
+        linear-gradient(currentColor, currentColor) 0 0 / var(--rule-w, 100%) 3px no-repeat,
+        linear-gradient(currentColor, currentColor) 0 6px / var(--rule-w, 100%) 1px no-repeat,
+        linear-gradient(currentColor, currentColor) 0 9px / var(--rule-w, 100%) 1px no-repeat;
     color: var(--gold);
 }
 
@@ -1676,9 +1676,9 @@ h1, .page-title, .hp-hero-title,
     top: 110px;
     padding-top: 22px;
     background:
-        linear-gradient(var(--gold), var(--gold)) 0 0 / 100% 4px no-repeat,
-        linear-gradient(var(--gold), var(--gold)) 0 7px / 100% 1px no-repeat,
-        linear-gradient(var(--gold), var(--gold)) 0 10px / 100% 1px no-repeat;
+        linear-gradient(var(--gold), var(--gold)) 0 0 / var(--rule-w, 100%) 4px no-repeat,
+        linear-gradient(var(--gold), var(--gold)) 0 7px / var(--rule-w, 100%) 1px no-repeat,
+        linear-gradient(var(--gold), var(--gold)) 0 10px / var(--rule-w, 100%) 1px no-repeat;
 }
 
 .pp-num {
@@ -1761,7 +1761,7 @@ h1, .page-title, .hp-hero-title,
         linear-gradient(var(--gold), var(--gold)),
         linear-gradient(var(--gold), var(--gold)),
         linear-gradient(var(--gold), var(--gold));
-    background-size: 100% 4px, 100% 1px, 100% 1px;
+    background-size: var(--rule-w, 100%) 4px, var(--rule-w, 100%) 1px, var(--rule-w, 100%) 1px;
     background-position: 0 0, 0 7px, 0 10px;
     background-repeat: no-repeat;
     padding: 2.25rem 2rem 2rem;
@@ -1860,10 +1860,10 @@ h1, .page-title, .hp-hero-title,
     border: 0;
     text-align: center;
     background:
-        linear-gradient(var(--gold), var(--gold)) 0 0 / 100% 3px no-repeat,
-        linear-gradient(var(--gold), var(--gold)) 0 6px / 100% 1px no-repeat,
-        linear-gradient(var(--gold), var(--gold)) 0 100% / 100% 3px no-repeat,
-        linear-gradient(var(--gold), var(--gold)) 0 calc(100% - 6px) / 100% 1px no-repeat;
+        linear-gradient(var(--gold), var(--gold)) 0 0 / var(--rule-w, 100%) 3px no-repeat,
+        linear-gradient(var(--gold), var(--gold)) 0 6px / var(--rule-w, 100%) 1px no-repeat,
+        linear-gradient(var(--gold), var(--gold)) 0 100% / var(--rule-w, 100%) 3px no-repeat,
+        linear-gradient(var(--gold), var(--gold)) 0 calc(100% - 6px) / var(--rule-w, 100%) 1px no-repeat;
 }
 
 .pp-quote p {
@@ -1913,12 +1913,12 @@ h1, .page-title, .hp-hero-title,
     margin-right: 0 !important;
     padding: 16px 0;
     background:
-        linear-gradient(var(--gold), var(--gold)) 0 0 / 100% 4px no-repeat,
-        linear-gradient(var(--gold), var(--gold)) 0 7px / 100% 1px no-repeat,
-        linear-gradient(var(--gold), var(--gold)) 0 10px / 100% 1px no-repeat,
-        linear-gradient(var(--gold), var(--gold)) 0 100% / 100% 4px no-repeat,
-        linear-gradient(var(--gold), var(--gold)) 0 calc(100% - 7px) / 100% 1px no-repeat,
-        linear-gradient(var(--gold), var(--gold)) 0 calc(100% - 10px) / 100% 1px no-repeat;
+        linear-gradient(var(--gold), var(--gold)) 0 0 / var(--rule-w, 100%) 4px no-repeat,
+        linear-gradient(var(--gold), var(--gold)) 0 7px / var(--rule-w, 100%) 1px no-repeat,
+        linear-gradient(var(--gold), var(--gold)) 0 10px / var(--rule-w, 100%) 1px no-repeat,
+        linear-gradient(var(--gold), var(--gold)) 0 100% / var(--rule-w, 100%) 4px no-repeat,
+        linear-gradient(var(--gold), var(--gold)) 0 calc(100% - 7px) / var(--rule-w, 100%) 1px no-repeat,
+        linear-gradient(var(--gold), var(--gold)) 0 calc(100% - 10px) / var(--rule-w, 100%) 1px no-repeat;
 }
 
 .hp-split-media::before,
@@ -2043,7 +2043,7 @@ h1, .page-title, .hp-hero-title,
         linear-gradient(var(--gold), var(--gold)),
         linear-gradient(var(--gold), var(--gold)),
         linear-gradient(var(--gold), var(--gold));
-    background-size: 100% 4px, 100% 1px, 100% 1px;
+    background-size: var(--rule-w, 100%) 4px, var(--rule-w, 100%) 1px, var(--rule-w, 100%) 1px;
     background-position: 0 0, 0 7px, 0 10px;
     background-repeat: no-repeat;
     box-shadow: 0 1px 2px rgba(8, 14, 33, 0.08);
@@ -2142,9 +2142,9 @@ h1, .page-title, .hp-hero-title,
 .jn-who-grid li {
     padding-top: 1.6rem;
     background:
-        linear-gradient(var(--gold), var(--gold)) 0 0 / 100% 4px no-repeat,
-        linear-gradient(var(--gold), var(--gold)) 0 7px / 100% 1px no-repeat,
-        linear-gradient(var(--gold), var(--gold)) 0 10px / 100% 1px no-repeat;
+        linear-gradient(var(--gold), var(--gold)) 0 0 / var(--rule-w, 100%) 4px no-repeat,
+        linear-gradient(var(--gold), var(--gold)) 0 7px / var(--rule-w, 100%) 1px no-repeat,
+        linear-gradient(var(--gold), var(--gold)) 0 10px / var(--rule-w, 100%) 1px no-repeat;
 }
 
 .jn-who-grid h3 {
@@ -2300,7 +2300,7 @@ h1, .page-title, .hp-hero-title,
         linear-gradient(var(--gold), var(--gold)),
         linear-gradient(var(--gold), var(--gold)),
         linear-gradient(var(--gold), var(--gold));
-    background-size: 100% 4px, 100% 1px, 100% 1px;
+    background-size: var(--rule-w, 100%) 4px, var(--rule-w, 100%) 1px, var(--rule-w, 100%) 1px;
     background-position: 0 0, 0 7px, 0 10px;
     background-repeat: no-repeat;
     box-shadow: 0 24px 60px rgba(8, 14, 33, 0.35);
@@ -2434,4 +2434,15 @@ h1, .page-title, .hp-hero-title,
     background-image: url('../assets/images/logos/guidons.png') !important;
     background-position: center 40% !important;
     background-size: cover !important;
+}
+
+/* ---- Scroll motion (Steven, 2026-12-09): rules draw in, columns rise ---- */
+@property --rule-w { syntax: '<percentage>'; inherits: false; initial-value: 100%; }
+.rule-draw { transition: --rule-w 1.4s cubic-bezier(.65,0,.35,1); }
+.rule-pending { --rule-w: 0%; }
+.hp-columns .hp-pillar.rise { transition: opacity .9s ease, transform .9s cubic-bezier(.2,.7,.2,1); }
+.hp-columns .hp-pillar.rise-pending { opacity: 0; transform: translateY(48px); }
+@media (prefers-reduced-motion: reduce) {
+  .rule-pending { --rule-w: 100%; }
+  .hp-columns .hp-pillar.rise-pending { opacity: 1; transform: none; }
 }
