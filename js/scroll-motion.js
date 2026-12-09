@@ -3,7 +3,6 @@
    - Mission: words light up as you read down
    - Pillars: columns rise one after another with the scroll
    - Headings and framed photos drift into place
-   - Gold triple rules draw in as sections arrive
    Off entirely for prefers-reduced-motion. */
 (function () {
     if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
@@ -94,25 +93,7 @@
         });
         document.querySelectorAll('main .hp-split-media').forEach(function (m) { m.style.overflow = 'hidden'; });
 
-        // ---------- Gold triple rules draw in ----------
-        if ('IntersectionObserver' in window) {
-            var rules = [];
-            document.querySelectorAll('main *, section *').forEach(function (el) {
-                var cs = getComputedStyle(el);
-                if (cs.backgroundImage.indexOf('linear-gradient') === -1) return;
-                if (cs.backgroundImage.indexOf('repeating') !== -1) return;
-                if (!/\b[1-4]px\b/.test(cs.backgroundSize)) return;
-                if (el.closest('li')) return; // rules on cards and rows stay put
-                if (el.getBoundingClientRect().top < vh * .9) return;
-                if (rules.indexOf(el) === -1) rules.push(el);
-            });
-            rules.forEach(function (el) { el.classList.add('rule-pending'); });
-            requestAnimationFrame(function () { rules.forEach(function (el) { el.classList.add('rule-draw'); }); });
-            var ro = new IntersectionObserver(function (es) {
-                es.forEach(function (e) { if (e.isIntersecting) { e.target.classList.remove('rule-pending'); ro.unobserve(e.target); } });
-            }, { rootMargin: '0px 0px -12% 0px' });
-            rules.forEach(function (el) { ro.observe(el); });
-        }
+        // Gold rules are static: no draw-in animation (Steven, 2026-12-09).
 
         // ---------- One loop ----------
         var ticking = false;
