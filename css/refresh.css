@@ -2283,3 +2283,71 @@ h1, .page-title, .hp-hero-title,
     border-color: var(--gold);
     color: var(--navy);
 }
+
+/* Get Involved chooser */
+.involve-dialog {
+    position: fixed;
+    inset: 0;
+    margin: auto;
+    height: fit-content;
+    border: 0;
+    padding: 3rem 2.75rem 2.5rem;
+    max-width: 460px;
+    width: calc(100% - 2rem);
+    text-align: center;
+    background-color: var(--paper);
+    background-image:
+        linear-gradient(var(--gold), var(--gold)),
+        linear-gradient(var(--gold), var(--gold)),
+        linear-gradient(var(--gold), var(--gold));
+    background-size: 100% 4px, 100% 1px, 100% 1px;
+    background-position: 0 0, 0 7px, 0 10px;
+    background-repeat: no-repeat;
+    box-shadow: 0 24px 60px rgba(8, 14, 33, 0.35);
+}
+
+.involve-dialog::backdrop {
+    background: rgba(8, 14, 33, 0.7);
+}
+
+.involve-dialog .hp-label::before {
+    display: none;
+}
+
+.involve-dialog h2 {
+    font-family: var(--heading) !important;
+    text-transform: uppercase;
+    font-weight: 700;
+    font-size: clamp(1.8rem, 4vw, 2.3rem);
+    line-height: 1.05;
+    color: var(--navy);
+    margin: 0.75rem 0 2rem;
+}
+
+.involve-actions {
+    display: flex;
+    justify-content: center;
+    gap: 1rem;
+}
+
+.involve-actions .btn {
+    min-width: 120px;
+    justify-content: center;
+}
+
+.involve-close {
+    position: absolute;
+    top: 0.9rem;
+    right: 1rem;
+    background: none;
+    border: 0;
+    font-size: 1.75rem;
+    line-height: 1;
+    color: var(--navy);
+    opacity: 0.6;
+    cursor: pointer;
+}
+
+.involve-close:hover {
+    opacity: 1;
+}
