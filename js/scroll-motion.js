@@ -66,8 +66,9 @@
             scrubs.push(function () {
                 cols.forEach(function (c, i) {
                     var r = (big ? grid : c).getBoundingClientRect();
-                    var stagger = big ? i * .14 : 0;
-                    var p = ease(clamp((vh - r.top) / (vh * .7) - stagger, 0, 1));
+                    var stagger = big ? i * .08 : 0;
+                    // finish rising while the grid's top is still in the upper half of the screen
+                    var p = ease(clamp((vh * 1.05 - r.top) / (vh * .4) - stagger, 0, 1));
                     c.style.transform = 'translateY(' + ((1 - p) * 220) + 'px)';
                     c.style.opacity = (.05 + .95 * p).toFixed(3);
                 });
