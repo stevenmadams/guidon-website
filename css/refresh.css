@@ -2809,3 +2809,16 @@ h1, .page-title, .hp-hero-title,
 .pt-col .jn-path-actions { display: flex; flex-wrap: wrap; gap: .7rem; justify-content: center; }
 @media (max-width: 980px) { .hp-pillar-grid.hp-columns.pt-cols { grid-template-columns: 1fr; max-width: 520px; margin-inline: auto; } }
 .pt-col .btn { width: 100%; justify-content: center; text-align: center; } .pt-col .jn-path-actions { flex-direction: column; flex-wrap: nowrap; }
+
+/* Donate: what a gift supports */
+.gv-supports { background: var(--parchment); }
+.gv-grid { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(4, 1fr); gap: 2.5rem; }
+.gv-grid li { padding-top: 1.8rem; background: var(--triple-rule); }
+.gv-grid .jn-build-icon { width: 48px; height: 48px; margin: .2rem 0 1rem; background: var(--gold-dark); }
+.gv-grid h3 {
+    font-family: var(--heading) !important; text-transform: uppercase; font-weight: 700;
+    font-size: 1.5rem; line-height: 1.05; color: var(--navy); margin: 0 0 .6rem;
+}
+.gv-grid p { font-size: 1.02rem; line-height: 1.65; color: #33363d; margin: 0; }
+@media (max-width: 980px) { .gv-grid { grid-template-columns: 1fr 1fr; } }
+@media (max-width: 560px) { .gv-grid { grid-template-columns: 1fr; } }
