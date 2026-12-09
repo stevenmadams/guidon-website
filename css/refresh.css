@@ -2351,3 +2351,9 @@ h1, .page-title, .hp-hero-title,
 .involve-close:hover {
     opacity: 1;
 }
+
+/* ---- Pillar icons (centered, replace numerals) ---- */
+.hp-pillar-icon { display:block; width:64px; height:64px; margin:0 auto 1.1rem; color:var(--gold, #C4A747); }
+.hp-pillar-icon svg { width:100%; height:100%; display:block; }
+.hp-columns .hp-pillar, .pg-pillars-strip li { text-align:center; }
+.pg-pillars-strip .hp-pillar-icon { width:52px; height:52px; }
