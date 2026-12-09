@@ -2,7 +2,7 @@
    - Hero: pinned; camera pushes into the hangar, headline lines part, copy falls away
    - Mission: words light up as you read down
    - Pillars: columns rise one after another with the scroll
-   - Headings and framed photos drift into place
+   - Headings fade and sharpen in place; framed photos drift
    Off entirely for prefers-reduced-motion. */
 (function () {
     if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
@@ -85,9 +85,10 @@
                     var q = clamp((vh - r.top) / (vh + r.height), 0, 1);
                     el.style.transform = 'scale(1.18) translateY(' + ((.5 - q) * 14) + '%)';
                 } else {
-                    var p = ease(clamp((vh - r.top) / (vh * .45), 0, 1));
-                    el.style.transform = 'translateY(' + ((1 - p) * 70) + 'px)';
-                    el.style.opacity = (.1 + .9 * p).toFixed(3);
+                    // Fade and sharpen in place: no movement, so it never slides over neighbours.
+                    var p = ease(clamp((vh - r.top) / (vh * .3), 0, 1));
+                    el.style.opacity = (.08 + .92 * p).toFixed(3);
+                    el.style.filter = p < 1 ? 'blur(' + ((1 - p) * 6).toFixed(2) + 'px)' : '';
                 }
             });
         });

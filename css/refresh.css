@@ -2469,6 +2469,7 @@ h1, .page-title, .hp-hero-title,
 .motion-on .hp-line { display: inline-block; will-change: transform, opacity; }
 .motion-on .hp-mission-text .w { transition: opacity .15s linear; }
 .motion-on [data-scrub] { will-change: transform, opacity; }
+h2[data-scrub] { will-change: opacity, filter; }
 
 /* ---- Pillar parallax scenes (test: scene-test.html) ---- */
 .pscene { position: relative; height: 340vh; background: var(--navy); }
