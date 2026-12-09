@@ -2428,3 +2428,10 @@ h1, .page-title, .hp-hero-title,
 }
 .page-hero.has-photo > .container { width: 100%; }
 @media (max-width: 768px) { .page-hero.has-photo { min-height: 300px; } }
+
+/* About "A banner to rally around": guidons photo (Steven, 2026-12-09) */
+.why-guidon.pg-why::before {
+    background-image: url('../assets/images/logos/guidons.png') !important;
+    background-position: center 40% !important;
+    background-size: cover !important;
+}
