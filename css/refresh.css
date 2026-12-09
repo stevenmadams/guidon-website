@@ -2837,3 +2837,10 @@ h1, .page-title, .hp-hero-title,
 @media (max-width: 760px) { .pp-row { grid-template-columns: 36px 1fr; } .pp-row-icon { width: 36px; height: 36px; } }
 /* Arriving at a scene from a link lands at its first frame, just under the nav */
 .pscene { scroll-margin-top: var(--nav-h, 90px); }
+/* Scene copy shows from the first frame, so it needs to hold up over the bright painting */
+.pscene-copy { opacity: 1; }
+.pscene-copy h2, .pscene-copy p { text-shadow: 0 2px 18px rgba(8,14,33,.75), 0 1px 3px rgba(8,14,33,.6); }
+.pscene-copy::before {
+    content: ''; position: absolute; inset: -3rem -6rem; z-index: -1; pointer-events: none;
+    background: radial-gradient(closest-side, rgba(8,14,33,.55), rgba(8,14,33,0));
+}

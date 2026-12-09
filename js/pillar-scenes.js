@@ -49,10 +49,11 @@
                 l.el.style.transform = 'scale(' + (1 + l.depth * walk).toFixed(4) + ')';
                 if (l.fade !== null) l.el.style.opacity = (1 - clamp((walk - l.fade) / (1 - l.fade) * 1.4, 0, 1)).toFixed(3);
             });
-            var c = clamp((p - .6) / .25, 0, 1);
+            // The question is there from the first frame; the scene darkens behind it as you walk in.
+            var c = ease(clamp(p / .85, 0, 1));
             it.shade.style.opacity = c.toFixed(3);
-            it.copy.style.opacity = c.toFixed(3);
-            it.copy.style.transform = 'translate(-50%,' + ((1 - c) * 40) + 'px)';
+            it.copy.style.opacity = 1;
+            it.copy.style.transform = 'translate(-50%,0)';
         });
     }
     var ticking = false;
