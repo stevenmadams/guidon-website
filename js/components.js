@@ -23,7 +23,7 @@ function loadComponents() {
     if (heroContainer) {
         const title = heroContainer.getAttribute('data-title');
         const subtitle = heroContainer.getAttribute('data-subtitle');
-        loadPageHero('page-hero', title, subtitle);
+        loadPageHero('page-hero', title, subtitle, heroContainer.getAttribute('data-photo'));
     }
 }
 
@@ -32,7 +32,18 @@ function loadHeader() {
     // For now, we'll rely on each page having the correct head elements
 }
 
-function loadPageHero(containerId, title, subtitle) {
+const HERO_PHOTOS = {
+    'hill-hangar': { pos: 'center 62%', credit: 'Base Operations and the control tower at Hill Air Force Base. U.S. Air Force photo.' },
+    'f35-takeoff': { pos: '60% 40%', credit: 'An F-35A of the 388th Fighter Wing departs Hill AFB. U.S. Air Force photo by Capt. Kippun Sumner.' },
+    'f35-night': { pos: 'center 55%', credit: 'An F-35A on the flightline at Hill AFB. U.S. Air Force photo.' },
+    'f35-formation': { pos: 'center 50%', credit: 'F-35As from the 388th and 419th Fighter Wings over the Utah Test and Training Range. U.S. Air Force photo by Staff Sgt. Cory Payne.' }
+};
+
+function photoCreditHTML(credit) {
+    return `<button type="button" class="photo-credit" aria-label="Photo credit"><span class="photo-credit-icon" aria-hidden="true">i</span><span class="photo-credit-text">${credit}</span></button>`;
+}
+
+function loadPageHero(containerId, title, subtitle, photo) {
     const container = document.getElementById(containerId);
     if (!container) {
         console.error('❌ Page hero container not found!');
@@ -40,8 +51,11 @@ function loadPageHero(containerId, title, subtitle) {
     }
     
     
+    const key = HERO_PHOTOS[photo] ? photo : 'hill-hangar';
+    const hp = Object.assign({ file: key }, HERO_PHOTOS[key]);
     const heroHTML = `
-        <section class="page-hero patriotic-bg">
+        <section class="page-hero patriotic-bg has-photo" style="--hero-img:url('/assets/images/hill/${hp.file}.jpg');--hero-pos:${hp.pos}">
+            ${photoCreditHTML(hp.credit)}
             <div class="container">
                 <div class="page-hero-content">
                     <h1 class="page-title">${title}</h1>

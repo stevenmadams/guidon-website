@@ -2360,3 +2360,71 @@ h1, .page-title, .hp-hero-title,
 .pp-icon { display:block; width:76px; height:76px; color:var(--gold-dark); margin-bottom:1rem; }
 .pp-icon svg { width:100%; height:100%; display:block; }
 .pp-alt .pp-icon { color:var(--gold); }
+
+/* ---- Hill AFB header photos (Steven, 2026-12-09) ---- */
+.page-hero.has-photo {
+    position: relative;
+    background:
+        linear-gradient(180deg, rgba(8, 14, 33, 0.62) 0%, rgba(8, 14, 33, 0.78) 100%),
+        var(--hero-img) var(--hero-pos, center) / cover no-repeat !important;
+}
+.hp-hero {
+    position: relative;
+    background:
+        linear-gradient(100deg, rgba(8, 14, 33, 0.94) 0%, rgba(8, 14, 33, 0.7) 45%, rgba(8, 14, 33, 0.35) 100%),
+        url('../assets/images/hill/hill-hangar.jpg') 70% 60% / cover no-repeat;
+}
+
+/* Photo credit: small "i" in the corner, credit shows on hover / tap */
+.photo-credit {
+    position: absolute;
+    right: 14px;
+    bottom: 14px;
+    z-index: 3;
+    display: flex;
+    align-items: center;
+    flex-direction: row-reverse;
+    gap: 8px;
+    max-width: min(560px, calc(100% - 28px));
+    padding: 0;
+    border: 0;
+    background: none;
+    cursor: help;
+    font: 400 12px/1.4 var(--sans, 'Inter', sans-serif);
+    color: var(--parchment, #FAF3E3);
+    text-align: right;
+}
+.photo-credit-icon {
+    flex: none;
+    display: grid;
+    place-items: center;
+    width: 22px;
+    height: 22px;
+    border: 1px solid rgba(196, 167, 71, 0.7);
+    border-radius: 50%;
+    font: italic 600 12px/1 Georgia, serif;
+    color: var(--gold, #C4A747);
+    background: rgba(8, 14, 33, 0.55);
+}
+.photo-credit-text {
+    padding: 5px 9px;
+    background: rgba(8, 14, 33, 0.85);
+    opacity: 0;
+    transform: translateX(6px);
+    pointer-events: none;
+    transition: opacity .2s ease, transform .2s ease;
+}
+.photo-credit:hover .photo-credit-text,
+.photo-credit:focus .photo-credit-text,
+.photo-credit:focus-visible .photo-credit-text {
+    opacity: 1;
+    transform: none;
+}
+.page-hero.has-photo {
+    min-height: 420px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+.page-hero.has-photo > .container { width: 100%; }
+@media (max-width: 768px) { .page-hero.has-photo { min-height: 300px; } }
