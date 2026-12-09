@@ -2901,3 +2901,15 @@ h1, .page-title, .hp-hero-title,
 .pscene-detail.is-pinned .pp-objective { padding: 1.75rem 1.75rem 1.5rem; }
 .pscene-detail.is-pinned .pp-objective p { font-size: 1.1rem; }
 .pscene-split .pscene-walk { height: 260vh; }
+/* Card takes two thirds; title sits in the left third */
+@media (min-width: 980px) {
+    .pscene-detail.is-pinned { right: 3vw; width: min(1000px, 63vw); }
+    .pscene-split .pscene-copy { left: 17vw; width: 30vw; }
+    .pscene-split .pscene-copy h2 { font-size: clamp(2.6rem, 4.4vw, 4.6rem); }
+    .pscene-split .pscene-q { font-size: 1.2rem; }
+    .pscene-detail.is-pinned .pp-pillar-inner { padding: 2.6rem 3rem 2.25rem; }
+    .pscene-detail.is-pinned .pp-focus { columns: 3; column-gap: 2rem; }
+}
+@media (min-width: 980px) and (max-width: 1250px) {
+    .pscene-detail.is-pinned .pp-focus { columns: 2; }
+}
