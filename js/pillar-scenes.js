@@ -22,7 +22,16 @@
     if (reduce) return;
 
     var items = scenes.map(function (s) {
+        // Opening frame: the question alone, large, over the full painting
+        var q = s.querySelector('.pscene-q'), big = s.querySelector('.pscene-bigq');
+        if (q && !big) {
+            big = document.createElement('p');
+            big.className = 'pscene-bigq';
+            big.textContent = q.textContent;
+            s.querySelector('.pscene-pin').appendChild(big);
+        }
         return {
+            big: big,
             el: s,
             layers: [].slice.call(s.querySelectorAll('.pscene-layer')).map(function (l) {
                 return { el: l, depth: +l.dataset.depth, fade: l.dataset.fade ? +l.dataset.fade : null };
@@ -49,11 +58,16 @@
                 l.el.style.transform = 'scale(' + (1 + l.depth * walk).toFixed(4) + ')';
                 if (l.fade !== null) l.el.style.opacity = (1 - clamp((walk - l.fade) / (1 - l.fade) * 1.4, 0, 1)).toFixed(3);
             });
-            // The question is there from the first frame; the scene darkens behind it as you walk in.
-            var c = ease(clamp(p / .85, 0, 1));
+            // Big question first, fading as you walk in; then the scene darkens and the title arrives.
+            var b = clamp(p / .35, 0, 1);
+            if (it.big) {
+                it.big.style.opacity = (1 - b).toFixed(3);
+                it.big.style.transform = 'translate(-50%,calc(-50% - ' + (b * 30).toFixed(1) + 'px))';
+            }
+            var c = clamp((p - .5) / .3, 0, 1);
             it.shade.style.opacity = c.toFixed(3);
-            it.copy.style.opacity = 1;
-            it.copy.style.transform = 'translate(-50%,0)';
+            it.copy.style.opacity = c.toFixed(3);
+            it.copy.style.transform = 'translate(-50%,' + ((1 - c) * 30).toFixed(1) + 'px)';
         });
     }
     var ticking = false;
