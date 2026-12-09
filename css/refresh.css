@@ -2446,3 +2446,26 @@ h1, .page-title, .hp-hero-title,
   .rule-pending { --rule-w: 100%; }
   .hp-columns .hp-pillar.rise-pending { opacity: 1; transform: none; }
 }
+
+/* ---- Cinematic homepage scroll (motion-on only; set by js/scroll-motion.js) ---- */
+.hp-hero-photo, .hp-hero-shade { display: none; }
+.motion-on .hp-stage { height: 200vh; position: relative; }
+.motion-on .hp-hero {
+    position: sticky; top: 0; height: 100vh; min-height: 0; overflow: hidden;
+    background: var(--navy) !important;
+}
+.motion-on .hp-hero-photo {
+    display: block; position: absolute; inset: 0; z-index: 0;
+    background: url('../assets/images/hill/hill-hangar.jpg') 70% 60% / cover no-repeat;
+    transform-origin: 62% 58%;
+    will-change: transform;
+}
+.motion-on .hp-hero-shade {
+    display: block; position: absolute; inset: 0; z-index: 1;
+    background: linear-gradient(100deg, rgba(8,14,33,.94) 0%, rgba(8,14,33,.7) 45%, rgba(8,14,33,.3) 100%);
+}
+.motion-on .hp-hero-inner, .motion-on .hp-hero .photo-credit { position: relative; z-index: 2; }
+.motion-on .hp-hero .photo-credit { position: absolute; }
+.motion-on .hp-line { display: inline-block; will-change: transform, opacity; }
+.motion-on .hp-mission-text .w { transition: opacity .15s linear; }
+.motion-on [data-scrub] { will-change: transform, opacity; }
