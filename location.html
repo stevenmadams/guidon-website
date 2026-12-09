@@ -22,314 +22,81 @@
     <div id="nav"></div>
 
     <!-- Hero Section -->
-    <div id="page-hero" data-title="Loading..." data-subtitle="Loading location details..."></div>
+    <div id="page-hero" data-title="Hill Air Force Base" data-subtitle="Guidon's home in northern Utah"></div>
 
-    <!-- Location Details -->
-    <main class="main-content">
-        <section class="location-details-section">
-            <div class="container">
-                <div class="location-details-grid">
-                    <!-- First Column: Location Image + Missionary Card -->
-                    <div class="location-first-column">
-                        <!-- Location Image -->
-                        <div class="location-image-container">
-                            <img id="location-image" src="" alt="" onerror="this.style.display='none'; this.nextElementSibling.style.display='flex';">
-                            <div class="location-icon-fallback" style="display: none;">
-                                <i id="location-icon" class="fas fa-plane"></i>
-                            </div>
-                        </div>
-
-                        <!-- Missionary Card (if missionary serves at this location) -->
-                        <div id="missionary-card-container" style="display: none;">
-                            <div class="missionary-card-location">
-                                <div class="missionary-photo">
-                                    <img id="missionary-image" src="" alt="" onerror="this.style.display='none'; this.nextElementSibling.style.display='flex';">
-                                    <div class="photo-placeholder" style="display: none;">
-                                        <i id="missionary-icon" class="fas fa-users"></i>
-                                    </div>
-                                </div>
-                                <div class="missionary-info">
-                                    <h3 id="missionary-name">Loading...</h3>
-                                    <a href="#" id="missionary-link" class="cta-button primary">Learn More</a>
-                                </div>
-                            </div>
-                        </div>
-                    </div>
-
-                    <!-- Second Column: Location Info -->
-                    <div class="location-info">
-
-                        <div class="location-description">
-                            <p id="location-description">Loading description...</p>
-                        </div>
-
-                        <!-- Contact Information -->
-                        <div class="contact-info">
-                            <h3>Contact Information</h3>
-                            <div class="contact-details">
-                                <div class="contact-item">
-                                    <i class="fas fa-map-marker-alt"></i>
-                                    <div>
-                                        <strong>Location:</strong>
-                                        <a id="location-details" href="#" target="_blank" rel="noopener noreferrer" class="contact-link">Loading...</a>
-                                    </div>
-                                </div>
-                                <div class="contact-item">
-                                    <i class="fas fa-phone"></i>
-                                    <div>
-                                        <strong>Phone:</strong>
-                                        <a id="contact-phone" href="tel:" class="contact-link">Loading...</a>
-                                    </div>
-                                </div>
-                                <div class="contact-item">
-                                    <i class="fas fa-envelope"></i>
-                                    <div>
-                                        <strong>Email:</strong>
-                                        <a id="contact-email" href="mailto:" class="contact-link">Loading...</a>
-                                    </div>
-                                </div>
-                            </div>
-                        </div>
-
-                        <!-- Services & Programs -->
-                        <div class="services-section">
-                            <h3>Services & Programs</h3>
-                            <ul id="services-list">
-                                <!-- Services will be loaded dynamically -->
-                            </ul>
-                        </div>
-
-                        <!-- Social Links (only shown if present) -->
-                        <div id="social-links-section" class="social-links-section" style="display: none;">
-                            <h3>Connect With Us</h3>
-                            <div class="social-links">
-                                <a id="social-facebook" href="#" target="_blank" rel="noopener noreferrer" class="social-link" aria-label="Facebook" style="display: none;">
-                                    <i class="fab fa-facebook-f"></i>
-                                </a>
-                                <a id="social-instagram" href="#" target="_blank" rel="noopener noreferrer" class="social-link" aria-label="Instagram" style="display: none;">
-                                    <i class="fab fa-instagram"></i>
-                                </a>
-                                <a id="social-twitter" href="#" target="_blank" rel="noopener noreferrer" class="social-link" aria-label="Twitter" style="display: none;">
-                                    <i class="fab fa-x-twitter"></i>
-                                </a>
-                            </div>
-                        </div>
+    <main>
+        <section class="hp-section">
+            <div class="hp-container hp-split">
+                <div class="hp-split-media">
+                    <img src="assets/images/locations/hill.png" alt="F-35 on the flight line at Hill Air Force Base with the Wasatch Mountains behind">
+                </div>
+                <div class="hp-split-text">
+                    <p class="hp-label">Guidon at Hill</p>
+                    <h2>Serving the airmen and families of Hill AFB.</h2>
+                    <p>Guidon serves the airmen and families at Hill Air Force Base with Christian community and discipleship. We're just getting started here, and we're building around a few things we care about deeply.</p>
+                    <p>Whether you just PCS'd to Hill or you're counting down to separation, there's a seat at the table for you.</p>
+                    <div class="hp-actions hp-actions-left">
+                        <a href="contact.html" class="btn btn-gold">Get Connected</a>
+                        <a href="join.html" class="hp-textlink">Ways to get involved &rarr;</a>
                     </div>
                 </div>
             </div>
         </section>
 
-        <!-- Learn More Section -->
+        <section class="hp-section hp-pillars">
+            <div class="hp-container">
+                <div class="hp-section-head">
+                    <p class="hp-label">What we're building</p>
+                    <h2>Simple, personal, and rooted in Scripture.</h2>
+                </div>
+                <ol class="hp-pillar-grid">
+                    <li class="hp-pillar"><h3>Bible Study</h3><p>Open Scripture together, ask hard questions, and grow in sound doctrine alongside other airmen.</p></li>
+                    <li class="hp-pillar"><h3>Book Group</h3><p>Read and discuss books on theology, history, leadership, and the Christian life.</p></li>
+                    <li class="hp-pillar"><h3>Outdoor Adventures</h3><p>Hikes, trips, and time outside in the mountains of northern Utah.</p></li>
+                    <li class="hp-pillar"><h3>Mentorship</h3><p>One-on-one discipleship in faith, family, leadership, and the responsibilities of citizenship.</p></li>
+                </ol>
+            </div>
+        </section>
+
+        <section class="hp-section hp-where">
+            <div class="hp-container hp-split hp-split-reverse">
+                <div class="hp-split-media">
+                    <img src="assets/images/missionaries/adams-2026.jpg" alt="Steven and Hannah Adams">
+                </div>
+                <div class="hp-split-text">
+                    <p class="hp-label">Who you'll meet</p>
+                    <h2>Steven &amp; Hannah Adams</h2>
+                    <p>Steven served as an aircraft mechanic in the Air Force from 2008 to 2012 and has been mentoring and investing in the military community ever since. Hannah holds a master's degree in Clinical Mental Health Counseling and loves mentoring other women.</p>
+                    <div class="hp-actions hp-actions-left">
+                        <a href="missionary.html?slug=adams" class="btn btn-navy">Read Their Story</a>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <section class="hp-section hp-support">
+            <div class="hp-container hp-narrow hp-center">
+                <h2>Stationed at Hill? Reach out.</h2>
+                <p>Call or text <a class="pg-inline-light" href="tel:+18016758722">(801) 675-8722</a> or email <a class="pg-inline-light" href="mailto:steven@guidon.faith">steven@guidon.faith</a>.</p>
+                <div class="hp-actions">
+                    <a href="contact.html" class="btn btn-gold">Send a Message</a>
+                    <a href="https://www.instagram.com/guidon.faith" target="_blank" rel="noopener noreferrer" class="btn btn-ghost">Follow on Instagram</a>
+                </div>
+            </div>
+        </section>
+
         <div id="learn-more-container"></div>
     </main>
 
-    <!-- Footer will be loaded here -->
     <div id="footer"></div>
 
-    <!-- No external dependencies needed for JSON loading -->
-
-    <!-- JavaScript -->
     <script src="js/components.js"></script>
-    <script type="module" src="js/card-components.js"></script>
+    <script src="js/script.js"></script>
     <script src="js/learn-more-component.js"></script>
     <script>
         document.addEventListener('DOMContentLoaded', function() {
-            // Get location ID or slug from URL parameters
-            const urlParams = new URLSearchParams(window.location.search);
-            const locationId = urlParams.get('id');
-            const locationSlug = urlParams.get('slug');
-            
-            if (!locationId && !locationSlug) {
-                loadPageHero('page-hero', 'Location Not Found', 'The requested location could not be found.');
-                return;
-            }
-
-            // Load location data
-            loadLocationDetails(locationId, locationSlug);
+            LearnMoreComponent.render('learn-more-container', 'location');
         });
-
-        async function loadLocationDetails(locationId, locationSlug) {
-            try {
-                // Load locations from JSON file
-                const response = await fetch('data/locations.json');
-                if (!response.ok) {
-                    throw new Error(`HTTP error! status: ${response.status}`);
-                }
-                const locations = await response.json();
-                
-                // Find the location by slug first, then fall back to ID
-                const location = locations.find(loc => 
-                    (locationSlug && loc.slug === locationSlug) || 
-                    (locationId && loc.id === locationId)
-                );
-                
-                if (!location) {
-                    loadPageHero('page-hero', 'Location Not Found', 'The requested location could not be found.');
-                    return;
-                }
-
-                // Update page content
-                document.getElementById('location-description').textContent = location.description;
-                
-                // Update address (clickable - opens in maps)
-                const addressElement = document.getElementById('location-details');
-                const fullAddress = `${location.address}, ${location.city}, ${location.state}`;
-                addressElement.textContent = fullAddress;
-                addressElement.href = `https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(fullAddress)}`;
-                
-                // Update phone (clickable)
-                const phoneElement = document.getElementById('contact-phone');
-                phoneElement.textContent = location.contact.phone;
-                phoneElement.href = `tel:${location.contact.phone.replace(/\D/g, '')}`;
-                
-                // Update email (clickable)
-                const emailElement = document.getElementById('contact-email');
-                emailElement.textContent = location.contact.email;
-                emailElement.href = `mailto:${location.contact.email}`;
-                
-                // Update image
-                const image = document.getElementById('location-image');
-                console.log('Image element found:', image);
-                const imageSrc = location.images?.main || `assets/images/locations/${location.id}.png`;
-                console.log('Setting image src to:', `${imageSrc}?t=${Date.now()}`);
-                image.src = `${imageSrc}?t=${Date.now()}`;
-                image.alt = location.name;
-                console.log('Image src after setting:', image.src);
-                
-                // Add load/error handlers
-                image.onload = function() {
-                    console.log('✅ Image loaded successfully!');
-                    // Hide the fallback icon when image loads
-                    document.querySelector('.location-icon-fallback').style.display = 'none';
-                    this.style.display = 'block';
-                };
-                image.onerror = function() {
-                    console.error('❌ Image failed to load:', this.src);
-                    // Show the fallback icon when image fails
-                    document.querySelector('.location-icon-fallback').style.display = 'flex';
-                    this.style.display = 'none';
-                };
-                
-                // Update icon fallback
-                document.getElementById('location-icon').className = location.icon;
-                
-                // Update services
-                const servicesList = document.getElementById('services-list');
-                const services = location.services.map(service => 
-                    `<li>${service}</li>`
-                ).join('');
-                servicesList.innerHTML = services;
-                
-                // Update social links (only show if present)
-                if (location.social) {
-                    const socialSection = document.getElementById('social-links-section');
-                    let hasAnySocial = false;
-                    
-                    if (location.social.facebook) {
-                        document.getElementById('social-facebook').href = location.social.facebook;
-                        document.getElementById('social-facebook').style.display = 'inline-flex';
-                        hasAnySocial = true;
-                    }
-                    
-                    if (location.social.instagram) {
-                        document.getElementById('social-instagram').href = location.social.instagram;
-                        document.getElementById('social-instagram').style.display = 'inline-flex';
-                        hasAnySocial = true;
-                    }
-                    
-                    if (location.social.twitter) {
-                        document.getElementById('social-twitter').href = location.social.twitter;
-                        document.getElementById('social-twitter').style.display = 'inline-flex';
-                        hasAnySocial = true;
-                    }
-                    
-                    // Show the social section if at least one link exists
-                    if (hasAnySocial) {
-                        socialSection.style.display = 'block';
-                    }
-                }
-                
-                // Update page title
-                document.title = `${location.name} - Guidon Ministries`;
-                
-                // Update hero section
-                const heroElement = document.getElementById('page-hero');
-                heroElement.setAttribute('data-title', location.name);
-                heroElement.setAttribute('data-subtitle', `${location.city}, ${location.state}`);
-                
-                // Reload the hero content with updated data
-                loadPageHero('page-hero', location.name, `${location.city}, ${location.state}`);
-                
-                // Load missionary data if there's a missionary at this location
-                if (location.missionaryId) {
-                    await loadMissionaryForLocation(location.missionaryId);
-                }
-                
-                // Load Learn More section
-                LearnMoreComponent.render('learn-more-container', 'location');
-                
-            } catch (error) {
-                console.error('Error loading location details:', error);
-                // Update hero section with error message
-                loadPageHero('page-hero', 'Error Loading Location', 'There was an error loading the location details.');
-            }
-        }
-
-        async function loadMissionaryForLocation(missionaryId) {
-            try {
-                // Load missionaries from JSON file
-                const response = await fetch('data/missionaries.json');
-                if (!response.ok) {
-                    throw new Error(`HTTP error! status: ${response.status}`);
-                }
-                const missionaries = await response.json();
-                
-                // Find the missionary by ID
-                const missionary = missionaries.find(miss => miss.id === missionaryId);
-                
-                if (!missionary) {
-                    document.getElementById('missionary-card-container').style.display = 'none';
-                    return;
-                }
-                
-                // Show the missionary card
-                document.getElementById('missionary-card-container').style.display = 'block';
-                
-                // Update missionary content
-                document.getElementById('missionary-name').textContent = missionary.name;
-                document.getElementById('missionary-link').href = `missionary.html?id=${missionary.id}`;
-                
-                // Update missionary image
-                const missionaryImage = document.getElementById('missionary-image');
-                console.log('Loading missionary image for:', missionary.name);
-                console.log('Missionary photo data:', missionary.photo);
-                const missionaryImageSrc = missionary.photo.url || `assets/images/missionaries/${missionary.id}.png`;
-                console.log('Setting missionary image src to:', `${missionaryImageSrc}?t=${Date.now()}`);
-                missionaryImage.src = `${missionaryImageSrc}?t=${Date.now()}`;
-                missionaryImage.alt = missionary.name;
-                
-                // Add load/error handlers for missionary image
-                missionaryImage.onload = function() {
-                    console.log('✅ Missionary image loaded successfully on location page!');
-                    // Hide the fallback icon when image loads
-                    document.querySelector('.photo-placeholder').style.display = 'none';
-                    this.style.display = 'block';
-                };
-                missionaryImage.onerror = function() {
-                    console.error('❌ Missionary image failed to load on location page:', this.src);
-                    // Show the fallback icon when image fails
-                    document.querySelector('.photo-placeholder').style.display = 'flex';
-                    this.style.display = 'none';
-                };
-                
-                // Update missionary icon fallback
-                document.getElementById('missionary-icon').className = missionary.photo.placeholder;
-            } catch (error) {
-                console.error('Error loading missionary for location:', error);
-                // Hide the missionary card on error
-                document.getElementById('missionary-card-container').style.display = 'none';
-            }
-        }
     </script>
 </body>
 </html>

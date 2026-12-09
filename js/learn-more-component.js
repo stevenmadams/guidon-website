@@ -135,15 +135,38 @@ class LearnMoreComponent {
                 },
                 {
                     icon: "fas fa-users",
-                    title: "Our Missionaries",
-                    description: "Meet the people serving at this location",
-                    link: "missionaries.html",
-                    buttonText: "View Missionaries"
+                    title: "Steven & Hannah Adams",
+                    description: "Meet the family leading Guidon at Hill",
+                    link: "missionary.html?slug=adams",
+                    buttonText: "Read Their Story"
                 },
                 {
                     icon: "fas fa-handshake",
                     title: "Join Our Mission",
                     description: "Get involved in our ministry",
+                    link: "join.html",
+                    buttonText: "Get Involved"
+                }
+            ],
+            donate: [
+                {
+                    icon: "fas fa-flag",
+                    title: "About Guidon",
+                    description: "Our mission, our four pillars, and our story",
+                    link: "about.html",
+                    buttonText: "Learn More"
+                },
+                {
+                    icon: "fas fa-plane",
+                    title: "Hill AFB",
+                    description: "See where we serve",
+                    link: "location.html?slug=hill",
+                    buttonText: "Visit Hill AFB"
+                },
+                {
+                    icon: "fas fa-user-plus",
+                    title: "Get Involved",
+                    description: "Ways for airmen, mentors, and churches to take part",
                     link: "join.html",
                     buttonText: "Get Involved"
                 }

@@ -22,282 +22,57 @@
     <div id="nav"></div>
 
     <!-- Hero Section -->
-    <div id="page-hero" data-title="Loading..." data-subtitle="Loading missionary details..."></div>
+    <div id="page-hero" data-title="Steven &amp; Hannah Adams" data-subtitle="Serving at Hill Air Force Base, Utah"></div>
 
-    <!-- Missionary Details -->
-    <main class="main-content">
-        <section class="missionary-details-section">
-            <div class="container">
-                <div class="missionary-details-grid">
-                    <!-- First Column: Missionary Image + Location Card -->
-                    <div class="missionary-first-column">
-                        <!-- Missionary Image -->
-                        <div class="missionary-image-container">
-                            <img id="missionary-image" src="" alt="" onerror="this.style.display='none'; this.nextElementSibling.style.display='flex';">
-                            <div class="missionary-icon-fallback" style="display: none;">
-                                <i id="missionary-icon" class="fas fa-users"></i>
-                            </div>
-                        </div>
-
-                        <!-- Location Card (if missionary serves at a specific location) -->
-                        <div id="location-card-container" style="display: none;">
-                            <div class="location-card-missionary">
-                                <div class="location-image">
-                                    <img id="location-image" src="" alt="" onerror="this.style.display='none'; this.nextElementSibling.style.display='flex';">
-                                    <div class="location-icon-fallback" style="display: none;">
-                                        <i id="location-icon" class="fas fa-plane"></i>
-                                    </div>
-                                </div>
-                                <div class="location-info">
-                                    <h3 id="location-name">Loading...</h3>
-                                    <p id="location-address">Loading...</p>
-                                    <a href="#" id="location-link" class="cta-button primary">Learn More</a>
-                                </div>
-                            </div>
-                        </div>
-                    </div>
-
-                    <!-- Second Column: Missionary Info -->
-                    <div class="missionary-info">
-                        <div class="missionary-description">
-                            <h3>Their Story</h3>
-                            <div id="missionary-description">
-                                <p>Loading description...</p>
-                            </div>
-                        </div>
-
-                        <!-- Contact Information -->
-                        <div class="contact-info">
-                            <h3>Contact Information</h3>
-                            <div class="contact-details">
-                                <div class="contact-item">
-                                    <i class="fas fa-envelope"></i>
-                                    <div>
-                                        <strong>Email:</strong>
-                                        <a id="contact-email" href="mailto:" class="contact-link">Loading...</a>
-                                    </div>
-                                </div>
-                                <div class="contact-item">
-                                    <i class="fas fa-phone"></i>
-                                    <div>
-                                        <strong>Phone:</strong>
-                                        <a id="contact-phone" href="tel:" class="contact-link">Loading...</a>
-                                    </div>
-                                </div>
-                            </div>
-                        </div>
-
-                        <!-- Newsletter Signup (only shown if present) -->
-                        <div id="newsletter-section" class="newsletter-section" style="display: none;">
-                            <h3>Stay Connected</h3>
-                            <p>Subscribe to receive updates about our ministry and upcoming events.</p>
-                            <a id="newsletter-button" href="#" target="_blank" class="cta-button primary" style="display: inline-block; margin-top: 1rem;">
-                                <i class="fas fa-envelope-open-text"></i>
-                                <span id="newsletter-button-text">Subscribe to Updates</span>
-                            </a>
-                        </div>
-
+    <main>
+        <section class="hp-section">
+            <div class="hp-container pg-bio">
+                <div class="pg-bio-media hp-split-media">
+                    <img src="assets/images/missionaries/adams-2026.jpg" alt="Steven and Hannah Adams">
+                </div>
+                <div class="pg-bio-text">
+                    <p class="hp-label">Their story</p>
+                    <p>We're Steven and Hannah Adams, a husband-and-wife team passionate about doing life alongside military members, building intentional community, and helping others grow in their walk with Christ. From managing a house full of airmen to hosting coffee chats, weekend trips, and home-cooked meals, our story is deeply rooted in discipleship, hospitality, and the everyday rhythms of life shared with those who serve.</p>
+                    <p>Steven served as an aircraft mechanic in the Air Force from 2008 to 2012 and has been mentoring and investing in the military community ever since. His experience includes one-on-one discipleship, leading Bible studies, planning retreats and outreach events, and creating spaces for servicemembers to grow in faith and friendship. One of the most meaningful parts of his journey has been opening his home to single airmen, where shared meals, deep conversations, and weekly gatherings have become a natural part of everyday life.</p>
+                    <p>Hannah holds a master's degree in Clinical Mental Health Counseling and is currently teaching piano lessons. She loves mentoring other women, cooking and baking, singing, and musicals. Her background and passions give her a deep understanding of the emotional and relational challenges faced by servicemembers and their families, shaping the way we care for and connect with others.</p>
+                    <p>Together, we're continuing to serve the military community around Hill Air Force Base through relationships, discipleship, and hospitality—creating spaces where faith can deepen and genuine community can grow.</p>
+                    <div class="hp-actions hp-actions-left">
+                        <a href="location.html?slug=hill" class="btn btn-navy">Guidon at Hill AFB</a>
                     </div>
                 </div>
             </div>
         </section>
 
-        <!-- Learn More Section -->
+        <section class="hp-section hp-pillars">
+            <div class="hp-container pg-contact-band">
+                <div>
+                    <p class="hp-label">Get in touch</p>
+                    <h2>Connect with Steven &amp; Hannah</h2>
+                    <p>Email <a class="pg-inline-light" href="mailto:steven@guidon.faith">steven@guidon.faith</a><br>Call or text <a class="pg-inline-light" href="tel:+18016758722">(801) 675-8722</a></p>
+                </div>
+                <div>
+                    <p class="hp-label">Stay connected</p>
+                    <h2>Get our updates</h2>
+                    <p>Subscribe to receive updates about our ministry and upcoming events.</p>
+                    <div class="hp-actions hp-actions-left">
+                        <a href="https://steven-adams.epistle.org/subscribe" target="_blank" rel="noopener noreferrer" class="btn btn-gold">Subscribe to Updates</a>
+                    </div>
+                </div>
+            </div>
+        </section>
+
         <div id="learn-more-container"></div>
     </main>
 
-    <!-- Footer will be loaded here -->
     <div id="footer"></div>
 
-        <!-- No external dependencies needed for JSON loading -->
-
-    <!-- JavaScript -->
     <script src="js/components.js"></script>
-    <script type="module" src="js/card-components.js"></script>
+    <script src="js/script.js"></script>
     <script src="js/learn-more-component.js"></script>
     <script>
         document.addEventListener('DOMContentLoaded', function() {
-            // Get missionary ID or slug from URL parameters
-            const urlParams = new URLSearchParams(window.location.search);
-            const missionaryId = urlParams.get('id');
-            const missionarySlug = urlParams.get('slug');
-            
-            if (!missionaryId && !missionarySlug) {
-                loadPageHero('page-hero', 'Missionary Not Found', 'The requested missionary could not be found.');
-                return;
-            }
-
-            // Load missionary data
-            loadMissionaryDetails(missionaryId, missionarySlug);
+            LearnMoreComponent.render('learn-more-container', 'missionary');
         });
-
-        async function loadMissionaryDetails(missionaryId, missionarySlug) {
-            try {
-                // Load missionaries from JSON file
-                const response = await fetch('data/missionaries.json');
-                if (!response.ok) {
-                    throw new Error(`HTTP error! status: ${response.status}`);
-                }
-                const missionaries = await response.json();
-                
-                // Find the missionary by slug first, then fall back to ID
-                const missionary = missionaries.find(miss => 
-                    (missionarySlug && miss.slug === missionarySlug) || 
-                    (missionaryId && miss.id === missionaryId)
-                );
-                
-                if (!missionary) {
-                    loadPageHero('page-hero', 'Missionary Not Found', 'The requested missionary could not be found.');
-                    return;
-                }
-
-                // Update page content (handle multi-paragraph descriptions)
-                const descriptionElement = document.getElementById('missionary-description');
-                // Split by double newlines to create paragraphs
-                const paragraphs = missionary.description.split('\n\n');
-                if (paragraphs.length > 1) {
-                    // Multiple paragraphs - convert to HTML
-                    descriptionElement.innerHTML = paragraphs.map(p => `<p>${p.trim()}</p>`).join('');
-                } else {
-                    // Single paragraph - use textContent
-                    descriptionElement.textContent = missionary.description;
-                }
-                
-                // Update email (clickable)
-                const emailElement = document.getElementById('contact-email');
-                emailElement.textContent = missionary.contact.email;
-                emailElement.href = `mailto:${missionary.contact.email}`;
-                
-                // Update phone (clickable)
-                const phoneElement = document.getElementById('contact-phone');
-                phoneElement.textContent = missionary.contact.phone;
-                phoneElement.href = `tel:${missionary.contact.phone.replace(/\D/g, '')}`;
-                
-                // Update image
-                const image = document.getElementById('missionary-image');
-                console.log('Missionary object:', missionary);
-                console.log('Missionary photo data:', missionary.photo);
-                const imageSrc = missionary.photo.url || `assets/images/missionaries/${missionary.id}.png`;
-                console.log('Setting missionary image src to:', `${imageSrc}?t=${Date.now()}`);
-                image.src = `${imageSrc}?t=${Date.now()}`;
-                image.alt = missionary.name;
-                console.log('Image src after setting:', image.src);
-                
-                // Add load/error handlers
-                image.onload = function() {
-                    console.log('✅ Missionary image loaded successfully!');
-                    // Hide the fallback icon when image loads
-                    document.querySelector('.missionary-icon-fallback').style.display = 'none';
-                    this.style.display = 'block';
-                };
-                image.onerror = function() {
-                    console.error('❌ Missionary image failed to load:', this.src);
-                    // Show the fallback icon when image fails
-                    document.querySelector('.missionary-icon-fallback').style.display = 'flex';
-                    this.style.display = 'none';
-                };
-                
-                // Update icon fallback
-                document.getElementById('missionary-icon').className = missionary.photo.placeholder;
-                
-                // Update newsletter section (only show if present)
-                if (missionary.newsletter && missionary.newsletter.url) {
-                    const newsletterSection = document.getElementById('newsletter-section');
-                    const newsletterButton = document.getElementById('newsletter-button');
-                    const newsletterButtonText = document.getElementById('newsletter-button-text');
-                    
-                    newsletterButton.href = missionary.newsletter.url;
-                    
-                    // Use custom button text if provided, otherwise use default
-                    if (missionary.newsletter.buttonText) {
-                        newsletterButtonText.textContent = missionary.newsletter.buttonText;
-                    }
-                    
-                    newsletterSection.style.display = 'block';
-                }
-                
-                // Update page title
-                document.title = `${missionary.name} - Guidon Ministries`;
-                
-                // Update hero section
-                const heroElement = document.getElementById('page-hero');
-                heroElement.setAttribute('data-title', missionary.name);
-                heroElement.setAttribute('data-subtitle', `Serving at ${missionary.location}`);
-                
-                // Reload the hero content with updated data
-                loadPageHero('page-hero', missionary.name, `Serving at ${missionary.location}`);
-                
-                // Load location data if this missionary serves at a specific location
-                if (missionary.locationId) {
-                    await loadLocationForMissionary(missionary.locationId);
-                }
-                
-                // Load Learn More section
-                LearnMoreComponent.render('learn-more-container', 'missionary');
-                
-            } catch (error) {
-                console.error('Error loading missionary details:', error);
-                // Update hero section with error message
-                loadPageHero('page-hero', 'Error Loading Missionary', 'There was an error loading the missionary details.');
-            }
-        }
-
-        async function loadLocationForMissionary(locationId) {
-            try {
-                // Load locations from JSON file
-                const response = await fetch('data/locations.json');
-                if (!response.ok) {
-                    throw new Error(`HTTP error! status: ${response.status}`);
-                }
-                const locations = await response.json();
-                
-                // Find the location by ID
-                const location = locations.find(loc => loc.id === locationId);
-                
-                if (!location) {
-                    document.getElementById('location-card-container').style.display = 'none';
-                    return;
-                }
-                
-                // Show the location card
-                document.getElementById('location-card-container').style.display = 'block';
-                
-                // Update location content
-                document.getElementById('location-name').textContent = location.name;
-                document.getElementById('location-address').textContent = `${location.city}, ${location.state}`;
-                document.getElementById('location-link').href = `location.html?id=${location.id}`;
-                
-                // Update location image
-                const locationImage = document.getElementById('location-image');
-                console.log('Loading location image for:', location.name);
-                console.log('Location images data:', location.images);
-                const locationImageSrc = location.images?.main || `assets/images/locations/${location.id}.png`;
-                console.log('Setting location image src to:', `${locationImageSrc}?t=${Date.now()}`);
-                locationImage.src = `${locationImageSrc}?t=${Date.now()}`;
-                locationImage.alt = location.name;
-                
-                // Add load/error handlers for location image
-                locationImage.onload = function() {
-                    console.log('✅ Location image loaded successfully on missionary page!');
-                    // Hide the fallback icon when image loads
-                    document.querySelector('.location-icon-fallback').style.display = 'none';
-                    this.style.display = 'block';
-                };
-                locationImage.onerror = function() {
-                    console.error('❌ Location image failed to load on missionary page:', this.src);
-                    // Show the fallback icon when image fails
-                    document.querySelector('.location-icon-fallback').style.display = 'flex';
-                    this.style.display = 'none';
-                };
-                
-                // Update location icon fallback
-                document.getElementById('location-icon').className = location.icon;
-            } catch (error) {
-                console.error('Error loading location for missionary:', error);
-                // Hide the location card on error
-                document.getElementById('location-card-container').style.display = 'none';
-            }
-        }
     </script>
 </body>
 </html>

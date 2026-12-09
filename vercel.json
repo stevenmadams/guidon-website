@@ -19,6 +19,26 @@
       "source": "/locations.html",
       "destination": "/location.html?slug=hill",
       "permanent": false
+    },
+    {
+      "source": "/missionaries",
+      "destination": "/missionary.html?slug=adams",
+      "permanent": false
+    },
+    {
+      "source": "/missionaries.html",
+      "destination": "/missionary.html?slug=adams",
+      "permanent": false
+    },
+    {
+      "source": "/meet",
+      "destination": "/contact",
+      "permanent": false
+    },
+    {
+      "source": "/meet.html",
+      "destination": "/contact",
+      "permanent": false
     }
   ],
   "headers": [
