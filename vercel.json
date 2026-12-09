@@ -1,23 +1,33 @@
 {
   "redirects": [
     {
+      "source": "/location.html",
+      "destination": "/join",
+      "permanent": false
+    },
+    {
+      "source": "/location",
+      "destination": "/join",
+      "permanent": false
+    },
+    {
       "source": "/adams",
       "destination": "/missionary.html?slug=adams",
       "permanent": false
     },
     {
       "source": "/hill",
-      "destination": "/location.html?slug=hill",
+      "destination": "/join",
       "permanent": false
     },
     {
       "source": "/locations",
-      "destination": "/location.html?slug=hill",
+      "destination": "/join",
       "permanent": false
     },
     {
       "source": "/locations.html",
-      "destination": "/location.html?slug=hill",
+      "destination": "/join",
       "permanent": false
     },
     {

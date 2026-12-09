@@ -204,10 +204,10 @@ class LearnMoreComponent {
                 },
                 {
                     icon: "fas fa-plane",
-                    title: "Hill AFB",
-                    description: "See where we serve",
-                    link: "location.html?slug=hill",
-                    buttonText: "Visit Hill AFB"
+                    title: "Join Us at Hill",
+                    description: "For the airmen and families of Hill AFB",
+                    link: "join.html",
+                    buttonText: "Join Us"
                 },
                 {
                     icon: "fas fa-user-plus",
@@ -227,10 +227,10 @@ class LearnMoreComponent {
                 },
                 {
                     icon: "fas fa-map-marker-alt",
-                    title: "Hill AFB",
-                    description: "See where we serve",
-                    link: "location.html?slug=hill",
-                    buttonText: "Visit Hill AFB"
+                    title: "Join Us at Hill",
+                    description: "For the airmen and families of Hill AFB",
+                    link: "join.html",
+                    buttonText: "Join Us"
                 },
                 {
                     icon: "fas fa-handshake",
