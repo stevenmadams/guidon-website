@@ -2572,3 +2572,21 @@ h1, .page-title, .hp-hero-title,
 .pg-bio-photos .pg-bio-media { position: relative; top: auto; }
 .pg-bio-media-tall img { aspect-ratio: 2 / 3; object-position: center 60%; }
 @media (max-width: 900px) { .pg-bio-photos { gap: 2.5rem; } }
+
+/* Pillar columns: the question is the headline, pillar name is a small label */
+.hp-columns .hp-pillar h3 {
+    font-size: .95rem !important;
+    letter-spacing: .22em;
+    color: var(--gold) !important;
+    margin: 1.1rem 0 .7rem;
+}
+.hp-columns .hp-pillar h3 a { color: inherit; }
+.hp-columns .hp-pillar .hp-pillar-q {
+    font-style: normal;
+    color: var(--parchment) !important;
+    font-size: clamp(1.45rem, 2vw, 1.9rem);
+    line-height: 1.22;
+    font-weight: 600;
+    margin-bottom: 1.1rem;
+    text-wrap: balance;
+}
