@@ -102,6 +102,7 @@
                 if (cs.backgroundImage.indexOf('linear-gradient') === -1) return;
                 if (cs.backgroundImage.indexOf('repeating') !== -1) return;
                 if (!/\b[1-4]px\b/.test(cs.backgroundSize)) return;
+                if (el.closest('li')) return; // rules on cards and rows stay put
                 if (el.getBoundingClientRect().top < vh * .9) return;
                 if (rules.indexOf(el) === -1) rules.push(el);
             });
