@@ -2566,3 +2566,9 @@ h1, .page-title, .hp-hero-title,
 
 /* About opens straight on the guidon photo section (no page banner) */
 #nav + .why-guidon { padding-top: 8.5rem !important; padding-bottom: 6rem !important; }
+
+/* Adams page: two stacked bio photos */
+.pg-bio-photos { display: grid; gap: 3.5rem; }
+.pg-bio-photos .pg-bio-media { position: relative; top: auto; }
+.pg-bio-media-tall img { aspect-ratio: 2 / 3; object-position: center 60%; }
+@media (max-width: 900px) { .pg-bio-photos { gap: 2.5rem; } }
