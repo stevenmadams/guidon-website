@@ -2918,3 +2918,30 @@ h2[data-scrub] { will-change: opacity, filter; }
 .jn-follow { margin: 2.75rem 0 0; color: var(--gold); justify-content: center; text-align: center; }
 .jn-follow::before { display: none !important; }
 .jn-follow + .jn-social { margin-top: 1rem; }
+
+/* Homepage "What it looks like": ministry photos fanned out like prints on a table */
+.hp-fan { position: relative; aspect-ratio: 5 / 4; width: 100%; }
+.hp-fan-photo {
+    position: absolute; top: 50%; left: 50%; width: 68%; margin: 0;
+    padding: 10px 10px 12px; background: #fff;
+    box-shadow: 0 1px 2px rgba(8,14,33,.12), 0 18px 40px rgba(8,14,33,.22);
+    transition: transform .6s cubic-bezier(.2,.7,.2,1), box-shadow .6s ease;
+}
+.hp-fan-photo img { display: block; width: 100%; aspect-ratio: 4 / 3; object-fit: cover; border-radius: 0; }
+.hp-fan-l { transform: translate(-82%, -58%) rotate(-8deg); }
+.hp-fan-r { transform: translate(-18%, -42%) rotate(7deg); }
+.hp-fan-c { transform: translate(-50%, -50%) rotate(-1.5deg); z-index: 2; }
+.hp-fan:hover .hp-fan-l { transform: translate(-92%, -62%) rotate(-11deg); }
+.hp-fan:hover .hp-fan-r { transform: translate(-8%, -38%) rotate(10deg); }
+.hp-fan:hover .hp-fan-c { transform: translate(-50%, -52%) rotate(0deg); box-shadow: 0 1px 2px rgba(8,14,33,.12), 0 26px 50px rgba(8,14,33,.3); }
+@media (max-width: 860px) {
+    .hp-fan { aspect-ratio: 6 / 5; margin: 0 auto 1rem; max-width: 560px; }
+    .hp-fan-photo { width: 70%; padding: 7px 7px 9px; }
+}
+@media (prefers-reduced-motion: reduce) { .hp-fan-photo { transition: none; } }
+.hp-fan-photo { width: 72%; }
+@media (max-width: 860px) {
+    .hp-fan-photo { width: 62%; }
+    .hp-fan-l { transform: translate(-76%, -56%) rotate(-7deg); }
+    .hp-fan-r { transform: translate(-24%, -44%) rotate(6deg); }
+}
