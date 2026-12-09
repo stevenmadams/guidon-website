@@ -2230,3 +2230,28 @@ h1, .page-title, .hp-hero-title,
 .learn-more-card .cta-button.secondary {
     align-self: flex-start;
 }
+
+.jn-path-actions {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.75rem;
+}
+
+/* Each pillar column gets its own base so they read as separate columns */
+.hp-pillar-grid.hp-columns::after {
+    display: none !important;
+}
+
+.hp-columns .hp-pillar::after {
+    bottom: -20px !important;
+    height: 14px !important;
+    left: -9px !important;
+    right: -9px !important;
+    background:
+        linear-gradient(var(--gold), var(--gold)) 4px 0 / calc(100% - 8px) 1px no-repeat,
+        linear-gradient(var(--gold), var(--gold)) 0 4px / 100% 10px no-repeat !important;
+}
+
+.hp-pillar-grid.hp-columns {
+    padding-bottom: 22px;
+}
