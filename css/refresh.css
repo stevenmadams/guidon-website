@@ -1093,8 +1093,6 @@ h1, .page-title, .hp-hero-title,
     font-size: 1.2rem;
     font-weight: 600;
     color: var(--navy);
-    border-left: 4px solid var(--crimson);
-    padding-left: 1.25rem;
     margin-top: 2rem;
 }
 
@@ -1376,7 +1374,7 @@ h1, .page-title, .hp-hero-title,
 }
 
 .scripture-reference {
-    border-left: 3px solid var(--crimson) !important;
+    border-left: none !important;
     background: var(--parchment) !important;
     border-radius: 0 !important;
 }
@@ -1508,13 +1506,13 @@ h1, .page-title, .hp-hero-title,
 }
 
 /* Four Pillars: each card drawn as a column (capital, fluted shaft, base) */
-#pillars .hp-pillar-grid {
+.hp-pillar-grid.hp-columns {
     position: relative;
     gap: 1.25rem;
     padding: 26px 0 20px;
 }
 
-#pillars .hp-pillar-grid::after {
+.hp-pillar-grid.hp-columns::after {
     content: '';
     position: absolute;
     left: -14px;
@@ -1524,7 +1522,7 @@ h1, .page-title, .hp-hero-title,
     background: var(--gold);
 }
 
-#pillars .hp-pillar {
+.hp-columns .hp-pillar {
     position: relative;
     border: 0 !important;
     border-left: 1px solid rgba(196, 167, 71, 0.4) !important;
@@ -1539,7 +1537,7 @@ h1, .page-title, .hp-hero-title,
 }
 
 /* Capital */
-#pillars .hp-pillar::before {
+.hp-columns .hp-pillar::before {
     content: '';
     position: absolute;
     left: -9px;
@@ -1552,7 +1550,7 @@ h1, .page-title, .hp-hero-title,
 }
 
 /* Base molding */
-#pillars .hp-pillar::after {
+.hp-columns .hp-pillar::after {
     content: '';
     position: absolute;
     left: -5px;
@@ -1562,18 +1560,18 @@ h1, .page-title, .hp-hero-title,
     background: var(--gold);
 }
 
-#pillars .hp-pillar:hover {
+.hp-columns .hp-pillar:hover {
     background-color: rgba(255, 255, 255, 0.06) !important;
 }
 
 @media (max-width: 980px) {
-    #pillars .hp-pillar-grid {
+    .hp-pillar-grid.hp-columns {
         row-gap: 4.5rem;
     }
-    #pillars .hp-pillar-grid::after {
+    .hp-pillar-grid.hp-columns::after {
         display: none;
     }
-    #pillars .hp-pillar::after {
+    .hp-columns .hp-pillar::after {
         bottom: -20px;
         height: 14px;
         background:
@@ -1581,5 +1579,330 @@ h1, .page-title, .hp-hero-title,
             linear-gradient(var(--gold), var(--gold)) 0 4px / 100% 10px no-repeat;
         left: -9px;
         right: -9px;
+    }
+}
+
+/* No left-hand accent borders anywhere */
+.vision-card,
+.scripture-reference,
+.where-we-stand,
+.newsletter-section,
+.testimonial,
+.mailing-address,
+.missionary-description,
+.story-intro,
+.story-slide,
+.pg-story-close {
+    border-left: none !important;
+}
+
+.faithfulness-section[hidden] {
+    display: none !important;
+}
+
+/* Homepage: link to the full pillars page */
+.hp-pillars-more {
+    margin: 3.5rem 0 0;
+    text-align: center;
+}
+
+.hp-pillars .btn-ghost {
+    color: var(--parchment) !important;
+    border-color: rgba(250, 243, 227, 0.6);
+}
+
+.hp-pillars .btn-ghost:hover {
+    background: rgba(250, 243, 227, 0.1) !important;
+}
+
+/* ==========================================================
+   Four Pillars page
+   ========================================================== */
+
+.pp-narrow {
+    max-width: 820px;
+}
+
+.pp-intro {
+    background: var(--parchment);
+}
+
+.pp-mission {
+    font-family: var(--serif);
+    font-size: clamp(1.35rem, 2.4vw, 1.85rem);
+    line-height: 1.5;
+    color: var(--navy);
+    margin: 1rem 0 1.75rem;
+}
+
+.pp-lede {
+    font-size: 1.1rem;
+    line-height: 1.8;
+    color: #3a3d44;
+    margin: 0;
+}
+
+.hp-columns h3 a {
+    color: inherit;
+    text-decoration: none;
+}
+
+.hp-columns h3 a:hover {
+    color: var(--gold);
+}
+
+.pp-glance .hp-pillar {
+    padding-bottom: 2.5rem;
+}
+
+.pp-pillar {
+    background: var(--paper);
+    scroll-margin-top: 80px;
+}
+
+.pp-alt {
+    background: var(--parchment);
+}
+
+.pp-pillar-inner {
+    display: grid;
+    grid-template-columns: minmax(220px, 1fr) 2fr;
+    gap: 4rem;
+    align-items: start;
+}
+
+.pp-pillar-head {
+    position: sticky;
+    top: 110px;
+    padding-top: 22px;
+    background:
+        linear-gradient(var(--gold), var(--gold)) 0 0 / 100% 4px no-repeat,
+        linear-gradient(var(--gold), var(--gold)) 0 7px / 100% 1px no-repeat,
+        linear-gradient(var(--gold), var(--gold)) 0 10px / 100% 1px no-repeat;
+}
+
+.pp-num {
+    display: block;
+    font-family: var(--display);
+    font-weight: 600;
+    font-size: clamp(3rem, 6vw, 4.5rem);
+    line-height: 1;
+    color: var(--gold-dark);
+    margin-bottom: 0.75rem;
+}
+
+.pp-pillar-head h2 {
+    font-family: var(--heading) !important;
+    text-transform: uppercase;
+    font-weight: 700;
+    font-size: clamp(2.2rem, 4vw, 3rem);
+    color: var(--navy);
+    margin: 0 0 0.75rem;
+    line-height: 1;
+}
+
+.pp-question {
+    font-family: var(--serif);
+    font-style: italic;
+    font-size: 1.2rem;
+    line-height: 1.45;
+    color: var(--crimson);
+    margin: 0;
+}
+
+.pp-pillar-body > p {
+    font-size: 1.15rem;
+    line-height: 1.8;
+    color: #2a2d35;
+    margin: 0 0 2.25rem;
+}
+
+.pp-sub {
+    font-family: var(--sans) !important;
+    font-size: 0.78rem !important;
+    font-weight: 600 !important;
+    letter-spacing: 0.18em;
+    text-transform: uppercase;
+    color: var(--gold-dark) !important;
+    margin: 0 0 1rem !important;
+}
+
+.pp-focus {
+    list-style: none;
+    margin: 0 0 2.5rem;
+    padding: 0;
+    columns: 2;
+    column-gap: 2.5rem;
+}
+
+.pp-focus li {
+    break-inside: avoid;
+    position: relative;
+    padding: 0.7rem 0 0.7rem 1.4rem;
+    border-bottom: 1px solid rgba(8, 14, 33, 0.1);
+    font-size: 1.02rem;
+    color: var(--navy);
+}
+
+.pp-focus li::before {
+    content: '';
+    position: absolute;
+    left: 0;
+    top: 1.2rem;
+    width: 7px;
+    height: 7px;
+    background: var(--gold);
+    transform: rotate(45deg);
+}
+
+.pp-objective {
+    background-color: var(--navy);
+    background-image:
+        linear-gradient(var(--gold), var(--gold)),
+        linear-gradient(var(--gold), var(--gold)),
+        linear-gradient(var(--gold), var(--gold));
+    background-size: 100% 4px, 100% 1px, 100% 1px;
+    background-position: 0 0, 0 7px, 0 10px;
+    background-repeat: no-repeat;
+    padding: 2.25rem 2rem 2rem;
+}
+
+.pp-objective .pp-sub {
+    color: var(--gold) !important;
+}
+
+.pp-objective p {
+    font-family: var(--serif);
+    font-size: 1.25rem;
+    line-height: 1.6;
+    color: var(--parchment);
+    margin: 0;
+}
+
+.pp-practice {
+    background:
+        radial-gradient(circle at 15% 100%, rgba(94, 22, 22, 0.45), transparent 55%),
+        var(--navy);
+    color: rgba(250, 243, 227, 0.85);
+}
+
+.pp-practice h2 {
+    color: var(--parchment);
+}
+
+.pp-practice .hp-label {
+    color: var(--gold);
+}
+
+.pp-practice .hp-section-head p:last-child {
+    color: rgba(250, 243, 227, 0.75);
+}
+
+.pp-practice-list {
+    list-style: none;
+    margin: 0;
+    padding: 0;
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 0 2.5rem;
+}
+
+.pp-practice-list li {
+    position: relative;
+    padding: 1rem 0 1rem 1.5rem;
+    border-bottom: 1px solid rgba(196, 167, 71, 0.25);
+    color: var(--parchment);
+    font-size: 1.05rem;
+}
+
+.pp-practice-list li::before {
+    content: '';
+    position: absolute;
+    left: 0;
+    top: 1.5rem;
+    width: 7px;
+    height: 7px;
+    background: var(--gold);
+    transform: rotate(45deg);
+}
+
+.pp-welcome {
+    margin: 2.5rem 0 0;
+    font-family: var(--serif);
+    font-style: italic;
+    font-size: 1.15rem;
+    color: #E6CF85;
+}
+
+.pp-identity {
+    background: var(--paper);
+}
+
+.pp-identity h2 {
+    font-family: var(--heading) !important;
+    text-transform: uppercase;
+    font-weight: 700;
+    font-size: clamp(2rem, 3.6vw, 2.75rem);
+    color: var(--navy);
+    margin: 0.75rem 0 1.25rem;
+    line-height: 1.05;
+}
+
+.pp-identity > .hp-container > p:not(.hp-label) {
+    font-size: 1.1rem;
+    line-height: 1.8;
+    color: #3a3d44;
+}
+
+.pp-quote {
+    margin: 2.5rem 0;
+    padding: 2rem 0 1.75rem;
+    border: 0;
+    text-align: center;
+    background:
+        linear-gradient(var(--gold), var(--gold)) 0 0 / 100% 3px no-repeat,
+        linear-gradient(var(--gold), var(--gold)) 0 6px / 100% 1px no-repeat,
+        linear-gradient(var(--gold), var(--gold)) 0 100% / 100% 3px no-repeat,
+        linear-gradient(var(--gold), var(--gold)) 0 calc(100% - 6px) / 100% 1px no-repeat;
+}
+
+.pp-quote p {
+    font-family: var(--serif);
+    font-style: italic;
+    font-size: clamp(1.2rem, 2vw, 1.45rem);
+    line-height: 1.6;
+    color: var(--navy);
+    margin: 0;
+}
+
+.pp-cta {
+    display: flex;
+    gap: 1rem;
+    flex-wrap: wrap;
+    justify-content: center;
+}
+
+@media (max-width: 860px) {
+    .pp-pillar-inner {
+        grid-template-columns: 1fr;
+        gap: 2rem;
+    }
+    .pp-pillar-head {
+        position: static;
+    }
+    .pp-practice-list {
+        grid-template-columns: 1fr 1fr;
+    }
+}
+
+@media (max-width: 560px) {
+    .pp-focus {
+        columns: 1;
+    }
+    .pp-practice-list {
+        grid-template-columns: 1fr;
+    }
+    .pp-objective {
+        padding: 2rem 1.5rem 1.75rem;
     }
 }
