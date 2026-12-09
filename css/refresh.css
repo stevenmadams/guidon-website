@@ -2768,3 +2768,29 @@ h1, .page-title, .hp-hero-title,
 }
 .sof-refs { border-top: 0; padding-top: 0; }
 .sof-toc { background: none; padding-top: 0; }
+
+/* ---------- Board: square portraits in the gold triple-rule frame ---------- */
+.bd-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 3.5rem; margin-top: 3.5rem; }
+.bd-photo {
+    margin: 0 0 1.6rem; padding: 18px 0;
+    background:
+        linear-gradient(var(--gold), var(--gold)) 0 0 / 100% 4px no-repeat,
+        linear-gradient(var(--gold), var(--gold)) 0 7px / 100% 1px no-repeat,
+        linear-gradient(var(--gold), var(--gold)) 0 10px / 100% 1px no-repeat,
+        linear-gradient(var(--gold), var(--gold)) 0 100% / 100% 4px no-repeat,
+        linear-gradient(var(--gold), var(--gold)) 0 calc(100% - 7px) / 100% 1px no-repeat,
+        linear-gradient(var(--gold), var(--gold)) 0 calc(100% - 10px) / 100% 1px no-repeat;
+}
+.bd-photo img { display: block; width: 100%; aspect-ratio: 1; object-fit: cover; object-position: center 25%; border-radius: 0; }
+.bd-role {
+    font-family: var(--heading); text-transform: uppercase; font-weight: 700; letter-spacing: .2em;
+    font-size: .85rem; color: var(--gold-dark); margin: 0 0 .35rem;
+}
+.bd-name {
+    font-family: var(--heading) !important; text-transform: uppercase; font-weight: 700;
+    font-size: 2rem; line-height: 1; color: var(--navy); margin: 0 0 .9rem;
+}
+.bd-bio { font-size: 1.05rem; line-height: 1.7; color: #33363d; margin: 0; }
+.bd-more { display: inline-block; margin-top: 1rem; font-family: var(--sans); font-weight: 600; font-size: .95rem; color: var(--crimson); text-decoration: none; }
+.bd-more:hover { text-decoration: underline; }
+@media (max-width: 900px) { .bd-grid { grid-template-columns: 1fr; max-width: 460px; margin-inline: auto; } }

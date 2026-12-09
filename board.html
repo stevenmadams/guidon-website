@@ -40,7 +40,7 @@
     <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
     
     <link rel="stylesheet" href="css/styles.css">
-    <link rel="stylesheet" href="css/refresh.css?v=20261210f">
+    <link rel="stylesheet" href="css/refresh.css?v=20261210g">
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -65,7 +65,7 @@
                 <h2>The people who guide Guidon.</h2>
                 <p>Our board provides guidance, oversight, and accountability, keeping Guidon faithful to its mission.</p>
             </div>
-            <div id="board-grid" class="board-grid pg-board-grid">
+            <div id="board-grid" class="bd-grid">
                 <!-- Board members will be loaded dynamically from JSON -->
             </div>
         </div>
@@ -78,9 +78,9 @@
     <div id="footer"></div>
 
     <!-- JavaScript -->
-    <script src="js/components.js?v=20261210f"></script>
+    <script src="js/components.js?v=20261210g"></script>
     <script src="js/script.js"></script>
-    <script src="js/learn-more-component.js?v=20261210f"></script>
+    <script src="js/learn-more-component.js?v=20261210g"></script>
     
     <script>
         document.addEventListener('DOMContentLoaded', async function() {
@@ -106,20 +106,15 @@
                 
                 boardMembers.forEach(member => {
                     const memberCard = document.createElement('div');
-                    memberCard.className = 'board-member';
+                    memberCard.className = 'bd-card';
                     
+                    const more = member.name === 'Steven Adams' ? `<a class="bd-more" href="missionary.html?slug=adams">Read the Adams family story &rarr;</a>` : '';
                     memberCard.innerHTML = `
-                        <div class="member-photo">
-                            <img src="${member.photo.url}" alt="${member.name}" onerror="this.style.display='none'; this.nextElementSibling.style.display='flex';">
-                            <div class="photo-placeholder" style="display: none;">
-                                <i class="${member.photo.placeholder}"></i>
-                            </div>
-                        </div>
-                        <div class="member-info">
-                            <h4>${member.name}</h4>
-                            <p class="member-title">${member.title}</p>
-                            <p class="member-bio">${member.bio}</p>
-                        </div>
+                        <figure class="bd-photo"><img src="${member.photo.url}" alt="${member.name}" loading="lazy"></figure>
+                        <p class="bd-role">${member.title}</p>
+                        <h3 class="bd-name">${member.name}</h3>
+                        <p class="bd-bio">${member.bio}</p>
+                        ${more}
                     `;
                     
                     boardGrid.appendChild(memberCard);
@@ -131,6 +126,6 @@
             }
         }
     </script>
-    <script src="js/scroll-motion.js?v=20261210f" defer></script>
+    <script src="js/scroll-motion.js?v=20261210g" defer></script>
 </body>
 </html>
