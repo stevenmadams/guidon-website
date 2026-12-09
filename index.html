@@ -60,7 +60,7 @@
     
     <!-- Main stylesheet -->
     <link rel="stylesheet" href="css/styles.css">
-    <link rel="stylesheet" href="css/refresh.css?v=20261210p">
+    <link rel="stylesheet" href="css/refresh.css?v=20261210q">
     
     <!-- Structured Data / Schema.org -->
     <script type="application/ld+json">
@@ -255,36 +255,11 @@
     <div id="footer"></div>
 
     <!-- JavaScript -->
-    <!-- Get Involved chooser -->
-    <dialog id="involve-dialog" class="involve-dialog" aria-labelledby="involve-title">
-        <button type="button" class="involve-close" aria-label="Close" data-close>&times;</button>
-        <p class="hp-label">Get involved</p>
-        <h2 id="involve-title">Stationed at Hill AFB, Utah?</h2>
-        <div class="involve-actions">
-            <a href="join.html" class="btn btn-gold">Yes</a>
-            <a href="partner.html" class="btn btn-navy">No</a>
-        </div>
-    </dialog>
-    <script>
-        (function () {
-            var dlg = document.getElementById('involve-dialog');
-            if (!dlg || typeof dlg.showModal !== 'function') return;
-            document.querySelectorAll('[data-involve]').forEach(function (link) {
-                link.addEventListener('click', function (e) {
-                    e.preventDefault();
-                    dlg.showModal();
-                });
-            });
-            dlg.addEventListener('click', function (e) {
-                if (e.target === dlg || e.target.hasAttribute('data-close')) dlg.close();
-            });
-        })();
-    </script>
 
-    <script src="js/components.js?v=20261210p"></script>
+    <script src="js/components.js?v=20261210q"></script>
     <script src="js/script.js"></script>
     <script src="js/router.js"></script>
-    <script src="js/scroll-motion.js?v=20261210p" defer></script>
-    <script src="js/pillar-windows.js?v=20261210p" defer></script>
+    <script src="js/scroll-motion.js?v=20261210q" defer></script>
+    <script src="js/pillar-windows.js?v=20261210q" defer></script>
 </body>
 </html>

@@ -222,3 +222,40 @@ function initializeLoadedContent() {
         });
     });
 }
+
+// "Get involved" anywhere on the site opens the Hill AFB chooser popup.
+(function () {
+    function isInvolve(a) {
+        return a.hasAttribute('data-involve') || /^\s*get involved\b/i.test(a.textContent || '');
+    }
+    function dialog() {
+        var dlg = document.getElementById('involve-dialog');
+        if (dlg) return dlg;
+        dlg = document.createElement('dialog');
+        dlg.id = 'involve-dialog';
+        dlg.className = 'involve-dialog';
+        dlg.setAttribute('aria-labelledby', 'involve-title');
+        dlg.innerHTML =
+            '<button type="button" class="involve-close" aria-label="Close" data-close>&times;</button>' +
+            '<p class="hp-label">Get involved</p>' +
+            '<h2 id="involve-title">Stationed at Hill AFB, Utah?</h2>' +
+            '<div class="involve-actions">' +
+            '<a href="join.html" class="btn btn-gold">Yes</a>' +
+            '<a href="partner.html" class="btn btn-navy">No</a>' +
+            '</div>';
+        dlg.addEventListener('click', function (e) {
+            if (e.target === dlg || e.target.hasAttribute('data-close')) dlg.close();
+        });
+        document.body.appendChild(dlg);
+        return dlg;
+    }
+    document.addEventListener('click', function (e) {
+        var a = e.target.closest && e.target.closest('a, button');
+        if (!a || !isInvolve(a) || a.closest('.involve-dialog')) return;
+        if (e.metaKey || e.ctrlKey || e.shiftKey) return;
+        var dlg = dialog();
+        if (typeof dlg.showModal !== 'function') return; // old browsers just follow the link
+        e.preventDefault();
+        dlg.showModal();
+    });
+})();
