@@ -2255,3 +2255,31 @@ h1, .page-title, .hp-hero-title,
 .hp-pillar-grid.hp-columns {
     padding-bottom: 22px;
 }
+
+/* Join: social circles in the reach-out band */
+.jn-social {
+    display: flex;
+    justify-content: center;
+    gap: 0.9rem;
+    margin-top: 2rem;
+}
+
+.jn-social a {
+    width: 46px;
+    height: 46px;
+    border-radius: 50%;
+    border: 1px solid rgba(250, 243, 227, 0.55);
+    color: var(--parchment);
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 1.05rem;
+    text-decoration: none;
+    transition: background-color 0.2s ease, color 0.2s ease, border-color 0.2s ease;
+}
+
+.jn-social a:hover {
+    background: var(--gold);
+    border-color: var(--gold);
+    color: var(--navy);
+}
