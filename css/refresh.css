@@ -2481,7 +2481,7 @@ h1, .page-title, .hp-hero-title,
 }
 .pscene-shade {
     position: absolute; inset: 0; opacity: 0;
-    background: linear-gradient(180deg, rgba(8,14,33,0) 30%, rgba(8,14,33,.85) 100%);
+    background: linear-gradient(180deg, rgba(8,14,33,.25) 0%, rgba(8,14,33,.55) 40%, rgba(8,14,33,.94) 78%);
 }
 .pscene-copy {
     position: absolute; left: 50%; bottom: 9vh; width: min(640px, 88vw);
