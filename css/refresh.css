@@ -2590,3 +2590,78 @@ h1, .page-title, .hp-hero-title,
     margin-bottom: 1.1rem;
     text-wrap: balance;
 }
+
+/* ---------- Join page plus ---------- */
+.jn-build-grid {
+    list-style: none; margin: 0; padding: 0;
+    display: grid; grid-template-columns: repeat(4, 1fr); gap: 1.5rem;
+}
+.jn-build-grid li {
+    padding: 2.2rem 1.6rem 1.8rem;
+    text-align: center;
+    background: var(--triple-rule), rgba(255,255,255,.04);
+    border: 1px solid rgba(196,167,71,.22);
+    border-top: 0;
+}
+.jn-build-icon { display: block; width: 56px; height: 56px; margin: .4rem auto 1.1rem; }
+.jn-build-grid h3 {
+    font-family: var(--heading) !important; text-transform: uppercase; font-weight: 700;
+    font-size: 1.45rem; letter-spacing: .04em; color: var(--parchment); margin: 0 0 .6rem;
+}
+.jn-build-grid p { color: rgba(250,243,227,.78); font-size: 1rem; line-height: 1.6; margin: 0; }
+
+.jn-scenes { background: var(--paper); }
+.jn-scene-grid {
+    list-style: none; margin: 0; padding: 0;
+    display: grid; grid-template-columns: repeat(4, 1fr); gap: 1.5rem;
+}
+.jn-scene { display: block; text-decoration: none; color: inherit; }
+.jn-scene .hp-col-win { margin-bottom: 1.1rem; outline: 1px solid rgba(196,167,71,.5); outline-offset: 5px; }
+.jn-scene-name {
+    display: block; font-family: var(--heading); text-transform: uppercase; font-weight: 700;
+    letter-spacing: .22em; font-size: .9rem; color: var(--gold-dark); margin-bottom: .35rem;
+}
+.jn-scene-q {
+    display: block; font-family: var(--serif); font-weight: 600; font-size: 1.3rem;
+    line-height: 1.3; color: var(--navy); text-wrap: balance;
+}
+.jn-scene:hover .jn-scene-q { color: var(--crimson); }
+
+.jn-band {
+    position: relative; overflow: hidden;
+    padding: 9rem 0 8rem;
+    color: var(--parchment);
+    background:
+        linear-gradient(180deg, rgba(8,14,33,.92) 0%, rgba(8,14,33,.62) 45%, rgba(8,14,33,.94) 100%),
+        var(--band-img) 60% 40% / cover no-repeat;
+}
+.jn-band .hp-container { position: relative; z-index: 1; }
+.jn-band-head { max-width: 760px; margin-bottom: 4rem; }
+.jn-band-head .hp-label { color: var(--gold); }
+.jn-band h2 {
+    font-family: var(--heading) !important; text-transform: uppercase; font-weight: 700;
+    font-size: clamp(2.6rem, 5.5vw, 4.6rem); line-height: 1; color: var(--parchment); margin: 0;
+}
+.jn-band-grid {
+    list-style: none; margin: 0; padding: 0;
+    display: grid; grid-template-columns: repeat(4, 1fr); gap: 2.5rem;
+}
+.jn-band-grid li { padding-top: 1.8rem; background: var(--triple-rule); }
+.jn-band-grid h3 {
+    font-family: var(--heading) !important; text-transform: uppercase; font-weight: 700;
+    font-size: clamp(1.6rem, 2.2vw, 2.1rem); line-height: 1.05; color: var(--parchment); margin: 0 0 .7rem;
+}
+.jn-band-grid p { color: rgba(250,243,227,.85); font-size: 1.08rem; line-height: 1.6; margin: 0; }
+
+@media (max-width: 980px) {
+    .jn-build-grid, .jn-scene-grid, .jn-band-grid { grid-template-columns: repeat(2, 1fr); }
+}
+@media (max-width: 560px) {
+    .jn-build-grid, .jn-scene-grid, .jn-band-grid { grid-template-columns: 1fr; }
+    .jn-band { padding: 6rem 0 5rem; }
+}
+.jn-build-icon { background: var(--gold); -webkit-mask: var(--icon) center / contain no-repeat; mask: var(--icon) center / contain no-repeat; }
+.jn-scene .hp-col-win { margin: 0 0 1.2rem; }
+/* Scene windows: pin every layer to the bottom edge and grow upward, so nothing ever floats */
+.hp-col-l { background-position: center bottom !important; transform-origin: 50% 100%; }
+.hp-col-l, .hp-col-mid, .hp-col-fg { scale: 1.12; }

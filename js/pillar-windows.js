@@ -29,7 +29,9 @@
             var r = o.w.getBoundingClientRect();
             if (r.bottom < -200 || r.top > vh + 200) return;
             var q = (r.top + r.height / 2) / vh - .5;   // -0.5 (top) .. 0.5 (bottom)
-            o.el.style.translate = '0 ' + (q * o.d * 2).toFixed(1) + 'px';
+            // Down-only: layers are pinned to the bottom edge, so lifting one would open a gap under it.
+            var t = Math.min(Math.max((q + .5) * o.d, 0), o.d);
+            o.el.style.translate = '0 ' + t.toFixed(1) + 'px';
         });
     };
     // Hover parallax: layers slide against the cursor, nearer layers farther.
@@ -41,7 +43,7 @@
             var x = (e.clientX - r.left) / r.width - .5, y = (e.clientY - r.top) / r.height - .5;
             ls.forEach(function (l) {
                 var d = l.classList.contains('hp-col-fg') ? 22 : l.classList.contains('hp-col-mid') ? 12 : 4;
-                l.style.transform = 'translate(' + (-x * d).toFixed(1) + 'px,' + (-y * d * .6).toFixed(1) + 'px)';
+                l.style.transform = 'translate(' + (-x * d).toFixed(1) + 'px,' + ((.5 - y) * d * .6).toFixed(1) + 'px)';
             });
         };
         card.addEventListener('pointermove', move);
