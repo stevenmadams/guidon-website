@@ -4,7 +4,22 @@
     var clamp = function (v, a, b) { return Math.min(Math.max(v, a), b); };
     var ease = function (t) { return t < .5 ? 4 * t * t * t : 1 - Math.pow(-2 * t + 2, 3) / 2; };
     var scenes = [].slice.call(document.querySelectorAll('.pscene'));
-    if (!scenes.length || reduce) return;
+    if (!scenes.length) return;
+
+    // Load each scene's paintings only when it gets close to the screen.
+    var load = function (s) {
+        [].forEach.call(s.querySelectorAll('[data-bg]'), function (l) {
+            l.style.backgroundImage = "url('" + l.getAttribute('data-bg') + "')";
+            l.removeAttribute('data-bg');
+        });
+    };
+    if ('IntersectionObserver' in window) {
+        var io = new IntersectionObserver(function (es) {
+            es.forEach(function (e) { if (e.isIntersecting) { load(e.target); io.unobserve(e.target); } });
+        }, { rootMargin: '150% 0px' });
+        scenes.forEach(function (s) { io.observe(s); });
+    } else { scenes.forEach(load); }
+    if (reduce) return;
 
     var items = scenes.map(function (s) {
         return {

@@ -2497,3 +2497,8 @@ h1, .page-title, .hp-hero-title,
     .pscene-pin { position: relative; }
     .pscene-shade, .pscene-copy { opacity: 1; }
 }
+
+/* Homepage teaser scene: shorter walk, title-only copy */
+.pscene.pscene-short { height: 240vh; }
+.pscene-short .pscene-copy h2 { font-size: clamp(2.2rem, 5vw, 4rem); }
+.pscene-short .pscene-q { text-transform: uppercase; letter-spacing: .14em; font-style: normal; font-size: .95rem; }
