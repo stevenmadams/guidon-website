@@ -2472,10 +2472,10 @@ h1, .page-title, .hp-hero-title,
 
 /* ---- Pillar parallax scenes (test: scene-test.html) ---- */
 .pscene { position: relative; height: 340vh; background: var(--navy); }
-.pscene-pin { position: sticky; top: 0; height: 100vh; overflow: hidden; }
+.pscene-pin { position: sticky; top: var(--nav-h, 0px); height: calc(100vh - var(--nav-h, 0px)); overflow: hidden; }
 .pscene-layer {
     position: absolute; inset: 0;
-    background: center 55% / cover no-repeat;
+    background: center var(--scene-y, 55%) / cover no-repeat;
     transform-origin: 50% 57%;
     will-change: transform, opacity;
 }
