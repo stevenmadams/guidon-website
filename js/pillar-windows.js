@@ -1,0 +1,39 @@
+/* Homepage pillar columns: each shaft holds a window onto its painted scene.
+   Layers drift at different speeds as the section scrolls; hovering walks you in. */
+(function () {
+    var wins = [].slice.call(document.querySelectorAll('.hp-col-win'));
+    if (!wins.length) return;
+    var reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+    var load = function () {
+        wins.forEach(function (w) {
+            [].forEach.call(w.querySelectorAll('[data-bg]'), function (l) {
+                l.style.backgroundImage = "url('" + l.getAttribute('data-bg') + "')";
+                l.removeAttribute('data-bg');
+            });
+        });
+    };
+    if ('IntersectionObserver' in window) {
+        var io = new IntersectionObserver(function (es) {
+            if (es.some(function (e) { return e.isIntersecting; })) { load(); io.disconnect(); }
+        }, { rootMargin: '120% 0px' });
+        wins.forEach(function (w) { io.observe(w); });
+    } else { load(); }
+    if (reduce) return;
+    var layers = [];
+    wins.forEach(function (w) {
+        [].forEach.call(w.querySelectorAll('.hp-col-l'), function (l) { layers.push({ w: w, el: l, d: +l.dataset.d }); });
+    });
+    var run = function () {
+        var vh = window.innerHeight;
+        layers.forEach(function (o) {
+            var r = o.w.getBoundingClientRect();
+            if (r.bottom < -200 || r.top > vh + 200) return;
+            var q = (r.top + r.height / 2) / vh - .5;   // -0.5 (top) .. 0.5 (bottom)
+            o.el.style.translate = '0 ' + (q * o.d * 2).toFixed(1) + 'px';
+        });
+    };
+    var ticking = false;
+    window.addEventListener('scroll', function () { if (!ticking) { ticking = true; requestAnimationFrame(function () { run(); ticking = false; }); } }, { passive: true });
+    window.addEventListener('resize', run);
+    run();
+})();
