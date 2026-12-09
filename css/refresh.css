@@ -2116,3 +2116,82 @@ h1, .page-title, .hp-hero-title,
         font-size: 2rem;
     }
 }
+
+/* Join: who it's for */
+.jn-who {
+    background: var(--paper);
+}
+
+.jn-who h2,
+.pt-intro h2 {
+    font-family: var(--heading) !important;
+    text-transform: uppercase;
+    font-weight: 700;
+    color: var(--navy);
+}
+
+.jn-who-grid {
+    list-style: none;
+    margin: 0;
+    padding: 0;
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 1.5rem;
+}
+
+.jn-who-grid li {
+    padding-top: 1.6rem;
+    background:
+        linear-gradient(var(--gold), var(--gold)) 0 0 / 100% 4px no-repeat,
+        linear-gradient(var(--gold), var(--gold)) 0 7px / 100% 1px no-repeat,
+        linear-gradient(var(--gold), var(--gold)) 0 10px / 100% 1px no-repeat;
+}
+
+.jn-who-grid h3 {
+    font-family: var(--heading) !important;
+    text-transform: uppercase;
+    font-weight: 700;
+    font-size: 1.4rem;
+    color: var(--navy);
+    margin: 0 0 0.5rem;
+}
+
+.jn-who-grid p {
+    font-size: 1rem;
+    line-height: 1.65;
+    color: #3a3d44;
+    margin: 0;
+}
+
+.jn-building {
+    background: var(--parchment);
+}
+
+/* Partner page */
+.pt-intro {
+    background: var(--parchment);
+}
+
+.pt-intro h2 {
+    font-size: clamp(2rem, 3.6vw, 2.75rem);
+    line-height: 1.05;
+    margin: 0.75rem 0 1.25rem;
+}
+
+.pt-intro p:not(.hp-label) {
+    font-size: 1.12rem;
+    line-height: 1.8;
+    color: #3a3d44;
+}
+
+@media (max-width: 980px) {
+    .jn-who-grid {
+        grid-template-columns: 1fr 1fr;
+    }
+}
+
+@media (max-width: 560px) {
+    .jn-who-grid {
+        grid-template-columns: 1fr;
+    }
+}

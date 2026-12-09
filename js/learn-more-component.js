@@ -102,6 +102,52 @@ class LearnMoreComponent {
                     buttonText: "Get Involved"
                 }
             ],
+            join: [
+                {
+                    icon: "fas fa-info-circle",
+                    title: "About Guidon",
+                    description: "Our mission, vision, and story",
+                    link: "about.html",
+                    buttonText: "Learn More"
+                },
+                {
+                    icon: "fas fa-columns",
+                    title: "The Four Pillars",
+                    description: "Faith, Family, Leadership, and Civic Education",
+                    link: "pillars.html",
+                    buttonText: "Read More"
+                },
+                {
+                    icon: "fas fa-handshake",
+                    title: "Partner With Us",
+                    description: "Mentor airmen, welcome military families, or pray and give",
+                    link: "partner.html",
+                    buttonText: "Partner"
+                }
+            ],
+            partner: [
+                {
+                    icon: "fas fa-info-circle",
+                    title: "About Guidon",
+                    description: "Our mission, vision, and story",
+                    link: "about.html",
+                    buttonText: "Learn More"
+                },
+                {
+                    icon: "fas fa-columns",
+                    title: "The Four Pillars",
+                    description: "Faith, Family, Leadership, and Civic Education",
+                    link: "pillars.html",
+                    buttonText: "Read More"
+                },
+                {
+                    icon: "fas fa-users",
+                    title: "Join Us at Hill",
+                    description: "For airmen and families stationed at Hill AFB",
+                    link: "join.html",
+                    buttonText: "Join Us"
+                }
+            ],
             'join-our-mission': [
                 {
                     icon: "fas fa-info-circle",
