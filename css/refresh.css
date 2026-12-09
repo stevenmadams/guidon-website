@@ -1930,3 +1930,11 @@ h1, .page-title, .hp-hero-title,
     border-radius: 0 !important;
     box-shadow: none !important;
 }
+
+/* Label marker: arrow with a triple-line shaft */
+.hp-label::before,
+.hp-eyebrow::before {
+    width: 40px;
+    height: 12px;
+    background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 40 12'%3E%3Cg fill='%23C4A747'%3E%3Crect x='0' y='1.5' width='30' height='1'/%3E%3Crect x='0' y='5' width='31' height='2'/%3E%3Crect x='0' y='9.5' width='30' height='1'/%3E%3Cpolygon points='28,0 40,6 28,12 31,6'/%3E%3C/g%3E%3C/svg%3E") center / contain no-repeat;
+}
