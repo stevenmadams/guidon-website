@@ -32,6 +32,21 @@
             o.el.style.translate = '0 ' + (q * o.d * 2).toFixed(1) + 'px';
         });
     };
+    // Hover parallax: layers slide against the cursor, nearer layers farther.
+    wins.forEach(function (w) {
+        var card = w.closest('.hp-pillar') || w;
+        var ls = [].slice.call(w.querySelectorAll('.hp-col-l'));
+        var move = function (e) {
+            var r = w.getBoundingClientRect();
+            var x = (e.clientX - r.left) / r.width - .5, y = (e.clientY - r.top) / r.height - .5;
+            ls.forEach(function (l) {
+                var d = l.classList.contains('hp-col-fg') ? 22 : l.classList.contains('hp-col-mid') ? 12 : 4;
+                l.style.transform = 'translate(' + (-x * d).toFixed(1) + 'px,' + (-y * d * .6).toFixed(1) + 'px)';
+            });
+        };
+        card.addEventListener('pointermove', move);
+        card.addEventListener('pointerleave', function () { ls.forEach(function (l) { l.style.transform = ''; }); });
+    });
     var ticking = false;
     window.addEventListener('scroll', function () { if (!ticking) { ticking = true; requestAnimationFrame(function () { run(); ticking = false; }); } }, { passive: true });
     window.addEventListener('resize', run);
