@@ -2469,3 +2469,31 @@ h1, .page-title, .hp-hero-title,
 .motion-on .hp-line { display: inline-block; will-change: transform, opacity; }
 .motion-on .hp-mission-text .w { transition: opacity .15s linear; }
 .motion-on [data-scrub] { will-change: transform, opacity; }
+
+/* ---- Pillar parallax scenes (test: scene-test.html) ---- */
+.pscene { position: relative; height: 340vh; background: var(--navy); }
+.pscene-pin { position: sticky; top: 0; height: 100vh; overflow: hidden; }
+.pscene-layer {
+    position: absolute; inset: 0;
+    background: center 55% / cover no-repeat;
+    transform-origin: 50% 57%;
+    will-change: transform, opacity;
+}
+.pscene-shade {
+    position: absolute; inset: 0; opacity: 0;
+    background: linear-gradient(180deg, rgba(8,14,33,0) 30%, rgba(8,14,33,.85) 100%);
+}
+.pscene-copy {
+    position: absolute; left: 50%; bottom: 9vh; width: min(640px, 88vw);
+    transform: translateX(-50%); text-align: center; color: var(--parchment);
+    opacity: 0;
+}
+.pscene-copy .hp-pillar-icon { width: 56px; height: 56px; margin: 0 auto .8rem; color: var(--gold); }
+.pscene-copy h2 { font-family: var(--heading, 'Barlow Condensed'), sans-serif; text-transform: uppercase; font-size: clamp(3rem, 7vw, 5.5rem); line-height: 1; margin: 0 0 .4rem; color: var(--parchment); }
+.pscene-q { font-family: var(--serif); font-style: italic; color: var(--gold); font-size: 1.4rem; margin: 0 0 .8rem; }
+.pscene-copy p:last-child { color: rgba(250,243,227,.85); }
+@media (prefers-reduced-motion: reduce) {
+    .pscene { height: auto; }
+    .pscene-pin { position: relative; }
+    .pscene-shade, .pscene-copy { opacity: 1; }
+}
