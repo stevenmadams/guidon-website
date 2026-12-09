@@ -2888,3 +2888,16 @@ h1, .page-title, .hp-hero-title,
 }
 .pscene-split { height: auto; }
 .pscene-detail .pp-pillar-head { background: none; padding-top: 0; }
+/* Details card pinned inside the scene (wide screens): fades in on the right half */
+.pscene-detail.is-pinned {
+    position: absolute; top: 0; right: 5vw; left: auto; width: min(640px, 44vw);
+    margin: 0; padding: 0; opacity: 0; will-change: transform, opacity;
+}
+.pscene-detail.is-pinned .pp-pillar-inner { padding: 2.6rem 2.5rem 2.25rem; }
+.pscene-detail.is-pinned .pp-pillar-body > p { font-size: 1.05rem; line-height: 1.7; margin-bottom: 1.5rem; }
+.pscene-detail.is-pinned .pp-focus { margin-bottom: 1.5rem; }
+.pscene-detail.is-pinned .pp-focus li { padding: .45rem 0 .45rem 1.4rem; font-size: .98rem; }
+.pscene-detail.is-pinned .pp-focus li::before { top: .9rem; }
+.pscene-detail.is-pinned .pp-objective { padding: 1.75rem 1.75rem 1.5rem; }
+.pscene-detail.is-pinned .pp-objective p { font-size: 1.1rem; }
+.pscene-split .pscene-walk { height: 260vh; }

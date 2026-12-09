@@ -27,12 +27,17 @@
         if (q && !big) {
             big = document.createElement('p');
             big.className = 'pscene-bigq';
+            big.setAttribute('aria-hidden', 'true');
             big.textContent = q.textContent;
             s.querySelector('.pscene-pin').appendChild(big);
         }
         var walkEl = s.querySelector('.pscene-walk');
         if (walkEl) s.classList.add('pscene-split');
+        var detail = s.querySelector('.pscene-detail');
         return {
+            detail: detail,
+            home: detail ? detail.previousElementSibling : null,
+            pin: s.querySelector('.pscene-pin'),
             walk: walkEl,
             big: big,
             el: s,
@@ -49,6 +54,22 @@
         var n = document.querySelector('.navbar');
         navH = n && getComputedStyle(n).position === 'fixed' ? n.getBoundingClientRect().height : 0;
         document.documentElement.style.setProperty('--nav-h', navH + 'px');
+    }
+    // Wide screens: the details card lives inside the pinned scene and fades in beside the title.
+    var wide = null;
+    function place() {
+        var w = window.innerWidth >= 980;
+        if (w === wide) return;
+        wide = w;
+        items.forEach(function (it) {
+            if (!it.detail) return;
+            if (w) { it.pin.appendChild(it.detail); it.detail.classList.add('is-pinned'); }
+            else {
+                it.home.parentNode.insertBefore(it.detail, it.home.nextSibling);
+                it.detail.classList.remove('is-pinned');
+                it.detail.style.opacity = ''; it.detail.style.transform = '';
+            }
+        });
     }
     function run() {
         var vh = window.innerHeight;
@@ -76,12 +97,21 @@
             it.copy.style.transform = (it.walk && window.innerWidth >= 980)
                 ? 'translate(-50%,calc(-50% + ' + dy + 'px))'
                 : 'translate(-50%,' + dy + 'px)';
+            if (it.detail && wide) {
+                // Fades in with the title; a card taller than the screen then glides up to show the rest.
+                var ph = it.pin.clientHeight, h = it.detail.offsetHeight, m = 40;
+                var over = Math.max(h - (ph - 2 * m), 0);
+                var top = over ? m - over * clamp((p - .82) / .13, 0, 1) : (ph - h) / 2;
+                it.detail.style.opacity = c.toFixed(3);
+                it.detail.style.transform = 'translateY(' + (top + (1 - c) * 30).toFixed(1) + 'px)';
+            }
         });
     }
     var ticking = false;
     window.addEventListener('scroll', function () { if (!ticking) { ticking = true; requestAnimationFrame(function () { run(); ticking = false; }); } }, { passive: true });
-    window.addEventListener('resize', function () { measureNav(); run(); });
+    window.addEventListener('resize', function () { measureNav(); place(); run(); });
     window.addEventListener('load', function () { measureNav(); run(); });
     measureNav();
+    place();
     run();
 })();
