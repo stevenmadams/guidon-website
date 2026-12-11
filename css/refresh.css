@@ -3088,7 +3088,7 @@ h2[data-scrub] { will-change: opacity, filter; }
 .hp-hero-inner { position: relative; z-index: 2; }
 .hhl { position: absolute; inset: 0; background: center 60% / cover no-repeat; will-change: transform, opacity; }
 .hhl-bg { background-image: url('../assets/images/scenes/hero/bg.jpg'); transform-origin: 60% 55%; }
-.hhl-mid { background-image: url('../assets/images/scenes/hero/mid.webp'); transform-origin: 62% 40%; }
+.hhl-mid { background-image: url('../assets/images/scenes/hero/mid-2.webp'); transform-origin: 62% 40%; }
 .hhl-fg { background-image: url('../assets/images/scenes/hero/fg.webp'); transform-origin: 85% 95%; }
 @media (max-width: 899px) {
     .hhl { background-position: 68% 60%; }
@@ -3099,4 +3099,23 @@ h2[data-scrub] { will-change: opacity, filter; }
     .hp-hero .hp-hero-shade { background:
         linear-gradient(100deg, rgba(8,14,33,.94) 0%, rgba(8,14,33,.8) 36%, rgba(8,14,33,.3) 58%, rgba(8,14,33,0) 75%),
         linear-gradient(180deg, rgba(8,14,33,.25) 0%, rgba(8,14,33,0) 30%, rgba(8,14,33,0) 75%, rgba(8,14,33,.45) 100%); }
+}
+
+/* Card windows: zoom in on each painting's subject (Steven, 2026-12-11) */
+.hp-col-win .hp-col-l { scale: var(--fz, 1.12); transform-origin: var(--fo, 50% 100%); }
+
+/* Phones: the cards are the finale here too, as a compact 2x2 grid inside the pinned frame */
+@media (max-width: 899px) {
+    .hp-pillars .hpj.hpj-has-finale { height: calc(4 * 200vh + 100vh); }
+    .hp-pillars:has(.hpj) { padding-bottom: 0; }
+    .hpj-finale.is-pinned > .hp-container { padding: 0 16px; }
+    .hpj-finale.is-pinned .hp-pillar-grid.hp-columns { grid-template-columns: 1fr 1fr; column-gap: 18px; row-gap: 3rem; padding-top: 22px; }
+    .hpj-finale.is-pinned .hp-columns .hp-pillar { padding: 1rem .6rem 1.1rem; }
+    .hpj-finale.is-pinned .hp-col-win { margin: -1rem -.6rem .8rem; }
+    .hpj-finale.is-pinned .hp-pillar-icon,
+    .hpj-finale.is-pinned .hp-pillar > p:not(.hp-pillar-q) { display: none; }
+    .hpj-finale.is-pinned .hp-pillar h3 { font-size: .72rem; margin: 0 0 .35rem; }
+    .hpj-finale.is-pinned .hp-pillar-q { font-size: .98rem; line-height: 1.3; margin: 0; }
+    .hpj-finale.is-pinned .hp-pillars-more { margin-top: 1.8rem; }
+    .hpj-finale.is-pinned .hp-pillars-more .btn { padding: .7rem 1.2rem; font-size: .8rem; }
 }
