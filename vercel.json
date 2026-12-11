@@ -3,52 +3,47 @@
     {
       "source": "/location.html",
       "destination": "/join",
-      "permanent": false
+      "permanent": true
     },
     {
       "source": "/location",
       "destination": "/join",
-      "permanent": false
-    },
-    {
-      "source": "/adams",
-      "destination": "/missionary.html?slug=adams",
-      "permanent": false
+      "permanent": true
     },
     {
       "source": "/hill",
       "destination": "/join",
-      "permanent": false
+      "permanent": true
     },
     {
       "source": "/locations",
       "destination": "/join",
-      "permanent": false
+      "permanent": true
     },
     {
       "source": "/locations.html",
       "destination": "/join",
-      "permanent": false
+      "permanent": true
     },
     {
       "source": "/missionaries",
-      "destination": "/missionary.html?slug=adams",
-      "permanent": false
+      "destination": "/adams",
+      "permanent": true
     },
     {
       "source": "/missionaries.html",
-      "destination": "/missionary.html?slug=adams",
-      "permanent": false
+      "destination": "/adams",
+      "permanent": true
     },
     {
       "source": "/meet",
       "destination": "/contact",
-      "permanent": false
+      "permanent": true
     },
     {
       "source": "/meet.html",
       "destination": "/contact",
-      "permanent": false
+      "permanent": true
     },
     {
       "source": "/board",
@@ -59,6 +54,11 @@
       "source": "/board.html",
       "destination": "/about",
       "permanent": false
+    },
+    {
+      "source": "/missionary",
+      "destination": "/adams",
+      "permanent": true
     }
   ],
   "headers": [
@@ -91,5 +91,11 @@
     }
   ],
   "cleanUrls": true,
-  "trailingSlash": false
+  "trailingSlash": false,
+  "rewrites": [
+    {
+      "source": "/adams",
+      "destination": "/missionary.html"
+    }
+  ]
 }
