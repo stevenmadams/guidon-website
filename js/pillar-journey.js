@@ -35,9 +35,9 @@
     var skip = j.querySelector('.hpj-skip');
     function place() {
         if (!fin) return;
-        if (wide && fin.parentNode !== pin) { pin.appendChild(fin); fin.classList.add('is-pinned'); }
-        else if (!wide && fin.parentNode === pin) { j.parentNode.insertBefore(fin, j.nextSibling); fin.classList.remove('is-pinned'); fin.style.opacity = ''; fin.style.visibility = ''; }
-        j.classList.toggle('hpj-has-finale', wide && !!fin);
+        if (fin.parentNode !== pin) { pin.appendChild(fin); fin.classList.add('is-pinned'); }
+        else if (false) { j.parentNode.insertBefore(fin, j.nextSibling); fin.classList.remove('is-pinned'); fin.style.opacity = ''; fin.style.visibility = ''; }
+        j.classList.toggle('hpj-has-finale', !!fin);
         // shrink the cards to fit short screens
         if (fin && fin.parentNode === pin) {
             var box = fin.firstElementChild;
