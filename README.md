@@ -5,8 +5,14 @@ A beautiful, responsive website for Guidon built with modern web standards and a
 ## 🎨 Brand Identity
 
 ### Fonts
-- **Headings**: Cinzel (serif) - Elegant and authoritative
-- **Body Text**: Merriweather (serif) - Highly readable and warm
+- **Headings**: Barlow Condensed, uppercase (the logo is a separate wordmark image)
+- **Body Text**: Source Serif / Merriweather (serif)
+
+## Deploying
+- Hosted on Vercel (free Hobby plan). Every push to `main` deploys to production at guidon.faith.
+- The repository must stay **public**: on the Hobby plan Vercel blocks deploys of private-repo commits by anyone other than the account owner.
+- Redirects (`/adams`, `/hill`, `/board`, ...) live in `vercel.json`. The Board page is hidden for now (redirects to About), not deleted.
+- When CSS/JS changes, bump the `?v=` cache-bust on every page; when replacing an image, give it a new filename (`/assets` is cached for a year).
 
 ### Color Palette
 - **Deep Crimson**: `#5E1616` - Primary accent color
