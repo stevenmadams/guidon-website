@@ -3078,3 +3078,25 @@ h2[data-scrub] { will-change: opacity, filter; }
 .hpj-dots, .hpj-skip { transition: opacity .3s ease; }
 .hpj-at-finale .hpj-dots, .hpj-at-finale .hpj-skip { opacity: 0; pointer-events: none; }
 .hpj-finale.is-pinned > .hp-container { transform-origin: 50% 50%; }
+
+/* Homepage hero: painted flightline in three layers (Steven, 2026-12-11) */
+.hp-hero { background: var(--navy) !important; overflow: hidden; }
+.hp-hero .hp-hero-photo { display: block; position: absolute; inset: 0; z-index: 0; background: none; transform: none !important; }
+.hp-hero .hp-hero-shade { display: block; position: absolute; inset: 0; z-index: 1;
+    background: linear-gradient(100deg, rgba(8,14,33,.92) 0%, rgba(8,14,33,.72) 34%, rgba(8,14,33,.18) 62%, rgba(8,14,33,0) 100%),
+                linear-gradient(180deg, rgba(8,14,33,.25) 0%, rgba(8,14,33,0) 30%, rgba(8,14,33,0) 75%, rgba(8,14,33,.45) 100%); }
+.hp-hero-inner { position: relative; z-index: 2; }
+.hhl { position: absolute; inset: 0; background: center 60% / cover no-repeat; will-change: transform, opacity; }
+.hhl-bg { background-image: url('../assets/images/scenes/hero/bg.jpg'); transform-origin: 60% 55%; }
+.hhl-mid { background-image: url('../assets/images/scenes/hero/mid.webp'); transform-origin: 62% 40%; }
+.hhl-fg { background-image: url('../assets/images/scenes/hero/fg.webp'); transform-origin: 85% 95%; }
+@media (max-width: 899px) {
+    .hhl { background-position: 68% 60%; }
+    .hp-hero .hp-hero-shade { background: linear-gradient(180deg, rgba(8,14,33,.55) 0%, rgba(8,14,33,.82) 45%, rgba(8,14,33,.9) 100%); }
+}
+@media (min-width: 900px) {
+    .hhl-mid, .hhl-fg { left: 12%; right: -12%; }
+    .hp-hero .hp-hero-shade { background:
+        linear-gradient(100deg, rgba(8,14,33,.94) 0%, rgba(8,14,33,.8) 36%, rgba(8,14,33,.3) 58%, rgba(8,14,33,0) 75%),
+        linear-gradient(180deg, rgba(8,14,33,.25) 0%, rgba(8,14,33,0) 30%, rgba(8,14,33,0) 75%, rgba(8,14,33,.45) 100%); }
+}

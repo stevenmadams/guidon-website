@@ -25,11 +25,20 @@
             var a = stage.querySelector('.hp-line-a');
             var b = stage.querySelector('.hp-line-b');
             var fades = stage.querySelectorAll('.hp-eyebrow, .hp-hero-lede, .hp-actions');
+            var hl = { bg: stage.querySelector('.hhl-bg'), mid: stage.querySelector('.hhl-mid'), fg: stage.querySelector('.hhl-fg') };
             scrubs.push(function () {
                 var r = stage.getBoundingClientRect();
                 var p = clamp(-r.top / (r.height - vh), 0, 1);
                 var e = ease(p);
-                photo.style.transform = 'scale(' + (1 + .45 * e) + ') translateY(' + (-4 * e) + '%)';
+                // painted flightline: walk in past the toolbox toward the airman
+                if (hl.bg) {
+                    hl.bg.style.transform = 'scale(' + (1 + .15 * e).toFixed(4) + ')';
+                    hl.mid.style.transform = 'scale(' + (1 + .4 * e).toFixed(4) + ')';
+                    hl.fg.style.transform = 'scale(' + (1 + 1.6 * e).toFixed(4) + ')';
+                    hl.fg.style.opacity = (1 - clamp(e * 2.2, 0, 1)).toFixed(3);
+                } else {
+                    photo.style.transform = 'scale(' + (1 + .45 * e) + ') translateY(' + (-4 * e) + '%)';
+                }
                 shade.style.opacity = (1 - .35 * Math.sin(Math.PI * p)).toFixed(3);
                 var shift = (big ? 34 : 18) * e;
                 a.style.transform = 'translateX(' + (-shift) + 'vw)';
