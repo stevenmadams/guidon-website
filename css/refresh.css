@@ -2982,3 +2982,11 @@ h2[data-scrub] { will-change: opacity, filter; }
     .hp-fan.is-live .hp-fan-photo { translate: var(--dx, 0px) 0; transition: transform .45s cubic-bezier(.2,.7,.2,1), translate .45s cubic-bezier(.2,.7,.2,1), filter .45s ease; }
     .hp-fan.is-live.is-dragging .hp-fan-photo { transition: none; }
 }
+/* Adams page on phones: photo, story, photo, story */
+@media (max-width: 860px) {
+    .pg-bio-photos, .pg-bio-text { display: contents; }
+    .pg-bio-photos > .pg-bio-media:first-child { order: 1; }
+    .pg-bio-text-a { order: 2; }
+    .pg-bio-media-tall { order: 3; }
+    .pg-bio-text-b { order: 4; }
+}
