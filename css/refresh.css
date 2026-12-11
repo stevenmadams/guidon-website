@@ -2990,3 +2990,9 @@ h2[data-scrub] { will-change: opacity, filter; }
     .pg-bio-media-tall { order: 3; }
     .pg-bio-text-b { order: 4; }
 }
+/* About: pillar rows are plain (no per-row links); one link below */
+.pp-rows-static .pp-row { grid-template-columns: 40px 11rem 1fr; }
+.pp-rows-static .pp-row:hover { background-color: transparent; }
+.pp-rows-more { margin: 2rem 0 0; text-align: center; }
+@media (max-width: 760px) { .pp-rows-static .pp-row { grid-template-columns: 36px 1fr; } }
+.pp-rows-more .hp-textlink { color: var(--gold) !important; font-size: 1rem; letter-spacing: .04em; }
