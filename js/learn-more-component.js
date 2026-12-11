@@ -42,10 +42,17 @@ class LearnMoreComponent {
                     buttonText: "Read Statement"
                 },
                 {
+                    icon: "fas fa-users",
+                    title: "Meet the Adams",
+                    description: "Get to know Steven and Hannah, the family leading Guidon at Hill AFB.",
+                    link: "missionary.html",
+                    buttonText: "Meet Them"
+                },
+                {
                     icon: "fas fa-handshake",
                     title: "Partner With Us",
                     description: "Learn how you can support our mission to reach servicemembers with the gospel.",
-                    link: "donate.html",
+                    link: "partner.html",
                     buttonText: "Get Involved"
                 }
             ],
@@ -58,10 +65,17 @@ class LearnMoreComponent {
                     buttonText: "Learn More"
                 },
                 {
+                    icon: "fas fa-columns",
+                    title: "The Four Pillars",
+                    description: "Faith, family, leadership, and civic education: the four questions we work through together.",
+                    link: "pillars.html",
+                    buttonText: "Read the Pillars"
+                },
+                {
                     icon: "fas fa-handshake",
                     title: "Partner With Us",
                     description: "Learn how you can support our mission to reach servicemembers with the gospel.",
-                    link: "donate.html",
+                    link: "partner.html",
                     buttonText: "Get Involved"
                 }
             ],
@@ -84,7 +98,7 @@ class LearnMoreComponent {
                     icon: "fas fa-handshake",
                     title: "Partner With Us",
                     description: "Learn how you can support our mission to reach servicemembers with the gospel.",
-                    link: "donate.html",
+                    link: "partner.html",
                     buttonText: "Get Involved"
                 }
             ],
@@ -153,7 +167,7 @@ class LearnMoreComponent {
                     icon: "fas fa-handshake",
                     title: "Partner With Us",
                     description: "Learn how you can support our mission to reach servicemembers with the gospel.",
-                    link: "donate.html",
+                    link: "partner.html",
                     buttonText: "Get Involved"
                 }
             ],
