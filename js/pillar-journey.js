@@ -30,6 +30,28 @@
         };
     });
     var N = scenes.length;
+    // finale: the four summary cards fade in over the last scene (wide screens), else they follow in the flow
+    var fin = document.getElementById('pillars-summary');
+    var skip = j.querySelector('.hpj-skip');
+    function place() {
+        if (!fin) return;
+        if (wide && fin.parentNode !== pin) { pin.appendChild(fin); fin.classList.add('is-pinned'); }
+        else if (!wide && fin.parentNode === pin) { j.parentNode.insertBefore(fin, j.nextSibling); fin.classList.remove('is-pinned'); fin.style.opacity = ''; fin.style.visibility = ''; }
+        j.classList.toggle('hpj-has-finale', wide && !!fin);
+        // shrink the cards to fit short screens
+        if (fin && fin.parentNode === pin) {
+            var box = fin.firstElementChild;
+            box.style.transform = '';
+            var k = Math.min(1, (pin.clientHeight - 32) / box.offsetHeight);
+            box.style.transform = k < 1 ? 'scale(' + k.toFixed(3) + ')' : '';
+        }
+    }
+    if (skip) skip.addEventListener('click', function (e) {
+        if (!fin || fin.parentNode !== pin) return;
+        e.preventDefault();
+        var top = j.getBoundingClientRect().top + window.pageYOffset;
+        window.scrollTo({ top: top - navH + (j.offsetHeight - pin.offsetHeight), behavior: 'smooth' });
+    });
     function load(sc) {
         if (sc.loaded) return;
         sc.loaded = true;
@@ -43,14 +65,25 @@
         navH = n && getComputedStyle(n).position === 'fixed' ? n.getBoundingClientRect().height : 0;
         document.documentElement.style.setProperty('--nav-h', navH + 'px');
         wide = window.innerWidth >= 900;
+        place();
     }
     function run() {
         var vh = window.innerHeight, r = j.getBoundingClientRect();
         if (r.top < vh * 2.5) load(scenes[0]);
         if (r.bottom < 0 || r.top > vh) return;
         var total = j.offsetHeight - pin.offsetHeight;
-        var P = clamp((navH - r.top) / total, 0, 1) * N;   // 0..N
-        var cur = Math.min(Math.floor(P), N - 1);
+        var finLen = fin && fin.parentNode === pin ? vh * 1.2 : 0;
+        var walked = navH - r.top;
+        var P = clamp(walked / (total - finLen), 0, 1) * N;   // 0..N
+        var cur = Math.min(Math.floor(P), N - 1), curDot = cur;
+        if (finLen) {
+            var f = clamp((walked - (total - finLen)) / (finLen * .45), 0, 1);
+            fin.style.opacity = f.toFixed(3);
+            fin.style.visibility = f > 0 ? 'visible' : 'hidden';
+            fin.style.transform = 'translateY(' + ((1 - f) * 24).toFixed(1) + 'px)';
+            if (f > .5) curDot = -1;
+            j.classList.toggle('hpj-at-finale', f > .5);
+        }
         scenes.forEach(function (sc, i) {
             if (i <= cur + 1) load(sc);
             var lp = clamp(P - i, 0, 1);
@@ -88,7 +121,7 @@
                 sc.obj.style.visibility = o * out > 0 ? 'visible' : 'hidden';
             }
         });
-        dots.forEach(function (d, i) { d.classList.toggle('on', i === cur); });
+        dots.forEach(function (d, i) { d.classList.toggle('on', i === curDot); });
     }
     var ticking = false;
     window.addEventListener('scroll', function () { if (!ticking) { ticking = true; requestAnimationFrame(function () { run(); ticking = false; }); } }, { passive: true });

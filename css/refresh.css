@@ -3060,3 +3060,21 @@ h2[data-scrub] { will-change: opacity, filter; }
 @media (prefers-reduced-motion: reduce) and (max-width: 899px) {
     .hpj .pscene-copy { left: 50%; top: 12vh; bottom: auto; }
 }
+
+/* Journey finale: the four summary cards fade in over the last scene and close the section */
+.hp-pillars .hpj.hpj-has-finale { height: calc(4 * 240vh + 120vh); }
+.hpj-finale.is-pinned {
+    position: absolute; inset: 0; z-index: 8; display: flex; align-items: center;
+    background: radial-gradient(circle at 85% 0%, rgba(94,22,22,.45), transparent 55%), var(--navy);
+    opacity: 0; visibility: hidden;
+}
+.hpj-finale.is-pinned > .hp-container { width: 100%; }
+.hpj-finale.is-pinned .hp-pillars-more { margin-top: 1.6rem; }
+.hp-pillars:has(.hpj-has-finale) .hpj { margin-bottom: 0; }
+@media (max-width: 899px) {
+    .hp-pillars:has(.hpj) { padding-bottom: 4rem; }
+    .hpj + #pillars-summary { padding-top: 3rem; }
+}
+.hpj-dots, .hpj-skip { transition: opacity .3s ease; }
+.hpj-at-finale .hpj-dots, .hpj-at-finale .hpj-skip { opacity: 0; pointer-events: none; }
+.hpj-finale.is-pinned > .hp-container { transform-origin: 50% 50%; }

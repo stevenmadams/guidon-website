@@ -52,7 +52,7 @@
             var mark = document.querySelector('.hp-mission-mark');
             scrubs.push(function () {
                 var r = mt.getBoundingClientRect();
-                var p = clamp((vh * .85 - r.top) / (vh * .55), 0, 1);
+                var p = clamp((vh * .95 - r.top) / (vh * .32), 0, 1);
                 var lit = p * (ws.length + 2);
                 ws.forEach(function (w, i) { w.style.opacity = clamp(lit - i, .14, 1).toFixed(3); });
                 if (mark) mark.style.transform = 'scale(' + (.7 + .3 * ease(p)) + ') rotate(' + (-8 + 8 * ease(p)) + 'deg)';
