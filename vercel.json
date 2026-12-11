@@ -95,7 +95,7 @@
   "rewrites": [
     {
       "source": "/adams",
-      "destination": "/missionary.html"
+      "destination": "/missionary"
     }
   ]
 }
