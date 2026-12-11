@@ -259,3 +259,47 @@ function initializeLoadedContent() {
         dlg.showModal();
     });
 })();
+
+// Any call or text link to Steven opens a small "Text or call?" chooser.
+(function () {
+    var NUM = '2399139080', SHOW = '(239) 913-9080';
+    function isPhone(a) {
+        var h = (a.getAttribute('href') || '').replace(/\D/g, '');
+        return /^(sms|tel):/i.test(a.getAttribute('href') || '') && h.indexOf(NUM) !== -1;
+    }
+    function dialog() {
+        var dlg = document.getElementById('reach-dialog');
+        if (dlg) return dlg;
+        dlg = document.createElement('dialog');
+        dlg.id = 'reach-dialog';
+        dlg.className = 'involve-dialog reach-dialog';
+        dlg.setAttribute('aria-labelledby', 'reach-title');
+        dlg.innerHTML =
+            '<button type="button" class="involve-close" aria-label="Close" data-close>&times;</button>' +
+            '<p class="hp-label">Connect with Steven</p>' +
+            '<h2 id="reach-title">Text or call?</h2>' +
+            '<div class="involve-actions">' +
+            '<a href="sms:+1' + NUM + '" class="btn btn-gold" data-reach-text>Text</a>' +
+            '<a href="tel:+1' + NUM + '" class="btn btn-navy">Call</a>' +
+            '</div>' +
+            '<p class="reach-number">' + SHOW + '</p>';
+        dlg.addEventListener('click', function (e) {
+            if (e.target === dlg || e.target.hasAttribute('data-close')) dlg.close();
+        });
+        document.body.appendChild(dlg);
+        return dlg;
+    }
+    document.addEventListener('click', function (e) {
+        var a = e.target.closest && e.target.closest('a');
+        if (!a || !isPhone(a) || a.closest('.reach-dialog')) return;
+        if (e.metaKey || e.ctrlKey || e.shiftKey) return;
+        var dlg = dialog();
+        if (typeof dlg.showModal !== 'function') return;
+        e.preventDefault();
+        // keep any prefilled text message from the link that was tapped
+        var href = a.getAttribute('href') || '';
+        var body = /body=/.test(href) ? href.slice(href.indexOf('?')) : '';
+        dlg.querySelector('[data-reach-text]').setAttribute('href', 'sms:+1' + NUM + body);
+        dlg.showModal();
+    });
+})();
