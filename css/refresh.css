@@ -3016,7 +3016,7 @@ h2[data-scrub] { will-change: opacity, filter; }
 .hpj-dots { position: absolute; z-index: 10; left: 50%; bottom: 2.1rem; transform: translateX(-50%); display: flex; gap: 10px; }
 .hpj-dots span { width: 8px; height: 8px; transform: rotate(45deg); background: rgba(250,243,227,.35); transition: background .3s; }
 .hpj-dots span.on { background: var(--gold); }
-#pillars-summary { scroll-margin-top: calc(var(--nav-h, 80px) + 1rem); }
+#practice, #pillars-summary { scroll-margin-top: calc(var(--nav-h, 80px) + 1rem); }
 @media (max-width: 760px) {
     .hp-pillars .hpj { height: calc(4 * 200vh); }
     .hpj-skip { right: 50%; transform: translateX(50%); bottom: 3.2rem; font-size: .7rem; }
@@ -3026,4 +3026,37 @@ h2[data-scrub] { will-change: opacity, filter; }
 .hpj-skip { white-space: nowrap; }
 @media (max-width: 760px) {
     .hpj-skip { top: 1rem; bottom: auto; right: 1rem; transform: none; padding: .45rem .75rem; font-size: .66rem; }
+}
+
+/* Homepage journey finale: title steps left, the pillar's objective fades in on the right */
+.hpj .pscene-copy { bottom: 10vh; }
+.hpj-obj {
+    position: absolute; z-index: 5; right: 6vw; bottom: 10vh; width: min(540px, 40vw);
+    padding-top: 1.6rem;
+    background: linear-gradient(var(--gold), var(--gold)) 0 0 / 140px 4px no-repeat, linear-gradient(var(--gold), var(--gold)) 0 7px / 140px 1px no-repeat, linear-gradient(var(--gold), var(--gold)) 0 10px / 140px 1px no-repeat;
+    color: var(--parchment); opacity: 0; visibility: hidden;
+}
+.hpj-obj-label { font-family: var(--sans); font-size: .78rem; font-weight: 600; letter-spacing: .2em; text-transform: uppercase; color: var(--gold); margin: 0 0 .8rem; }
+.hpj-obj-text { font-family: var(--serif); font-size: clamp(1.2rem, 1.7vw, 1.55rem); line-height: 1.5; margin: 0 0 1.2rem; color: var(--parchment); }
+.hpj-obj-link { font-family: var(--sans); font-size: .85rem; font-weight: 600; letter-spacing: .06em; color: var(--gold); text-decoration: none; }
+.hpj-obj-link:hover { text-decoration: underline; }
+.hp-pillars .hpj { margin-bottom: 0; }
+.hp-pillars:has(.hpj) { padding-bottom: 0; }
+@media (max-width: 899px) {
+    .hpj .pscene-copy { bottom: 8vh; }
+    .hpj .pscene-copy h2 { font-size: clamp(2.4rem, 11vw, 3.4rem); }
+    .hpj-obj { left: 6vw; right: 6vw; width: auto; bottom: 8vh; text-align: center; background-position: center 0, center 7px, center 10px; }
+    .hpj-obj-text { font-size: 1.05rem; }
+}
+@media (prefers-reduced-motion: reduce) {
+    .hpj { display: block !important; }
+    .hp-pillars .hpj { height: auto; }
+    .hpj-pin { position: relative; height: auto; overflow: visible; }
+    .hpj-scene { position: relative; height: 100vh; opacity: 1; }
+    .hpj .pscene-shade, .hpj .pscene-copy, .hpj-obj { opacity: 1; visibility: visible; }
+    .hpj .pscene-copy { left: 25%; }
+    .hpj-skip, .hpj-dots, .hpj .pscene-bigq { display: none; }
+}
+@media (prefers-reduced-motion: reduce) and (max-width: 899px) {
+    .hpj .pscene-copy { left: 50%; top: 12vh; bottom: auto; }
 }
