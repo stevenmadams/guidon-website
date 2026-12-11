@@ -49,6 +49,16 @@
       "source": "/meet.html",
       "destination": "/contact",
       "permanent": false
+    },
+    {
+      "source": "/board",
+      "destination": "/about",
+      "permanent": false
+    },
+    {
+      "source": "/board.html",
+      "destination": "/about",
+      "permanent": false
     }
   ],
   "headers": [

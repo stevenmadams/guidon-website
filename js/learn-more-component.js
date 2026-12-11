@@ -35,13 +35,6 @@ class LearnMoreComponent {
         const baseData = {
             about: [
                 {
-                    icon: "fas fa-users",
-                    title: "Board of Directors",
-                    description: "Meet the leaders who guide our ministry and provide strategic direction.",
-                    link: "board.html",
-                    buttonText: "View Board"
-                },
-                {
                     icon: "fas fa-book-open",
                     title: "Statement of Faith",
                     description: "Read our complete theological foundation and biblical convictions.",
@@ -57,13 +50,6 @@ class LearnMoreComponent {
                 }
             ],
             'statement-of-faith': [
-                {
-                    icon: "fas fa-users",
-                    title: "Board of Directors",
-                    description: "Meet the leaders who guide our ministry and provide strategic direction.",
-                    link: "board.html",
-                    buttonText: "View Board"
-                },
                 {
                     icon: "fas fa-info-circle",
                     title: "About Our Ministry",

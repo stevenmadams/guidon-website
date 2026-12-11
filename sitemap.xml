@@ -43,12 +43,6 @@
   </url>
   
   <!-- Leadership & Beliefs - Medium Priority -->
-  <url>
-    <loc>https://guidon.faith/board</loc>
-    <lastmod>2025-11-04</lastmod>
-    <changefreq>quarterly</changefreq>
-    <priority>0.7</priority>
-  </url>
   
   <url>
     <loc>https://guidon.faith/statement-of-faith</loc>
@@ -84,13 +78,6 @@
     <loc>https://guidon.faith/donate.html</loc>
     <lastmod>2025-11-04</lastmod>
     <changefreq>monthly</changefreq>
-    <priority>0.5</priority>
-  </url>
-  
-  <url>
-    <loc>https://guidon.faith/board.html</loc>
-    <lastmod>2025-11-04</lastmod>
-    <changefreq>quarterly</changefreq>
     <priority>0.5</priority>
   </url>
   
