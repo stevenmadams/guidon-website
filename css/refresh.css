@@ -2996,3 +2996,34 @@ h2[data-scrub] { will-change: opacity, filter; }
 .pp-rows-more { margin: 2rem 0 0; text-align: center; }
 @media (max-width: 760px) { .pp-rows-static .pp-row { grid-template-columns: 36px 1fr; } }
 .pp-rows-more .hp-textlink { color: var(--gold) !important; font-size: 1rem; letter-spacing: .04em; }
+
+/* Homepage: the four pillar scenes in one pinned section, with a skip link to the summary */
+.hp-pillars .hpj { position: relative; height: calc(4 * 240vh); margin: 3rem 0 4rem; background: var(--navy); }
+.hpj-pin { position: sticky; top: var(--nav-h, 0px); height: calc(100vh - var(--nav-h, 0px)); overflow: hidden; }
+.hpj-scene { position: absolute; inset: 0; opacity: 0; }
+.hpj-scene:first-child { opacity: 1; }
+.hpj-scene:nth-child(1) { z-index: 1; } .hpj-scene:nth-child(2) { z-index: 2; }
+.hpj-scene:nth-child(3) { z-index: 3; } .hpj-scene:nth-child(4) { z-index: 4; }
+.hpj .pscene-copy .hp-pillar-icon { display: block; }
+.hpj-skip {
+    position: absolute; z-index: 10; right: 2rem; bottom: 1.6rem;
+    font-family: var(--sans); font-size: .78rem; font-weight: 600; letter-spacing: .16em; text-transform: uppercase;
+    color: var(--parchment); text-decoration: none; padding: .6rem 1rem;
+    border: 1px solid rgba(250,243,227,.45); background: rgba(8,14,33,.35);
+    transition: background-color .2s ease, color .2s ease, border-color .2s ease;
+}
+.hpj-skip:hover { background: var(--gold); border-color: var(--gold); color: var(--navy); }
+.hpj-dots { position: absolute; z-index: 10; left: 50%; bottom: 2.1rem; transform: translateX(-50%); display: flex; gap: 10px; }
+.hpj-dots span { width: 8px; height: 8px; transform: rotate(45deg); background: rgba(250,243,227,.35); transition: background .3s; }
+.hpj-dots span.on { background: var(--gold); }
+#pillars-summary { scroll-margin-top: calc(var(--nav-h, 80px) + 1rem); }
+@media (max-width: 760px) {
+    .hp-pillars .hpj { height: calc(4 * 200vh); }
+    .hpj-skip { right: 50%; transform: translateX(50%); bottom: 3.2rem; font-size: .7rem; }
+    .hpj-dots { bottom: 1.4rem; }
+}
+@media (prefers-reduced-motion: reduce) { .hpj { display: none; } }
+.hpj-skip { white-space: nowrap; }
+@media (max-width: 760px) {
+    .hpj-skip { top: 1rem; bottom: auto; right: 1rem; transform: none; padding: .45rem .75rem; font-size: .66rem; }
+}
