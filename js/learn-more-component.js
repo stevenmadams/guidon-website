@@ -35,13 +35,6 @@ class LearnMoreComponent {
         const baseData = {
             about: [
                 {
-                    icon: "fas fa-users",
-                    title: "Board of Directors",
-                    description: "Meet the leaders who guide our ministry and provide strategic direction.",
-                    link: "board.html",
-                    buttonText: "View Board"
-                },
-                {
                     icon: "fas fa-book-open",
                     title: "Statement of Faith",
                     description: "Read our complete theological foundation and biblical convictions.",
@@ -57,13 +50,6 @@ class LearnMoreComponent {
                 }
             ],
             'statement-of-faith': [
-                {
-                    icon: "fas fa-users",
-                    title: "Board of Directors",
-                    description: "Meet the leaders who guide our ministry and provide strategic direction.",
-                    link: "board.html",
-                    buttonText: "View Board"
-                },
                 {
                     icon: "fas fa-info-circle",
                     title: "About Our Ministry",
@@ -102,6 +88,52 @@ class LearnMoreComponent {
                     buttonText: "Get Involved"
                 }
             ],
+            join: [
+                {
+                    icon: "fas fa-info-circle",
+                    title: "About Guidon",
+                    description: "Our mission, vision, and story",
+                    link: "about.html",
+                    buttonText: "Learn More"
+                },
+                {
+                    icon: "fas fa-columns",
+                    title: "The Four Pillars",
+                    description: "Faith, Family, Leadership, and Civic Education",
+                    link: "pillars.html",
+                    buttonText: "Read More"
+                },
+                {
+                    icon: "fas fa-handshake",
+                    title: "Partner With Us",
+                    description: "Mentor airmen, welcome military families, or pray and give",
+                    link: "partner.html",
+                    buttonText: "Partner"
+                }
+            ],
+            partner: [
+                {
+                    icon: "fas fa-info-circle",
+                    title: "About Guidon",
+                    description: "Our mission, vision, and story",
+                    link: "about.html",
+                    buttonText: "Learn More"
+                },
+                {
+                    icon: "fas fa-columns",
+                    title: "The Four Pillars",
+                    description: "Faith, Family, Leadership, and Civic Education",
+                    link: "pillars.html",
+                    buttonText: "Read More"
+                },
+                {
+                    icon: "fas fa-users",
+                    title: "Join Us at Hill",
+                    description: "For airmen and families stationed at Hill AFB",
+                    link: "join.html",
+                    buttonText: "Join Us"
+                }
+            ],
             'join-our-mission': [
                 {
                     icon: "fas fa-info-circle",
@@ -135,15 +167,38 @@ class LearnMoreComponent {
                 },
                 {
                     icon: "fas fa-users",
-                    title: "Our Missionaries",
-                    description: "Meet the people serving at this location",
-                    link: "missionaries.html",
-                    buttonText: "View Missionaries"
+                    title: "Steven & Hannah Adams",
+                    description: "Meet the family leading Guidon at Hill",
+                    link: "missionary.html?slug=adams",
+                    buttonText: "Read Their Story"
                 },
                 {
                     icon: "fas fa-handshake",
                     title: "Join Our Mission",
                     description: "Get involved in our ministry",
+                    link: "join.html",
+                    buttonText: "Get Involved"
+                }
+            ],
+            donate: [
+                {
+                    icon: "fas fa-flag",
+                    title: "About Guidon",
+                    description: "Our mission, our four pillars, and our story",
+                    link: "about.html",
+                    buttonText: "Learn More"
+                },
+                {
+                    icon: "fas fa-plane",
+                    title: "Join Us at Hill",
+                    description: "For the airmen and families of Hill AFB",
+                    link: "join.html",
+                    buttonText: "Join Us"
+                },
+                {
+                    icon: "fas fa-user-plus",
+                    title: "Get Involved",
+                    description: "Ways for airmen, mentors, and churches to take part",
                     link: "join.html",
                     buttonText: "Get Involved"
                 }
@@ -158,10 +213,10 @@ class LearnMoreComponent {
                 },
                 {
                     icon: "fas fa-map-marker-alt",
-                    title: "Our Locations",
-                    description: "See where we serve",
-                    link: "locations.html",
-                    buttonText: "View Locations"
+                    title: "Join Us at Hill",
+                    description: "For the airmen and families of Hill AFB",
+                    link: "join.html",
+                    buttonText: "Join Us"
                 },
                 {
                     icon: "fas fa-handshake",

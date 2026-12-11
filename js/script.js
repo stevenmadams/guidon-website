@@ -19,10 +19,12 @@ document.addEventListener('DOMContentLoaded', function() {
     // ================================
     // Navbar Background on Scroll
     // ================================
-    const navbar = document.querySelector('.navbar');
     let lastScrollTop = 0;
 
     window.addEventListener('scroll', function() {
+        // The navbar is loaded asynchronously, so look it up on each scroll
+        const navbar = document.querySelector('.navbar');
+        if (!navbar) return;
         const scrollTop = window.pageYOffset || document.documentElement.scrollTop;
         
         // Add/remove scrolled class for styling
@@ -87,9 +89,11 @@ document.addEventListener('DOMContentLoaded', function() {
     // ================================
     document.addEventListener('keydown', function(e) {
         // ESC key closes mobile menu
-        if (e.key === 'Escape' && navMenu.classList.contains('active')) {
+        const navMenu = document.querySelector('.nav-menu');
+        const navToggle = document.querySelector('.nav-toggle');
+        if (e.key === 'Escape' && navMenu && navMenu.classList.contains('active')) {
             navMenu.classList.remove('active');
-            navToggle.classList.remove('active');
+            if (navToggle) navToggle.classList.remove('active');
         }
     });
 
@@ -174,5 +178,4 @@ function initializeCarousel() {
     
     // The carousel now uses pure CSS animations
     // No JavaScript needed for the infinite scroll effect
-    console.log('Learn More carousel initialized with CSS animations');
 }

@@ -54,6 +54,7 @@
     
     <!-- Main stylesheet -->
     <link rel="stylesheet" href="css/styles.css">
+    <link rel="stylesheet" href="css/refresh.css?v=20261211b">
 </head>
 <body>
     <!-- Navigation will be loaded here -->
@@ -62,142 +63,82 @@
     <!-- Main Content -->
     <main>
         <!-- Hero Section -->
-        <div id="page-hero" data-title="Statement of Faith" data-subtitle="Our complete theological foundation and biblical convictions"></div>
+        <div id="page-hero" data-photo="f35-takeoff" data-title="Statement of Faith" data-subtitle="Our complete theological foundation and biblical convictions"></div>
 
-        <!-- Statement of Faith Content -->
-        <section class="statement-content">
-            <div class="container">
-                <div class="statement-intro">
-                    <h2>Full Statement of Faith</h2>
-                    <p>We believe in the historic Christian faith as revealed in Scripture and summarized below:</p>
-                </div>
-
-                <div class="doctrine-sections">
-                    <!-- Scripture -->
-                    <div class="doctrine-section">
+        <!-- Statement of Faith -->
+        <section class="hp-section sof">
+            <div class="hp-container sof-grid">
+                <nav class="sof-toc" aria-label="Articles of faith">
+                    <p class="sof-toc-label">Articles</p>
+                    <ol>
+                        <li><a href="#scripture"><span>I</span>Scripture</a></li>
+                        <li><a href="#god"><span>II</span>God</a></li>
+                        <li><a href="#jesus-christ"><span>III</span>Jesus Christ</a></li>
+                        <li><a href="#the-holy-spirit"><span>IV</span>The Holy Spirit</a></li>
+                        <li><a href="#humanity-and-sin"><span>V</span>Humanity and Sin</a></li>
+                        <li><a href="#salvation"><span>VI</span>Salvation</a></li>
+                        <li><a href="#the-church"><span>VII</span>The Church</a></li>
+                        <li><a href="#last-things"><span>VIII</span>Last Things</a></li>
+                    </ol>
+                </nav>
+                <div class="sof-body">
+                    <header class="sof-head">
+                        <p class="hp-label">What we believe</p>
+                        <h2>The historic Christian faith.</h2>
+                        <p class="sof-lede">We believe in the historic Christian faith as revealed in Scripture and summarized below.</p>
+                    </header>
+                    <article id="scripture" class="sof-art">
+                        <p class="sof-num">Article I</p>
                         <h3>Scripture</h3>
                         <p>We believe the Bible, both Old and New Testaments, is the inspired, infallible, and authoritative Word of God, sufficient for faith and practice.</p>
-                        <div class="scripture-reference">
-                            <p>2 Timothy 3:16-17. 2 Peter 1:21</p>
-                        </div>
-                    </div>
-
-                    <!-- God -->
-                    <div class="doctrine-section">
+                        <p class="sof-refs"><span>Scripture</span>2 Timothy 3:16–17; 2 Peter 1:21</p>
+                    </article>
+                    <article id="god" class="sof-art">
+                        <p class="sof-num">Article II</p>
                         <h3>God</h3>
                         <p>We believe in one God, eternally existing in three persons: Father, Son, and Holy Spirit.</p>
-                        <div class="scripture-reference">
-                            <p>Matthew 28:19; 2 Corinthians 13:14</p>
-                        </div>
-                    </div>
-
-                    <!-- Jesus Christ -->
-                    <div class="doctrine-section">
+                        <p class="sof-refs"><span>Scripture</span>Matthew 28:19; 2 Corinthians 13:14</p>
+                    </article>
+                    <article id="jesus-christ" class="sof-art">
+                        <p class="sof-num">Article III</p>
                         <h3>Jesus Christ</h3>
                         <p>We believe in the full deity and humanity of Jesus Christ, His virgin birth, sinless life, substitutionary death on the cross, bodily resurrection, ascension into heaven, present intercession for His people, and future return in power and glory.</p>
-                        <div class="scripture-reference">
-                            <p>John 1:1,14; Luke 1:34–35; 1 Corinthians 15:3–4; Hebrews 7:25; Acts 1:11</p>
-                        </div>
-                    </div>
-
-                    <!-- The Holy Spirit -->
-                    <div class="doctrine-section">
+                        <p class="sof-refs"><span>Scripture</span>John 1:1,14; Luke 1:34–35; 1 Corinthians 15:3–4; Hebrews 7:25; Acts 1:11</p>
+                    </article>
+                    <article id="the-holy-spirit" class="sof-art">
+                        <p class="sof-num">Article IV</p>
                         <h3>The Holy Spirit</h3>
                         <p>We believe the Holy Spirit convicts the world of sin, regenerates and indwells believers, and empowers them for holy living and service.</p>
-                        <div class="scripture-reference">
-                            <p>John 16:8; Titus 3:5–6; Galatians 5:22–23; Acts 1:8</p>
-                        </div>
-                    </div>
-
-                    <!-- Humanity and Sin -->
-                    <div class="doctrine-section">
+                        <p class="sof-refs"><span>Scripture</span>John 16:8; Titus 3:5–6; Galatians 5:22–23; Acts 1:8</p>
+                    </article>
+                    <article id="humanity-and-sin" class="sof-art">
+                        <p class="sof-num">Article V</p>
                         <h3>Humanity and Sin</h3>
                         <p>We believe that all people are created in the image of God, have fallen into sin, are under God's judgment, and are in need of salvation.</p>
-                        <div class="scripture-reference">
-                            <p>Genesis 1:27; Romans 3:23; Ephesians 2:1–3</p>
-                        </div>
-                    </div>
-
-                    <!-- Salvation -->
-                    <div class="doctrine-section">
+                        <p class="sof-refs"><span>Scripture</span>Genesis 1:27; Romans 3:23; Ephesians 2:1–3</p>
+                    </article>
+                    <article id="salvation" class="sof-art">
+                        <p class="sof-num">Article VI</p>
                         <h3>Salvation</h3>
                         <p>We believe that salvation is entirely the work of God's sovereign grace, accomplished by the life, death, and resurrection of Jesus Christ. From before the foundation of the world, God chose a people for Himself, and in time He effectually calls, regenerates, justifies, sanctifies, and glorifies all who are His.</p>
                         <p>We affirm that sinners are saved by grace alone, through faith alone, in Christ alone, apart from works. Faith itself is the gift of God, given through the regenerating work of the Holy Spirit. All who truly believe are kept by the power of God and will persevere to the end.</p>
-                        <div class="scripture-reference">
-                            <p>Ephesians 1:3–6; John 6:37–39, 44; Romans 8:29–30; Ephesians 2:8–9; Philippians 1:6; 1 Peter 1:3–5</p>
-                        </div>
-                    </div>
-
-                    <!-- The Church -->
-                    <div class="doctrine-section">
+                        <p class="sof-refs"><span>Scripture</span>Ephesians 1:3–6; John 6:37–39, 44; Romans 8:29–30; Ephesians 2:8–9; Philippians 1:6; 1 Peter 1:3–5</p>
+                    </article>
+                    <article id="the-church" class="sof-art">
+                        <p class="sof-num">Article VII</p>
                         <h3>The Church</h3>
                         <p>We believe the universal church is the body of Christ, composed of all true believers throughout the ages. The local church is the visible expression of that body and is God's ordained means for worship, discipleship, and mission.</p>
                         <p>We affirm that the true marks of a local church are the faithful preaching of the Word of God, the right administration of the sacraments or ordinances instituted by Christ (baptism and the Lord's Supper), and the exercise of church discipline. Believers are called to join themselves to local congregations for mutual encouragement, accountability, and the advance of the gospel.</p>
                         <p>As a parachurch ministry, Guidon Ministries exists to come alongside the church, not to replace it. Our aim is to serve, disciple, and extend hospitality in Christ's name, while urging those we minister to become committed members of faithful local congregations.</p>
-                        <div class="scripture-reference">
-                            <p>Ephesians 1:22–23; Acts 2:42–47; 1 Corinthians 11:23–26; Matthew 18:15–17; Hebrews 10:24–25</p>
-                        </div>
-                    </div>
-
-                    <!-- Last Things -->
-                    <div class="doctrine-section">
+                        <p class="sof-refs"><span>Scripture</span>Ephesians 1:22–23; Acts 2:42–47; 1 Corinthians 11:23–26; Matthew 18:15–17; Hebrews 10:24–25</p>
+                    </article>
+                    <article id="last-things" class="sof-art">
+                        <p class="sof-num">Article VIII</p>
                         <h3>Last Things</h3>
                         <p>We believe Jesus Christ will return bodily in glory, raising the dead, judging all people, and consummating His kingdom. We hold that Christ is presently reigning and subduing all His enemies, and that the gospel will advance victoriously throughout the nations. We affirm the final resurrection of the just and the unjust, the eternal joy of the righteous, and the eternal punishment of the wicked.</p>
-                        <div class="scripture-reference">
-                            <p>1 Corinthians 15:24–26; Matthew 28:18–20; Revelation 20:11–15; John 5:28–29</p>
-                        </div>
-                        <p class="note">While Guidon Ministries teaches a hopeful, victorious view of Christ's present reign, we welcome believers of varying eschatological convictions (premillennial, amillennial, postmillennial) to fellowship and serve with us, provided they affirm the bodily return of Christ and the final judgment.</p>
-                    </div>
-                </div>
-
-                <!-- Faithfulness in This Age -->
-                <div id="faithfulness" class="faithfulness-section">
-                    <h2>Faithfulness in This Age</h2>
-                    <p>In faithfulness to God's Word, Guidon Ministries recognizes that certain ideologies and practices, though celebrated in the present age, are contrary to the created order and the revealed will of God.</p>
-                    <p>These are not new issues for the historic church—the church has held these biblical positions for millennia. We stand with believers throughout history who have faithfully proclaimed God's truth in their generation, understanding that what appears progressive to the world is often a departure from timeless biblical truth.</p>
-                    <p>Therefore, while welcoming believers from various denominational and doctrinal backgrounds on secondary and tertiary issues, Guidon Ministries stands opposed to and will not affirm, promote, or accommodate the following:</p>
-
-                    <div class="opposition-list">
-                        <div class="opposition-item">
-                            <h4>Feminism</h4>
-                            <p>Which denies God's good design for men and women.</p>
-                            <div class="scripture-reference">Genesis 1:27 establishes that God created men and women as distinct but equal image-bearers, each with unique roles and responsibilities. 1 Corinthians 11:3 reveals God's design for authority and headship in relationships, showing that different roles do not imply different worth.</div>
-                        </div>
-
-                        <div class="opposition-item">
-                            <h4>Egalitarianism and Complementarianism</h4>
-                            <p>As modern systems that distort or reduce the biblical teaching on male and female roles in family, church, and society.</p>
-                            <div class="scripture-reference">Genesis 2:18, 22–24 shows God's design for marriage as a complementary union where each partner has distinct but equally valuable roles. Ephesians 5:22–25 reveals how marriage reflects Christ's relationship with the church, with husbands called to sacrificial love and wives to respectful submission. Titus 2:3–5 emphasizes the importance of women mentoring other women in godly living. 1 Timothy 2:11–12 establishes male leadership in church teaching and authority. 1 Timothy 3:1–7 sets forth qualifications for church leadership that apply specifically to men. 1 Corinthians 14:34–35 reinforces the principle of male leadership in church gatherings.</div>
-                        </div>
-
-                        <div class="opposition-item">
-                            <h4>Sodomy and Homosexuality</h4>
-                            <p>Which contradicts God's design for human sexuality and marriage.</p>
-                            <div class="scripture-reference">Leviticus 18:22 clearly identifies homosexual behavior as an abomination before God, establishing it as contrary to His created order. Romans 1:26–27 describes how those who reject God's design for sexuality are given over to unnatural desires, showing the spiritual consequences of rejecting God's plan for human relationships.</div>
-                        </div>
-
-                        <div class="opposition-item">
-                            <h4>Diversity, Equity, and Inclusion (DEI) Ideologies</h4>
-                            <p>Which substitute secular standards of justice for God's holy standard.</p>
-                            <div class="scripture-reference">Deuteronomy 10:17 establishes that God shows no partiality, meaning true justice comes from Him, not from human ideologies. Acts 17:26 reveals that all people are created equal before God, making worldly divisions unnecessary. Micah 6:8 defines true justice as doing what God requires: acting justly, loving mercy, and walking humbly with Him, rather than following secular DEI frameworks.</div>
-                        </div>
-
-                        <div class="opposition-item">
-                            <h4>Abortion</h4>
-                            <p>The unjust taking of innocent human life in the womb.</p>
-                            <div class="scripture-reference">Psalm 139:13–16 reveals that God personally forms each person in the womb, establishing the sanctity of life from conception. Exodus 20:13 commands "You shall not murder," making abortion a violation of God's law. Luke 1:41 shows that even unborn children are recognized as persons with the ability to respond to God's presence, confirming their humanity and worth.</div>
-                        </div>
-
-                        <div class="opposition-item">
-                            <h4>Emotionalism and Manipulative Worship</h4>
-                            <p>The practice of substituting emotional manipulation and manufactured religious experiences for Spirit-led, Word-centered worship. While Christians rightly have deep affections for Christ and may express joy, sorrow, and reverence in worship, these responses must flow from truth and be governed by Scripture, not generated by human technique or disordered display.</p>
-                            <div class="scripture-reference">John 4:23–24 establishes that true worship must be both spiritual and truthful, rejecting emotional manipulation in favor of genuine reverence. 1 Corinthians 14:40 requires that all worship be conducted decently and in order, preventing chaotic or manipulative practices. Colossians 3:16 emphasizes that worship should be centered on God's Word, with singing and expressions of gratitude flowing from biblical truth rather than emotional manipulation.</div>
-                        </div>
-                    </div>
-
-                    <div class="final-affirmation">
-                        <p>In all things, we affirm God's created order, the sanctity of life, the goodness of biblical manhood and womanhood, and the sufficiency of Scripture to guide faith and practice in every generation.</p>
-                    </div>
+                        <p class="sof-refs"><span>Scripture</span>1 Corinthians 15:24–26; Matthew 28:18–20; Revelation 20:11–15; John 5:28–29</p>
+                        <p class="sof-note">While Guidon Ministries teaches a hopeful, victorious view of Christ's present reign, we welcome believers of varying eschatological convictions (premillennial, amillennial, postmillennial) to fellowship and serve with us, provided they affirm the bodily return of Christ and the final judgment.</p>
+                    </article>
                 </div>
             </div>
         </section>
@@ -210,9 +151,9 @@
     <div id="footer"></div>
 
     <!-- JavaScript -->
-    <script src="js/components.js"></script>
+    <script src="js/components.js?v=20261211b"></script>
     <script src="js/script.js"></script>
-    <script src="js/learn-more-component.js"></script>
+    <script src="js/learn-more-component.js?v=20261211b"></script>
     
     <script>
         document.addEventListener('DOMContentLoaded', function() {
@@ -235,6 +176,21 @@
             g.nonce = refTagger.settings.nonce;
             s.parentNode.insertBefore(g, s);
         }(document, 'script'));
+    </script>
+    <script src="js/scroll-motion.js?v=20261211b" defer></script>
+    <script>
+    // Highlight the article in view in the side contents
+    (function () {
+        var links = {}; document.querySelectorAll('.sof-toc a').forEach(function (a) { links[a.getAttribute('href').slice(1)] = a; });
+        if (!('IntersectionObserver' in window)) return;
+        var io = new IntersectionObserver(function (es) {
+            es.forEach(function (e) {
+                if (!e.isIntersecting) return;
+                Object.keys(links).forEach(function (k) { links[k].classList.toggle('is-active', k === e.target.id); });
+            });
+        }, { rootMargin: '-35% 0px -55% 0px' });
+        document.querySelectorAll('.sof-art').forEach(function (a) { io.observe(a); });
+    })();
     </script>
 </body>
 </html>

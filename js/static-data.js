@@ -27,7 +27,7 @@ const ministryPillars = [
         icon: "fas fa-paper-plane",
         features: [
             "Ministry retreats and getaways",
-            "Outdoor adventures and fellowship",
+            "Events and adventures",
             "Reaching new servicemembers"
         ]
     }

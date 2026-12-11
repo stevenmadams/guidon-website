@@ -23,29 +23,39 @@ function loadComponents() {
     if (heroContainer) {
         const title = heroContainer.getAttribute('data-title');
         const subtitle = heroContainer.getAttribute('data-subtitle');
-        loadPageHero('page-hero', title, subtitle);
+        loadPageHero('page-hero', title, subtitle, heroContainer.getAttribute('data-photo'));
     }
 }
 
 function loadHeader() {
     // This function is a placeholder for future header component loading
     // For now, we'll rely on each page having the correct head elements
-    console.log('✅ Header loading (placeholder)');
 }
 
-function loadPageHero(containerId, title, subtitle) {
+const HERO_PHOTOS = {
+    'hill-hangar': { pos: 'center 62%', credit: 'Base Operations and the control tower at Hill Air Force Base. U.S. Air Force photo.' },
+    'f35-takeoff': { pos: '60% 40%', credit: 'An F-35A of the 388th Fighter Wing departs Hill AFB. U.S. Air Force photo by Capt. Kippun Sumner.' },
+    'f35-night': { pos: 'center 55%', credit: 'An F-35A on the flightline at Hill AFB. U.S. Air Force photo.' },
+    'f35-formation': { pos: 'center 50%', credit: 'F-35As from the 388th and 419th Fighter Wings over the Utah Test and Training Range. U.S. Air Force photo by Staff Sgt. Cory Payne.' }
+};
+
+function photoCreditHTML(credit) {
+    return `<button type="button" class="photo-credit" aria-label="Photo credit"><span class="photo-credit-icon" aria-hidden="true">i</span><span class="photo-credit-text">${credit}</span></button>`;
+}
+
+function loadPageHero(containerId, title, subtitle, photo) {
     const container = document.getElementById(containerId);
     if (!container) {
         console.error('❌ Page hero container not found!');
         return;
     }
     
-    console.log('✅ Loading page hero with title:', title);
-    console.log('📝 Subtitle:', subtitle);
-    console.log('🔥 UPDATED VERSION - FONT FAMILY ADDED');
     
+    const key = HERO_PHOTOS[photo] ? photo : 'hill-hangar';
+    const hp = Object.assign({ file: key }, HERO_PHOTOS[key]);
     const heroHTML = `
-        <section class="page-hero patriotic-bg">
+        <section class="page-hero patriotic-bg has-photo" style="--hero-img:url('/assets/images/hill/${hp.file}.jpg');--hero-pos:${hp.pos}">
+            ${photoCreditHTML(hp.credit)}
             <div class="container">
                 <div class="page-hero-content">
                     <h1 class="page-title">${title}</h1>
@@ -56,8 +66,6 @@ function loadPageHero(containerId, title, subtitle) {
     `;
     
     container.innerHTML = heroHTML;
-    console.log('✅ Hero HTML injected');
-    console.log('🔍 Subtitle element:', container.querySelector('.page-subtitle'));
 }
 
 function loadComponent(containerId, filePath) {
@@ -84,6 +92,7 @@ function loadComponent(containerId, filePath) {
         })
         .then(html => {
             container.innerHTML = html;
+            container.querySelectorAll('.footer-year').forEach(el => { el.textContent = new Date().getFullYear(); });
             
             // Re-initialize any JavaScript that might be needed for the loaded content
             initializeLoadedContent();
@@ -112,7 +121,9 @@ function loadComponentInline(containerId) {
                     <div class="nav-menu">
                         <a href="index.html" class="nav-link">Home</a>
                         <a href="about.html" class="nav-link">About</a>
-                        <a href="locations.html" class="nav-link">Find Us</a>
+            <a href="pillars.html" class="nav-link">Four Pillars</a>
+                        <a href="join.html" class="nav-link">Join</a>
+            <a href="partner.html" class="nav-link">Partner</a>
                         <a href="donate.html" class="nav-link nav-donate-btn">Donate</a>
                     </div>
                     <div class="nav-toggle">
@@ -130,11 +141,9 @@ function loadComponentInline(containerId) {
 }
 
 function initializeLoadedContent() {
-    console.log('🔧 Initializing loaded content...');
     
     // Only initialize navigation once
     if (navigationInitialized) {
-        console.log('⚠️ Navigation already initialized, skipping...');
         return;
     }
     
@@ -143,18 +152,13 @@ function initializeLoadedContent() {
     const navMenu = document.querySelector('.nav-menu');
     const navLinks = document.querySelectorAll('.nav-link');
 
-    console.log('📍 navToggle:', navToggle);
-    console.log('📍 navMenu:', navMenu);
 
     if (navToggle && navMenu) {
-        console.log('✅ Setting up mobile menu...');
         
         navToggle.addEventListener('click', function(e) {
             e.stopPropagation();
-            console.log('🔥 CLICKED!');
             navMenu.classList.toggle('active');
             navToggle.classList.toggle('active');
-            console.log('Classes after toggle:', navMenu.className);
         });
 
         // Close menu when clicking a link
@@ -174,7 +178,6 @@ function initializeLoadedContent() {
         });
         
         navigationInitialized = true;
-        console.log('✅ Navigation initialized!');
     }
     
     // Add smooth scrolling for internal anchor links
@@ -219,3 +222,40 @@ function initializeLoadedContent() {
         });
     });
 }
+
+// "Get involved" anywhere on the site opens the Hill AFB chooser popup.
+(function () {
+    function isInvolve(a) {
+        return a.hasAttribute('data-involve') || /^\s*get involved\b/i.test(a.textContent || '');
+    }
+    function dialog() {
+        var dlg = document.getElementById('involve-dialog');
+        if (dlg) return dlg;
+        dlg = document.createElement('dialog');
+        dlg.id = 'involve-dialog';
+        dlg.className = 'involve-dialog';
+        dlg.setAttribute('aria-labelledby', 'involve-title');
+        dlg.innerHTML =
+            '<button type="button" class="involve-close" aria-label="Close" data-close>&times;</button>' +
+            '<p class="hp-label">Get involved</p>' +
+            '<h2 id="involve-title">Stationed at Hill AFB, Utah?</h2>' +
+            '<div class="involve-actions">' +
+            '<a href="join.html" class="btn btn-gold">Yes</a>' +
+            '<a href="partner.html" class="btn btn-navy">No</a>' +
+            '</div>';
+        dlg.addEventListener('click', function (e) {
+            if (e.target === dlg || e.target.hasAttribute('data-close')) dlg.close();
+        });
+        document.body.appendChild(dlg);
+        return dlg;
+    }
+    document.addEventListener('click', function (e) {
+        var a = e.target.closest && e.target.closest('a, button');
+        if (!a || !isInvolve(a) || a.closest('.involve-dialog')) return;
+        if (e.metaKey || e.ctrlKey || e.shiftKey) return;
+        var dlg = dialog();
+        if (typeof dlg.showModal !== 'function') return; // old browsers just follow the link
+        e.preventDefault();
+        dlg.showModal();
+    });
+})();

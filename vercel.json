@@ -1,13 +1,63 @@
 {
   "redirects": [
     {
+      "source": "/location.html",
+      "destination": "/join",
+      "permanent": false
+    },
+    {
+      "source": "/location",
+      "destination": "/join",
+      "permanent": false
+    },
+    {
       "source": "/adams",
       "destination": "/missionary.html?slug=adams",
       "permanent": false
     },
     {
       "source": "/hill",
-      "destination": "/location.html?slug=hill",
+      "destination": "/join",
+      "permanent": false
+    },
+    {
+      "source": "/locations",
+      "destination": "/join",
+      "permanent": false
+    },
+    {
+      "source": "/locations.html",
+      "destination": "/join",
+      "permanent": false
+    },
+    {
+      "source": "/missionaries",
+      "destination": "/missionary.html?slug=adams",
+      "permanent": false
+    },
+    {
+      "source": "/missionaries.html",
+      "destination": "/missionary.html?slug=adams",
+      "permanent": false
+    },
+    {
+      "source": "/meet",
+      "destination": "/contact",
+      "permanent": false
+    },
+    {
+      "source": "/meet.html",
+      "destination": "/contact",
+      "permanent": false
+    },
+    {
+      "source": "/board",
+      "destination": "/about",
+      "permanent": false
+    },
+    {
+      "source": "/board.html",
+      "destination": "/about",
       "permanent": false
     }
   ],
@@ -43,4 +93,3 @@
   "cleanUrls": true,
   "trailingSlash": false
 }
-

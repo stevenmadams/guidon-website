@@ -10,6 +10,7 @@
     <meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1, max-video-preview:-1">
     <meta name="author" content="Guidon Ministries">
     <meta name="keywords" content="Guidon board of directors, military ministry leadership, Christian ministry board, Guidon leadership team, ministry oversight">
+    <meta name="robots" content="noindex">
     <link rel="canonical" href="https://guidon.faith/board">
     
     <!-- Open Graph / Facebook -->
@@ -40,6 +41,7 @@
     <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
     
     <link rel="stylesheet" href="css/styles.css">
+    <link rel="stylesheet" href="css/refresh.css?v=20261211b">
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -55,45 +57,17 @@
     <div id="nav"></div>
 
     <!-- Hero Section -->
-    <div id="page-hero" data-title="Board of Directors" data-subtitle="Meet the leaders who guide our ministry and provide strategic direction."></div>
+    <div id="page-hero" data-photo="f35-takeoff" data-title="Board of Directors" data-subtitle="Meet the leaders who guide our ministry and provide strategic direction."></div>
 
-    <!-- Board Section (White background with parchment cards) -->
-    <section class="board-section bg-white">
-        <div class="container">
-            <h2 class="section-title centered">Leadership Team</h2>
-            <p class="section-description centered">Our leadership team provides guidance, oversight, and strategic direction for Guidon Ministries.</p>
-            
-            <div id="board-grid" class="board-grid">
-                <!-- Board members will be loaded dynamically from JSON -->
+    <section class="hp-section pg-board">
+        <div class="hp-container">
+            <div class="hp-section-head">
+                <p class="hp-label">Leadership</p>
+                <h2>The people who guide Guidon.</h2>
+                <p>Our board provides guidance, oversight, and accountability, keeping Guidon faithful to its mission.</p>
             </div>
-            
-            <div class="board-info">
-                <h3>Governance & Leadership</h3>
-                <p>Our board meets regularly to ensure Guidon Ministries remains faithful to our mission and operates with the highest standards of integrity and accountability. We are committed to transparency and excellence in all our operations.</p>
-                
-                <div class="board-details">
-                    <div class="detail-item">
-                        <i class="fas fa-calendar-alt"></i>
-                        <div>
-                            <h4>Board Meetings</h4>
-                            <p>Quarterly meetings with annual strategic planning sessions</p>
-                        </div>
-                    </div>
-                    <div class="detail-item">
-                        <i class="fas fa-shield-alt"></i>
-                        <div>
-                            <h4>Accountability</h4>
-                            <p>Regular financial audits and program evaluations</p>
-                        </div>
-                    </div>
-                    <div class="detail-item">
-                        <i class="fas fa-heart"></i>
-                        <div>
-                            <h4>Mission Focus</h4>
-                            <p>Dedicated to serving military communities with excellence</p>
-                        </div>
-                    </div>
-                </div>
+            <div id="board-grid" class="bd-grid">
+                <!-- Board members will be loaded dynamically from JSON -->
             </div>
         </div>
     </section>
@@ -105,9 +79,9 @@
     <div id="footer"></div>
 
     <!-- JavaScript -->
-    <script src="js/components.js"></script>
+    <script src="js/components.js?v=20261211b"></script>
     <script src="js/script.js"></script>
-    <script src="js/learn-more-component.js"></script>
+    <script src="js/learn-more-component.js?v=20261211b"></script>
     
     <script>
         document.addEventListener('DOMContentLoaded', async function() {
@@ -133,20 +107,15 @@
                 
                 boardMembers.forEach(member => {
                     const memberCard = document.createElement('div');
-                    memberCard.className = 'board-member';
+                    memberCard.className = 'bd-card';
                     
+                    const more = member.name === 'Steven Adams' ? `<a class="bd-more" href="missionary.html?slug=adams">Read the Adams family story &rarr;</a>` : '';
                     memberCard.innerHTML = `
-                        <div class="member-photo">
-                            <img src="${member.photo.url}" alt="${member.name}" onerror="this.style.display='none'; this.nextElementSibling.style.display='flex';">
-                            <div class="photo-placeholder" style="display: none;">
-                                <i class="${member.photo.placeholder}"></i>
-                            </div>
-                        </div>
-                        <div class="member-info">
-                            <h4>${member.name}</h4>
-                            <p class="member-title">${member.title}</p>
-                            <p class="member-bio">${member.bio}</p>
-                        </div>
+                        <figure class="bd-photo"><img src="${member.photo.url}" alt="${member.name}" loading="lazy"></figure>
+                        <p class="bd-role">${member.title}</p>
+                        <h3 class="bd-name">${member.name}</h3>
+                        <p class="bd-bio">${member.bio}</p>
+                        ${more}
                     `;
                     
                     boardGrid.appendChild(memberCard);
@@ -158,5 +127,6 @@
             }
         }
     </script>
+    <script src="js/scroll-motion.js?v=20261211b" defer></script>
 </body>
 </html>
