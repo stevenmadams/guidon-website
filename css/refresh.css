@@ -3126,3 +3126,6 @@ h2[data-scrub] { will-change: opacity, filter; }
 
 /* DoD non-endorsement disclaimer (Steven 2026-12-11) */
 .footer-bottom .footer-disclaimer { max-width: 760px; margin: .6rem auto 0; font-size: .78rem; line-height: 1.5; opacity: .6; }
+
+/* scrolling back up: the journey folds to just the finale (js/pillar-journey.js) */
+.hp-pillars .hpj.hpj-folded { height: calc(100vh - var(--nav-h, 0px)); }

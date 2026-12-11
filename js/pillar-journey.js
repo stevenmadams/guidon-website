@@ -67,13 +67,36 @@
         wide = window.innerWidth >= 900;
         place();
     }
+    // Scrolling back UP from below: don't rewind the whole journey. The section folds down to
+    // just the finale (the four cards) while it is above the viewport, and unfolds again once
+    // the visitor has scrolled back above it, so scrolling down still plays every scene.
+    var lastY = window.pageYOffset, folded = false, fullTotal = 0;
+    var sec = j.closest('section'), after = sec && sec.nextElementSibling;
+    function setFold(on) {
+        if (on === folded) return;
+        var ref = after || document.body, before = ref.getBoundingClientRect().top;
+        var html = document.documentElement;
+        if (on) fullTotal = j.offsetHeight - pin.offsetHeight;
+        folded = on;
+        html.style.overflowAnchor = 'none';   // we keep the view steady ourselves
+        j.classList.toggle('hpj-folded', on);
+        var shift = ref.getBoundingClientRect().top - before;
+        if (on && shift) window.scrollTo({ top: window.pageYOffset + shift, behavior: 'instant' });
+        requestAnimationFrame(function () { html.style.overflowAnchor = ''; });
+    }
+    function fold(up) {
+        if (!fin || fin.parentNode !== pin) return;
+        var vh = window.innerHeight, r = j.getBoundingClientRect();
+        if (!folded && up && r.bottom <= navH + pin.offsetHeight + 1) setFold(true);
+        else if (folded && r.top >= vh) setFold(false);
+    }
     function run() {
         var vh = window.innerHeight, r = j.getBoundingClientRect();
         if (r.top < vh * 2.5) load(scenes[0]);
         if (r.bottom < 0 || r.top > vh) return;
-        var total = j.offsetHeight - pin.offsetHeight;
+        var total = folded ? fullTotal : j.offsetHeight - pin.offsetHeight;
         var finLen = fin && fin.parentNode === pin ? vh * 1.2 : 0;
-        var walked = navH - r.top;
+        var walked = folded ? total : navH - r.top;
         var P = clamp(walked / (total - finLen), 0, 1) * N;   // 0..N
         var cur = Math.min(Math.floor(P), N - 1), curDot = cur;
         if (finLen) {
@@ -124,7 +147,8 @@
         dots.forEach(function (d, i) { d.classList.toggle('on', i === curDot); });
     }
     var ticking = false;
-    window.addEventListener('scroll', function () { if (!ticking) { ticking = true; requestAnimationFrame(function () { run(); ticking = false; }); } }, { passive: true });
+    window.addEventListener('scroll', function () { if (!ticking) { ticking = true; requestAnimationFrame(function () {
+        var y = window.pageYOffset; fold(y < lastY); lastY = window.pageYOffset; run(); ticking = false; }); } }, { passive: true });
     window.addEventListener('resize', function () { measure(); run(); });
     window.addEventListener('load', function () { measure(); run(); });
     measure();
