@@ -183,7 +183,7 @@ class LearnMoreComponent {
                     icon: "fas fa-users",
                     title: "Steven & Hannah Adams",
                     description: "Meet the family leading Guidon at Hill",
-                    link: "missionary.html?slug=adams",
+                    link: "/adams",
                     buttonText: "Read Their Story"
                 },
                 {

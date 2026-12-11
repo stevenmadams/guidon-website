@@ -3,15 +3,11 @@
 User-agent: *
 Allow: /
 
-# Disallow admin/utility pages
+# Admin and test pages
 Disallow: /data-management.html
+Disallow: /data-management
+Disallow: /scene-test.html
+Disallow: /scene-test
 Disallow: /components/
-Disallow: /js/
-Disallow: /css/
 
-# Sitemap
 Sitemap: https://guidon.faith/sitemap.xml
-
-# Crawl-delay (optional, helps with server load)
-Crawl-delay: 1
-
