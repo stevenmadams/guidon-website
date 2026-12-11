@@ -54,11 +54,6 @@
       "source": "/board.html",
       "destination": "/about",
       "permanent": false
-    },
-    {
-      "source": "/missionary",
-      "destination": "/adams",
-      "permanent": true
     }
   ],
   "headers": [
