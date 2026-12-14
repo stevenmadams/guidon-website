@@ -67,7 +67,7 @@ class LearnMoreComponent {
                 {
                     icon: "fas fa-columns",
                     title: "The Four Pillars",
-                    description: "Faith, family, leadership, and civic education: the four questions we work through together.",
+                    description: "Faith, family, leadership, and civics: the four questions we work through together.",
                     link: "pillars.html",
                     buttonText: "Read the Pillars"
                 },
@@ -113,7 +113,7 @@ class LearnMoreComponent {
                 {
                     icon: "fas fa-columns",
                     title: "The Four Pillars",
-                    description: "Faith, Family, Leadership, and Civic Education",
+                    description: "Faith, Family, Leadership, and Civics",
                     link: "pillars.html",
                     buttonText: "Read More"
                 },
@@ -136,7 +136,7 @@ class LearnMoreComponent {
                 {
                     icon: "fas fa-columns",
                     title: "The Four Pillars",
-                    description: "Faith, Family, Leadership, and Civic Education",
+                    description: "Faith, Family, Leadership, and Civics",
                     link: "pillars.html",
                     buttonText: "Read More"
                 },
