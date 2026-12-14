@@ -172,7 +172,7 @@ const involvementOptions = [
     {
         title: "Attend Services",
         icon: "fas fa-church",
-        description: "Join us for worship, fellowship, and spiritual growth at our Hill Air Force Base location.",
+        description: "Join us for worship, fellowship, and spiritual growth near Hill Air Force Base.",
         link: "index.html#contact",
         linkText: "Learn More"
     },

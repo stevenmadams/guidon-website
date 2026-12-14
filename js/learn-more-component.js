@@ -44,7 +44,7 @@ class LearnMoreComponent {
                 {
                     icon: "fas fa-users",
                     title: "Meet the Adams",
-                    description: "Get to know Steven and Hannah, the family leading Guidon at Hill AFB.",
+                    description: "Get to know Steven and Hannah, the family leading Guidon near Hill AFB.",
                     link: "missionary.html",
                     buttonText: "Meet Them"
                 },
@@ -142,7 +142,7 @@ class LearnMoreComponent {
                 },
                 {
                     icon: "fas fa-users",
-                    title: "Join Us at Hill",
+                    title: "Join Us Near Hill",
                     description: "For airmen and families stationed at Hill AFB",
                     link: "join.html",
                     buttonText: "Join Us"
@@ -182,7 +182,7 @@ class LearnMoreComponent {
                 {
                     icon: "fas fa-users",
                     title: "Steven & Hannah Adams",
-                    description: "Meet the family leading Guidon at Hill",
+                    description: "Meet the family leading Guidon near Hill",
                     link: "/adams",
                     buttonText: "Read Their Story"
                 },
@@ -204,7 +204,7 @@ class LearnMoreComponent {
                 },
                 {
                     icon: "fas fa-plane",
-                    title: "Join Us at Hill",
+                    title: "Join Us Near Hill",
                     description: "For the airmen and families of Hill AFB",
                     link: "join.html",
                     buttonText: "Join Us"
@@ -227,7 +227,7 @@ class LearnMoreComponent {
                 },
                 {
                     icon: "fas fa-map-marker-alt",
-                    title: "Join Us at Hill",
+                    title: "Join Us Near Hill",
                     description: "For the airmen and families of Hill AFB",
                     link: "join.html",
                     buttonText: "Join Us"
