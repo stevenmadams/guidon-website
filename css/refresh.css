@@ -2998,7 +2998,7 @@ h2[data-scrub] { will-change: opacity, filter; }
 .pp-rows-more .hp-textlink { color: var(--gold) !important; font-size: 1rem; letter-spacing: .04em; }
 
 /* Homepage: the four pillar scenes in one pinned section, with a skip link to the summary */
-.hp-pillars .hpj { position: relative; height: calc(4 * 240vh); margin: 3rem 0 4rem; background: var(--navy); }
+.hp-pillars .hpj { position: relative; height: calc(4 * 300vh); margin: 3rem 0 4rem; background: var(--navy); }
 .hpj-pin { position: sticky; top: var(--nav-h, 0px); height: calc(100vh - var(--nav-h, 0px)); overflow: hidden; }
 .hpj-scene { position: absolute; inset: 0; opacity: 0; }
 .hpj-scene:first-child { opacity: 1; }
@@ -3018,7 +3018,7 @@ h2[data-scrub] { will-change: opacity, filter; }
 .hpj-dots span.on { background: var(--gold); }
 #practice, #pillars-summary { scroll-margin-top: calc(var(--nav-h, 80px) + 1rem); }
 @media (max-width: 760px) {
-    .hp-pillars .hpj { height: calc(4 * 200vh); }
+    .hp-pillars .hpj { height: calc(4 * 250vh); }
     .hpj-skip { right: 50%; transform: translateX(50%); bottom: 3.2rem; font-size: .7rem; }
     .hpj-dots { bottom: 1.4rem; }
 }
@@ -3062,7 +3062,7 @@ h2[data-scrub] { will-change: opacity, filter; }
 }
 
 /* Journey finale: the four summary cards fade in over the last scene and close the section */
-.hp-pillars .hpj.hpj-has-finale { height: calc(4 * 240vh + 120vh); }
+.hp-pillars .hpj.hpj-has-finale { height: calc(4 * 300vh + 120vh); }
 .hpj-finale.is-pinned {
     position: absolute; inset: 0; z-index: 8; display: flex; align-items: center;
     background: radial-gradient(circle at 85% 0%, rgba(94,22,22,.45), transparent 55%), var(--navy);
@@ -3106,7 +3106,7 @@ h2[data-scrub] { will-change: opacity, filter; }
 
 /* Phones: the cards are the finale here too, as a compact 2x2 grid inside the pinned frame */
 @media (max-width: 899px) {
-    .hp-pillars .hpj.hpj-has-finale { height: calc(4 * 200vh + 100vh); }
+    .hp-pillars .hpj.hpj-has-finale { height: calc(4 * 250vh + 100vh); }
     .hp-pillars:has(.hpj) { padding-bottom: 0; }
     .hpj-finale.is-pinned > .hp-container { padding: 0 16px; }
     .hpj-finale.is-pinned .hp-pillar-grid.hp-columns { grid-template-columns: 1fr 1fr; column-gap: 18px; row-gap: 3rem; padding-top: 22px; }

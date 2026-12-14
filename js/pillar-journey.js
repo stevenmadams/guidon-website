@@ -115,21 +115,21 @@
             sc.el.style.opacity = vis.toFixed(3);
             sc.el.style.visibility = vis > 0 && i <= cur + 1 && i >= cur - 1 ? 'visible' : 'hidden';
             if (sc.el.style.visibility === 'hidden') return;
-            var walk = ease(clamp(lp / .6, 0, 1));
+            var walk = ease(clamp(lp / .55, 0, 1));
             sc.layers.forEach(function (l) {
                 l.el.style.transform = 'scale(' + (1 + l.depth * walk).toFixed(4) + ')';
                 if (l.fade !== null) l.el.style.opacity = (1 - clamp((walk - l.fade) / (1 - l.fade) * 1.4, 0, 1)).toFixed(3);
             });
-            var b = clamp(lp / .25, 0, 1);
+            var b = clamp((lp - .12) / .14, 0, 1);   // the question holds, then fades
             sc.big.style.opacity = (1 - b).toFixed(3);
             sc.big.style.transform = 'translate(-50%,calc(-50% - ' + (b * 30).toFixed(1) + 'px))';
             // the title arrives centred, then steps left (up on phones) as the objective fades in
-            var c = clamp((lp - .38) / .12, 0, 1);
-            var s2 = ease(clamp((lp - .52) / .12, 0, 1));
-            var o = clamp((lp - .6) / .1, 0, 1);
+            var c = clamp((lp - .3) / .1, 0, 1);
+            var s2 = ease(clamp((lp - .42) / .1, 0, 1));
+            var o = clamp((lp - .5) / .08, 0, 1);
             sc.shade.style.opacity = c.toFixed(3);
             // everything steps aside just before the next scene fades in over it
-            var out = i < N - 1 ? 1 - clamp((lp - .86) / .05, 0, 1) : 1;
+            var out = i < N - 1 ? 1 - clamp((lp - .85) / .04, 0, 1) : 1;
             sc.copy.style.opacity = (c * out).toFixed(3);
             var y = (1 - c) * 30;
             if (wide) {

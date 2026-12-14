@@ -3,6 +3,10 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <!-- set the hero's full-screen layout before first paint (scroll-motion.js loads later), so it doesn't jump -->
+    <script>if(!window.matchMedia('(prefers-reduced-motion: reduce)').matches)document.documentElement.classList.add('motion-on');</script>
+    <link rel="preload" as="image" href="assets/images/scenes/hero/bg.jpg" fetchpriority="high">
+    <link rel="preload" as="image" href="assets/images/scenes/hero/mid-2.webp">
     <title>Guidon Ministries - Trained in Truth. Deployed for Christ.</title>
     <meta name="description" content="Reaching, mentoring, and discipling military men and women to know Christ and live out their faith within military culture.">
     
@@ -60,7 +64,7 @@
     
     <!-- Main stylesheet -->
     <link rel="stylesheet" href="css/styles.css">
-    <link rel="stylesheet" href="css/refresh.css?v=20261211o">
+    <link rel="stylesheet" href="css/refresh.css?v=20261214a">
     
     <!-- Structured Data / Schema.org -->
     <script type="application/ld+json">
@@ -326,12 +330,12 @@
 
     <!-- JavaScript -->
 
-    <script src="js/components.js?v=20261211o"></script>
+    <script src="js/components.js?v=20261214a"></script>
     <script src="js/script.js"></script>
     <script src="js/router.js"></script>
-    <script src="js/scroll-motion.js?v=20261211o" defer></script>
-    <script src="js/pillar-windows.js?v=20261211o" defer></script>
-    <script src="js/photo-fan.js?v=20261211o" defer></script>
-    <script src="js/pillar-journey.js?v=20261211o" defer></script>
+    <script src="js/scroll-motion.js?v=20261214a" defer></script>
+    <script src="js/pillar-windows.js?v=20261214a" defer></script>
+    <script src="js/photo-fan.js?v=20261214a" defer></script>
+    <script src="js/pillar-journey.js?v=20261214a" defer></script>
 </body>
 </html>
